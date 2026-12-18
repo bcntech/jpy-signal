@@ -1,5 +1,5 @@
 # valuta ton(-4..+4, + = jastrebov, valuta jaca) vreme_UTC kamata
-JPY ton=0 vreme=2026-12-18 06:30 kamata=1.25
+JPY ton=+1 vreme=2026-12-18 06:30 kamata=1.50
 USD ton=0 vreme=2026-12-18 06:30 kamata=
 EUR ton=0 vreme=2026-12-18 06:30 kamata=
 GBP ton=0 vreme=2026-12-18 06:30 kamata=
