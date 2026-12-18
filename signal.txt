@@ -2,7 +2,7 @@
 JPY ton=+1 vreme=2026-12-18 06:30 kamata=1.50
 USD ton=0 vreme=2026-12-18 06:30 kamata=
 EUR ton=0 vreme=2026-12-17 13:45 kamata=2.75
-GBP ton=0 vreme=2026-12-18 06:30 kamata=
+GBP ton=-1 vreme=2026-12-17 12:00 kamata=4.00
 NZD ton=0 vreme=2026-12-18 06:30 kamata=2.75
 AUD ton=0 vreme=2026-12-18 06:30 kamata=
 CAD ton=0 vreme=2026-12-18 06:30 kamata=
