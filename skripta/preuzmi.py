@@ -27,9 +27,11 @@ BUDGET = 400   # sekundi ukupno; posle toga se preostali izvori preskacu
 RAW = {}
 
 
-def get(url, tries=2, timeout=None):
+def get(url, tries=None, timeout=None):
+    if tries is None:
+        tries = 1 if "fred.stlouisfed" in url else 2
     if timeout is None:
-        timeout = 45 if "fred.stlouisfed" in url else 25
+        timeout = 30 if "fred.stlouisfed" in url else 25
     last = None
     for i in range(tries):
         if time.time() - T0 > BUDGET:
@@ -64,7 +66,10 @@ def parse_generic(txt):
     if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
         raise ValueError("HTML umesto podataka")
     for line in txt.splitlines():
-        toks = re.split(r"[;,\t]", line)
+        if ";" in line:   # Bundesbank: separator ; a decimalni zarez (3,03)
+            toks = [t.replace(",", ".") for t in line.split(";")]
+        else:
+            toks = line.split(",")
         for i, t in enumerate(toks):
             t = t.strip().strip('"')
             if DATE_RE.match(t):
@@ -129,11 +134,7 @@ def stooq(sym):
 SERIES = {
     "DE2Y": ([bbk("D.REN.EUR.A610.000000WT0202.A"), bbk_dl("D.REN.EUR.A610.000000WT0202.A"),
               dbn("ECB/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y")], (-1, 10)),
-    "DE10Y": ([bbk("D.REN.EUR.A630.000000WT1010.A"), bbk_dl("D.REN.EUR.A630.000000WT1010.A"),
-               stooq("10ydey.b")], (-1, 10)),
-    "IT10Y": ([stooq("10yity.b")], (0, 15)),
-    "US2Y": ([fred("DGS2"), stooq("2yusy.b")], (0, 15)),
-    "US10Y": ([fred("DGS10"), stooq("10yusy.b")], (0, 15)),
+    "DE10Y": ([bbk("D.REN.EUR.A630.000000WT1010.A"), bbk_dl("D.REN.EUR.A630.000000WT1010.A")], (-1, 10)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
     "SOV_EW": ([ecb("CISS/D.U2.Z0Z.4F.EC.SOV_EW.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SOV_EW.IDX"),
                 ecb("CISS/SOV_EW")], (0, 1.5)),
@@ -141,12 +142,14 @@ SERIES = {
                   ecb("CISS/SOV_GDPW")], (0, 1.5)),
     "SS_BM": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_BM.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_BM.IDX"),
                ecb("CISS/SS_BM")], (0, 1.5)),
+    "US2Y": ([fred("DGS2")], (0, 15)),
+    "US10Y": ([fred("DGS10")], (0, 15)),
     "ECBASSETSW": ([fred("ECBASSETSW")], (1e5, 1e8)),
     "EPU": ([fred("USEPUINDXD")], (0, 5000)),
     "VIX": ([fred("VIXCLS")], (0, 200)),
     "HYSPREAD": ([fred("BAMLH0A0HYM2")], (0, 50)),
 }
-YIELDS = {"DE2Y", "DE10Y", "IT10Y", "US2Y", "US10Y"}
+YIELDS = {"DE2Y", "DE10Y", "US2Y", "US10Y"}
 
 
 def clean_yields(d):
