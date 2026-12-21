@@ -21,7 +21,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 T0 = time.time()
-BUDGET = 400   # sekundi ukupno; posle toga se preostali izvori preskacu
+BUDGET = 200   # sekundi ukupno; posle toga se preostali izvori preskacu
 
 
 RAW = {}
@@ -136,20 +136,8 @@ SERIES = {
               dbn("ECB/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y")], (-1, 10)),
     "DE10Y": ([bbk("D.REN.EUR.A630.000000WT1010.A"), bbk_dl("D.REN.EUR.A630.000000WT1010.A")], (-1, 10)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
-    "SOV_EW": ([ecb("CISS/D.U2.Z0Z.4F.EC.SOV_EW.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SOV_EW.IDX"),
-                ecb("CISS/SOV_EW")], (0, 1.5)),
-    "SOV_GDPW": ([ecb("CISS/D.U2.Z0Z.4F.EC.SOV_GDPW.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SOV_GDPW.IDX"),
-                  ecb("CISS/SOV_GDPW")], (0, 1.5)),
-    "SS_BM": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_BM.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_BM.IDX"),
-               ecb("CISS/SS_BM")], (0, 1.5)),
-    "US2Y": ([fred("DGS2")], (0, 15)),
-    "US10Y": ([fred("DGS10")], (0, 15)),
-    "ECBASSETSW": ([fred("ECBASSETSW")], (1e5, 1e8)),
-    "EPU": ([fred("USEPUINDXD")], (0, 5000)),
-    "VIX": ([fred("VIXCLS")], (0, 200)),
-    "HYSPREAD": ([fred("BAMLH0A0HYM2")], (0, 50)),
 }
-YIELDS = {"DE2Y", "DE10Y", "US2Y", "US10Y"}
+YIELDS = {"DE2Y", "DE10Y"}
 
 
 def clean_yields(d):
@@ -215,9 +203,6 @@ def main():
         last = ks[-1] if ks else "nema"
         status.append("#STATUS %s %s zadnji=%s" % (key, note, last))
 
-    with open(os.path.join(os.path.dirname(OUT), "uzorci.txt"), "w", encoding="utf-8") as f:
-        for u, t in RAW.items():
-            f.write("### " + u + "\n" + t[:900] + "\n\n")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
     lines = ["# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=" + now] + status
     for key in SERIES:
