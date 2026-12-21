@@ -1,16 +1,7 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-21 21:42
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-21 21:43
 #STATUS DE2Y OK izvor=1 novih=398 zadnji=2026-12-21
 #STATUS DE10Y OK izvor=1 novih=398 zadnji=2026-12-21
 #STATUS CISS OK izvor=1 novih=405 zadnji=2026-12-18
-#STATUS SOV_EW NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: HTTP Error 400: Bad Request zadnji=nema
-#STATUS SOV_GDPW NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: HTTP Error 400: Bad Request zadnji=nema
-#STATUS SS_BM NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: HTTP Error 400: Bad Request zadnji=nema
-#STATUS US2Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS US10Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS ECBASSETSW NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS EPU NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS VIX NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS HYSPREAD NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
 DE2Y;2025-06-02;1.8
 DE2Y;2025-06-03;1.78
 DE2Y;2025-06-04;1.79
