@@ -1,0 +1,24 @@
+### https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv&startPeriod=2025-06-01
+﻿"";BBSSY.D.REN.EUR.A610.000000WT0202.A;BBSSY.D.REN.EUR.A610.000000WT0202.A_FLAGS
+"";Rendite der jeweils jüngsten Bundesschatzanweisung;
+Dezimalstellen;2;
+Dimension;Eins;
+Einheit;PROZENT;
+Format der Zeitangabe;P1D;
+...
+2026-12-19;.;Kein Wert vorhanden
+2026-12-20;.;Kein Wert vorhanden
+2026-12-21;3,03;
+
+### https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv&startPeriod=2025-06-01
+﻿"";BBSSY.D.REN.EUR.A630.000000WT1010.A;BBSSY.D.REN.EUR.A630.000000WT1010.A_FLAGS
+"";Rendite der jeweils jüngsten Bundesanleihe mit einer vereinbarten Laufzeit von 10 Jahren;
+Dezimalstellen;2;
+Dimension;Eins;
+Einheit;PROZENT;
+Format der Zeitangabe;P1D;
+...
+2026-12-19;.;Kein Wert vorhanden
+2026-12-20;.;Kein Wert vorhanden
+2026-12-21;3,20;
+

@@ -1,15 +1,15 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-21 21:27
-#STATUS DE2Y OK izvor=1 novih=3290 izbaceno=2025-11-21,2026-09-02,2026-11-06 zadnji=2026-12-21
-#STATUS DE10Y OK izvor=1 novih=6407 izbaceno=2026-04-01,2026-05-07,2026-05-28 zadnji=2026-12-21
-#STATUS IT10Y NEUSPELO (ostaju stari podaci) izvor1: nije Stooq CSV zadnji=nema
-#STATUS US2Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out | izvor2: nije Stooq CSV zadnji=nema
-#STATUS US10Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out | izvor2: nije Stooq CSV zadnji=nema
-#STATUS CISS OK izvor=1 novih=12260 zadnji=2026-12-18
-#STATUS SOV_EW NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: HTTP Error 400: Bad Request zadnji=nema
-#STATUS SOV_GDPW NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: HTTP Error 400: Bad Request zadnji=nema
-#STATUS SS_BM NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found | izvor2: HTTP Error 404: NOT FOUND | izvor3: The read operation timed out zadnji=nema
-#STATUS ECBASSETSW NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
-#STATUS EPU NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out zadnji=nema
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-21 21:35
+#STATUS DE2Y OK izvor=1 novih=398 izbaceno=2025-11-21,2026-09-02,2026-11-06 zadnji=2026-12-21
+#STATUS DE10Y OK izvor=1 novih=398 izbaceno=2026-04-01,2026-05-07,2026-05-28 zadnji=2026-12-21
+#STATUS IT10Y NEUSPELO (ostaju stari podaci) izvor1: <urlopen error timed out> zadnji=nema
+#STATUS US2Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out | izvor2: <urlopen error timed out> zadnji=nema
+#STATUS US10Y NEUSPELO (ostaju stari podaci) izvor1: The read operation timed out | izvor2: budzet vremena potrosen zadnji=nema
+#STATUS CISS NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen | izvor2: budzet vremena potrosen zadnji=2026-12-18
+#STATUS SOV_EW NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen | izvor2: budzet vremena potrosen | izvor3: budzet vremena potrosen zadnji=nema
+#STATUS SOV_GDPW NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen | izvor2: budzet vremena potrosen | izvor3: budzet vremena potrosen zadnji=nema
+#STATUS SS_BM NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen | izvor2: budzet vremena potrosen | izvor3: budzet vremena potrosen zadnji=nema
+#STATUS ECBASSETSW NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen zadnji=nema
+#STATUS EPU NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen zadnji=nema
 #STATUS VIX NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen zadnji=nema
 #STATUS HYSPREAD NEUSPELO (ostaju stari podaci) izvor1: budzet vremena potrosen zadnji=nema
 DE2Y;2025-05-23;1.0
