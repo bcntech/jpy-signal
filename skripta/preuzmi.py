@@ -149,6 +149,28 @@ def boe(code):
             "&Dateto=now&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N" % (y, code), parse_boe)
 
 
+def parse_snb(tenor):
+    def f(txt):
+        if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
+            raise ValueError("HTML umesto podataka")
+        out = {}
+        for line in txt.splitlines():
+            q = line.replace('"', "").split(";")
+            if len(q) < 3 or not DATE_RE.match(q[0].strip()):
+                continue
+            if q[1].strip() in (tenor + "J", tenor + "Y", tenor):
+                v = num(q[2])
+                if v is not None:
+                    out[q[0].strip()] = v
+        return out
+    return f
+
+
+def snb(tenor):
+    y = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=520)
+    return ("https://data.snb.ch/api/cube/rendoblid/data/csv/en?fromDate=" + y.strftime("%Y-%m"), parse_snb(tenor))
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -161,9 +183,11 @@ SERIES = {
     "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
     "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
+    "CH2Y": ([snb("2")], (-2, 15)),
+    "CH10Y": ([snb("10")], (-2, 15)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y"}
 
 
 def clean_yields(d):
