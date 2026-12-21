@@ -183,11 +183,9 @@ SERIES = {
     "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
     "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
-    "CH2Y": ([snb("2")], (-2, 15)),
-    "CH10Y": ([snb("10")], (-2, 15)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y"}
 
 
 def clean_yields(d):
