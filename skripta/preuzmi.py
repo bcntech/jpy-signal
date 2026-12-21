@@ -171,6 +171,32 @@ def snb(tenor):
     return ("https://data.snb.ch/api/cube/rendoblid/data/csv/en?fromDate=" + y.strftime("%Y-%m"), parse_snb(tenor))
 
 
+def parse_treasury(col):
+    def f(txt):
+        if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
+            raise ValueError("HTML umesto podataka")
+        lines = txt.splitlines()
+        hdr = [h.strip().strip('"') for h in lines[0].split(",")]
+        if col not in hdr:
+            raise ValueError("nema kolone " + col)
+        ci = hdr.index(col)
+        out = {}
+        for line in lines[1:]:
+            p = [x.strip().strip('"') for x in line.split(",")]
+            if len(p) > ci and re.match(r"^\d\d/\d\d/\d{4}$", p[0]):
+                v = num(p[ci])
+                if v is not None:
+                    out[p[0][6:10] + "-" + p[0][0:2] + "-" + p[0][3:5]] = v
+        return out
+    return f
+
+
+def treasury(col):
+    y = dt.datetime.now(dt.timezone.utc).year
+    return ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all"
+            "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv" % (y, y), parse_treasury(col))
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -183,9 +209,11 @@ SERIES = {
     "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
     "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
+    "US2Y": ([treasury("2 Yr")], (0, 15)),
+    "US10Y": ([treasury("10 Yr")], (0, 15)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "US2Y", "US10Y"}
 
 
 def clean_yields(d):
