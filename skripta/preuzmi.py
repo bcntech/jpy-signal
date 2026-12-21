@@ -21,10 +21,15 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 T0 = time.time()
-BUDGET = 270   # sekundi ukupno; posle toga se preostali izvori preskacu
+BUDGET = 400   # sekundi ukupno; posle toga se preostali izvori preskacu
 
 
-def get(url, tries=2, timeout=20):
+RAW = {}
+
+
+def get(url, tries=2, timeout=None):
+    if timeout is None:
+        timeout = 45 if "fred.stlouisfed" in url else 25
     last = None
     for i in range(tries):
         if time.time() - T0 > BUDGET:
@@ -32,7 +37,10 @@ def get(url, tries=2, timeout=20):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read().decode("utf-8", "replace")
+                txt = r.read().decode("utf-8", "replace")
+                ln = txt.splitlines()
+                RAW[url] = "\n".join(ln[:6] + ["..."] + ln[-3:])
+                return txt
         except Exception as e:  # noqa
             last = e
             print("  greska:", url[:70], str(e)[:60], flush=True)
@@ -93,11 +101,11 @@ def parse_dbnomics(txt):
 
 
 def fred(sid):
-    return ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + sid, parse_generic)
+    return ("https://fred.stlouisfed.org/graph/fredgraph.csv?cosd=2025-06-01&id=" + sid, parse_generic)
 
 
 def bbk(key):
-    return ("https://api.statistiken.bundesbank.de/rest/data/BBSSY/" + key + "?format=csv", parse_generic)
+    return ("https://api.statistiken.bundesbank.de/rest/data/BBSSY/" + key + "?format=csv&startPeriod=2025-06-01", parse_generic)
 
 
 def bbk_dl(key):
@@ -106,7 +114,7 @@ def bbk_dl(key):
 
 
 def ecb(path):
-    return ("https://data-api.ecb.europa.eu/service/data/" + path + "?format=csvdata", parse_generic)
+    return ("https://data-api.ecb.europa.eu/service/data/" + path + "?format=csvdata&startPeriod=2025-06-01", parse_generic)
 
 
 def dbn(path):
@@ -204,6 +212,9 @@ def main():
         last = ks[-1] if ks else "nema"
         status.append("#STATUS %s %s zadnji=%s" % (key, note, last))
 
+    with open(os.path.join(os.path.dirname(OUT), "uzorci.txt"), "w", encoding="utf-8") as f:
+        for u, t in RAW.items():
+            f.write("### " + u + "\n" + t[:900] + "\n\n")
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
     lines = ["# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=" + now] + status
     for key in SERIES:
