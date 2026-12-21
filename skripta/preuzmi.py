@@ -126,6 +126,29 @@ def dbn(path):
     return ("https://api.db.nomics.world/v22/series/" + path + "?observations=1", parse_dbnomics)
 
 
+def parse_boe(txt):
+    """Bank of England IADB CSV: 'DD Mon YYYY,vrednost'."""
+    out = {}
+    if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
+        raise ValueError("HTML umesto podataka")
+    for line in txt.splitlines():
+        p = line.strip().split(",")
+        if len(p) < 2:
+            continue
+        try:
+            d = dt.datetime.strptime(p[0].strip(), "%d %b %Y").strftime("%Y-%m-%d")
+            out[d] = float(p[1])
+        except ValueError:
+            continue
+    return out
+
+
+def boe(code):
+    y = dt.datetime.now(dt.timezone.utc).year - 1
+    return ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/%d"
+            "&Dateto=now&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N" % (y, code), parse_boe)
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -135,9 +158,12 @@ SERIES = {
     "DE2Y": ([bbk("D.REN.EUR.A610.000000WT0202.A"), bbk_dl("D.REN.EUR.A610.000000WT0202.A"),
               dbn("ECB/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y")], (-1, 10)),
     "DE10Y": ([bbk("D.REN.EUR.A630.000000WT1010.A"), bbk_dl("D.REN.EUR.A630.000000WT1010.A")], (-1, 10)),
+    "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
+    "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
+    "BOERATE": ([boe("IUDBEDR")], (0, 20)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y"}
 
 
 def clean_yields(d):
