@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+"""Jutarnja procena jacine po instrumentu (jedinice kao u JForex panelima, ali pojednostavljeno).
+
+Upotreba:  python3 skripta/procena.py cene1.json [cene2.json ...]
+cene*.json: izlaz Twelve Data get_time_series (1day), kljucevi su simboli (EUR/USD, ...).
+Cita podaci.txt i signal.txt iz repozitorijuma. Ne koristi nikakve kljuceve.
+"""
+import datetime as dt
+import json
+import math
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
+         "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD"]
+GOVOR_DANA = 3.0
+# osetljivost valute na rizik (risk-on = +): koristi se za RIZIK red
+BETA = {"AUD": 1.0, "NZD": 1.0, "CAD": 0.5, "GBP": 0.5, "EUR": 0.25, "USD": -0.25,
+        "JPY": -1.0, "CHF": -1.0, "XAU": -0.5}
+# rezervne kamate (%), koriste se samo ako signal.txt nema vrednost; proveri povremeno
+KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0}
+YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y"}
+
+
+def lv(z, cap):
+    """sigma -> jedinice: zasicenje na 2 sigme, korak 2/cap, od 0.25 sigme najmanje 1."""
+    a = abs(z)
+    s = int(round(min(a, 2.0) / (2.0 / cap)))
+    if a >= 0.25 and s == 0:
+        s = 1
+    return int(math.copysign(s, z)) if s else 0
+
+
+def load_prices(paths):
+    out = {}
+    for p in paths:
+        j = json.load(open(p))
+        for sym, v in j.items():
+            if isinstance(v, dict) and "values" in v:
+                rows = []
+                for r in v["values"]:
+                    d = dt.date.fromisoformat(r["datetime"][:10])
+                    if d.weekday() < 5:
+                        rows.append((d, float(r["close"]), float(r["high"]), float(r["low"])))
+                rows.sort()
+                out[sym] = rows
+    return out
+
+
+def load_series():
+    ser = {}
+    for line in open(os.path.join(ROOT, "podaci.txt"), encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        k, d, v = line.strip().split(";")
+        ser.setdefault(k, {})[d] = float(v)
+    return ser
+
+
+def load_signal():
+    sig = {}
+    for line in open(os.path.join(ROOT, "signal.txt"), encoding="utf-8"):
+        m = re.match(r"^([A-Z]{3})\s+ton=\s*([+-]?[0-9.]+)\s+vreme=(\S+ \S+)\s+kamata=\s*([0-9.]*)", line)
+        if m:
+            t = dt.datetime.strptime(m.group(3), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            sig[m.group(1)] = (float(m.group(2)), t, float(m.group(4)) if m.group(4) else None)
+    return sig
+
+
+def tone(sig, cur, now):
+    if cur not in sig:
+        return 0.0
+    ton, t, _ = sig[cur]
+    age = (now - t).total_seconds() / 86400.0
+    return ton * max(0.0, 1.0 - age / GOVOR_DANA)
+
+
+def rate(sig, cur):
+    if cur in sig and sig[cur][2] is not None:
+        return sig[cur][2], "signal.txt"
+    if cur in KAMATA_DEF:
+        return KAMATA_DEF[cur], "rezerva"
+    return None, ""
+
+
+def zchg(vals, n, win=260):
+    """z-skor n-opazanja promene poslednje vrednosti prema istoriji tih promena."""
+    if len(vals) < n + 60:
+        return None
+    ch = [vals[i] - vals[i - n] for i in range(n, len(vals))][-win:]
+    mu = sum(ch) / len(ch)
+    sd = math.sqrt(sum((c - mu) ** 2 for c in ch) / len(ch))
+    if sd < 1e-9:
+        return None
+    return (ch[-1]) / sd
+
+
+def yld_list(ser, key):
+    d = ser.get(key, {})
+    return sorted(d.items())
+
+
+def price_z(closes, n):
+    rets = [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes))]
+    sd = math.sqrt(sum(r * r for r in rets) / len(rets))
+    if len(closes) <= n or sd == 0:
+        return 0.0
+    return math.log(closes[-1] / closes[-1 - n]) / (sd * math.sqrt(n))
+
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    prices = load_prices(sys.argv[1:])
+    ser = load_series()
+    sig = load_signal()
+    notes = []
+    # stanje rizika iz SPY
+    spy = [r[1] for r in prices.get("SPY", [])]
+    risk_z = price_z(spy, 10) if len(spy) > 12 else 0.0
+    risk_u = lv(risk_z, 3)
+    if "SPY" not in prices:
+        notes.append("SPY nedostaje - RIZIK 0")
+    # starost serija
+    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE"):
+        if k in ser:
+            last = max(ser[k])
+            age = (now.date() - dt.date.fromisoformat(last)).days
+            if age > 4:
+                notes.append("%s star %d dana" % (k, age))
+        else:
+            notes.append("%s nema u podaci.txt" % k)
+    for p, rows in prices.items():
+        if p != "SPY" and rows and (now.date() - rows[-1][0]).days > 4:
+            notes.append("cena %s stara (%s)" % (p, rows[-1][0]))
+    # promene prinosa (5 opazanja) po valuti
+    ychg = {}
+    for cur, key in YLD.items():
+        lst = [v for _, v in yld_list(ser, key)]
+        ychg[cur] = zchg(lst, 5)
+    us10 = zchg([v for _, v in yld_list(ser, "US10Y")], 5)
+    results = []
+    for pair in PAIRS:
+        if pair not in prices or len(prices[pair]) < 30:
+            results.append((pair, None, {}, ["nema cena"]))
+            continue
+        base, quote = pair.split("/")
+        closes = [r[1] for r in prices[pair]]
+        rows = {}
+        rows["TREND"] = lv(price_z(closes, 10), 4)
+        rows["MOM"] = lv(price_z(closes, 3), 2)
+        s20 = sum(closes[-20:]) / 20.0
+        s50 = sum(closes[-50:]) / min(50, len(closes[-50:]))
+        rows["SMA"] = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
+        rows["SMA"] = max(-2, min(2, rows["SMA"]))
+        gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
+        if base == "XAU":
+            gv = -tone(sig, "USD", now)
+        rows["GOVOR"] = max(-4, min(4, int(round(gv))))
+        rb, sb = rate(sig, base)
+        rq, sq = rate(sig, quote)
+        if base != "XAU" and rb is not None and rq is not None:
+            rows["KAMATA"] = max(-2, min(2, int(round((rb - rq) / 1.5))))
+        else:
+            rows["KAMATA"] = 0
+        # RAZL
+        if base == "XAU":
+            rows["RAZL"] = lv(-us10, 4) if us10 is not None else 0
+        elif base in YLD and quote in YLD:
+            zb, zq = ychg.get(base), ychg.get(quote)
+            if zb is not None and zq is not None:
+                lb = dict(yld_list(ser, YLD[base]))
+                lq = dict(yld_list(ser, YLD[quote]))
+                com = sorted(set(lb) & set(lq))
+                diff = [lb[d] - lq[d] for d in com]
+                z = zchg(diff, 5)
+                rows["RAZL"] = lv(z, 6) if z is not None else 0
+            else:
+                rows["RAZL"] = 0
+        else:
+            zb = ychg.get(base) if base in YLD else None
+            zq = ychg.get(quote) if quote in YLD else None
+            z = (zb or 0.0) - (zq or 0.0)
+            rows["RAZL"] = lv(z, 3) if (zb is not None or zq is not None) else 0
+        # RIZIK
+        db = BETA.get(base, 0.0) - BETA.get(quote, 0.0)
+        rows["RIZIK"] = max(-3, min(3, int(round(db * risk_u))))
+        total = sum(rows.values())
+        sg = 1 if total >= 0 else -1
+        pro = sum(v * sg for v in rows.values() if v * sg > 0)
+        con = sum(-v * sg for v in rows.values() if v * sg < 0)
+        bars = prices[pair]
+        atr = sum(b[2] - b[3] for b in bars[-15:-1]) / 14.0
+        h, l, c = bars[-2][2], bars[-2][3], bars[-2][1]
+        pv = (h + l + c) / 3.0
+        lev = {"P": pv, "R1": 2 * pv - l, "S1": 2 * pv - h, "ATR": atr}
+        results.append((pair, total, rows, [], pro, con, closes[-1], lev))
+    # jacina valuta: zbir po parovima (osnovna +, kotirana -)
+    cur = {}
+    cnt = {}
+    for r in results:
+        if r[1] is None:
+            continue
+        b, q = r[0].split("/")
+        cur[b] = cur.get(b, 0) + r[1]
+        cur[q] = cur.get(q, 0) - r[1]
+        cnt[b] = cnt.get(b, 0) + 1
+        cnt[q] = cnt.get(q, 0) + 1
+    # ispis
+    print("PROCENA (nije UKUP iz panela) - %s UTC" % now.strftime("%Y-%m-%d %H:%M"))
+    print("Rizik (SPY 10d z %+.2f -> %+d)" % (risk_z, risk_u))
+    print()
+    for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])):
+        pair, total, rows = r[0], r[1], r[2]
+        arrow = "\u25B2" if total > 0 else ("\u25BC" if total < 0 else "\u25CF")
+        side = "BUY" if total > 0 else ("SELL" if total < 0 else "-")
+        print("%s %s %+d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, side, r[6], r[4], r[5]))
+        print("   " + " ".join("%s %+d" % (k, v) for k, v in rows.items()))
+    for r in results:
+        if r[1] is None:
+            print(r[0], "-", ", ".join(r[3]))
+    print()
+    print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
+    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= 4][:4]
+    for r in top:
+        pair, total, lev = r[0], r[1], r[7]
+        dp = 2 if "JPY" in pair else (2 if pair == "XAU/USD" else 5)
+        if total > 0:
+            e = lev["S1"]; sl = e - 0.5 * lev["ATR"]; tp = e + 0.8 * lev["ATR"]; side = "BUY limit"
+        else:
+            e = lev["R1"]; sl = e + 0.5 * lev["ATR"]; tp = e - 0.8 * lev["ATR"]; side = "SELL limit"
+        cur_px = r[6]
+        warn = ""
+        if (total > 0 and e >= cur_px) or (total < 0 and e <= cur_px):
+            e = cur_px
+            warn = " (cena je vec iza nivoa, ulaz po trzistu)"
+        print("  %s %s ulaz %.*f SL %.*f TP1 %.*f | ATR %.*f%s" % (pair, side, dp, e, dp, sl, dp, tp, dp, lev["ATR"], warn))
+    if not top:
+        print("  nema para sa jedinicama 4 ili vise")
+    print()
+    print("Jacina valuta (prosek po parovima):")
+    for c, v in sorted(cur.items(), key=lambda x: -x[1] / cnt[x[0]]):
+        print("  %s %+.1f" % (c, v / cnt[c]))
+    # ista opklada na USD
+    usd = [(r[0], r[1]) for r in results if r[1] is not None and "USD" in r[0].split("/") and r[0] != "XAU/USD"]
+    usd_long = [p for p, t in usd if (t < 0 and p.startswith("EUR") or t < 0 and p.startswith("GBP") or t > 0 and p.startswith("USD"))]
+    xr = [x for x in results if x[0] == "XAU/USD" and x[1] is not None]
+    if xr and xr[0][1] < 0:
+        usd_long.append("XAU/USD")
+    print()
+    print("Parovi koji igraju na jak USD: %s" % (", ".join(usd_long) if usd_long else "nijedan"))
+    if notes:
+        print("Upozorenja: " + "; ".join(notes))
+    # GOVOR info
+    print("Tonovi: " + ", ".join("%s %+.1f" % (c, tone(sig, c, now)) for c in ("USD", "EUR", "GBP", "JPY")))
+
+
+if __name__ == "__main__":
+    main()
