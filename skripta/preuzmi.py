@@ -27,7 +27,18 @@ BUDGET = 200   # sekundi ukupno; posle toga se preostali izvori preskacu
 RAW = {}
 
 
+CACHE = {}
+
+
 def get(url, tries=None, timeout=None):
+    if url in CACHE:
+        return CACHE[url]
+    txt = _get(url, tries, timeout)
+    CACHE[url] = txt
+    return txt
+
+
+def _get(url, tries=None, timeout=None):
     if tries is None:
         tries = 1 if "fred.stlouisfed" in url else 2
     if timeout is None:
@@ -39,7 +50,13 @@ def get(url, tries=None, timeout=None):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                txt = r.read().decode("utf-8", "replace")
+                raw = r.read()
+                if url.endswith(".zip"):
+                    import io
+                    import zipfile
+                    zf = zipfile.ZipFile(io.BytesIO(raw))
+                    raw = zf.read(zf.namelist()[0])
+                txt = raw.decode("utf-8", "replace")
                 ln = txt.splitlines()
                 RAW[url] = "\n".join(ln[:6] + ["..."] + ln[-3:])
                 return txt
@@ -197,6 +214,47 @@ def treasury(col):
             "?type=daily_treasury_yield_curve&field_tdr_date_value=%d&page&_format=csv" % (y, y), parse_treasury(col))
 
 
+def parse_vix(txt):
+    """Cboe VIX_History.csv: DATE(MM/DD/YYYY),OPEN,HIGH,LOW,CLOSE"""
+    if "<html" in txt[:500].lower():
+        raise ValueError("HTML umesto podataka")
+    out = {}
+    for line in txt.splitlines():
+        p = line.strip().split(",")
+        if len(p) >= 5 and re.match(r"^\d\d/\d\d/\d{4}$", p[0]):
+            v = num(p[4])
+            if v is not None:
+                out[p[0][6:10] + "-" + p[0][0:2] + "-" + p[0][3:5]] = v
+    return out
+
+
+def parse_cot(prefix):
+    """CFTC legacy futures-only: kolone 3 = datum (YYYY-MM-DD), 9 i 10 = non-commercial long/short.
+    Vrednost = net pozicija (long - short), isto kao u panelu."""
+    def f(txt):
+        if "<html" in txt[:500].lower():
+            raise ValueError("HTML umesto podataka")
+        out = {}
+        for line in txt.splitlines():
+            if not line.startswith('"' + prefix):
+                continue
+            p = [x.strip().strip('"') for x in re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', line)]
+            if len(p) > 9 and DATE_RE.match(p[2]):
+                lg, sh = num(p[8]), num(p[9])
+                if lg is not None and sh is not None:
+                    out[p[2]] = lg - sh
+        if not out:
+            raise ValueError("nema reda " + prefix)
+        return out
+    return f
+
+
+def cot(prefix):
+    y = dt.datetime.now(dt.timezone.utc).year
+    return [("https://www.cftc.gov/files/dea/history/deacot%d.zip" % y, parse_cot(prefix)),
+            ("https://www.cftc.gov/dea/newcot/deafut.txt", parse_cot(prefix))]
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -211,6 +269,15 @@ SERIES = {
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
     "US2Y": ([treasury("2 Yr")], (0, 15)),
     "US10Y": ([treasury("10 Yr")], (0, 15)),
+    "VIX": ([("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", parse_vix)], (3, 150)),
+    "COT_EUR": (cot("EURO FX - CHICAGO"), (-1e6, 1e6)),
+    "COT_GBP": (cot("BRITISH POUND"), (-1e6, 1e6)),
+    "COT_JPY": (cot("JAPANESE YEN"), (-1e6, 1e6)),
+    "COT_CHF": (cot("SWISS FRANC"), (-1e6, 1e6)),
+    "COT_AUD": (cot("AUSTRALIAN DOLLAR"), (-1e6, 1e6)),
+    "COT_CAD": (cot("CANADIAN DOLLAR"), (-1e6, 1e6)),
+    "COT_NZD": (cot("NZ DOLLAR"), (-1e6, 1e6)),
+    "COT_XAU": (cot("GOLD - COMMODITY EXCHANGE"), (-1e6, 1e6)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
 YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "US2Y", "US10Y"}
@@ -257,7 +324,7 @@ def main():
             try:
                 d = parser(get(url))
                 d = {k: v for k, v in d.items() if lo <= v <= hi}
-                if len(d) >= 5:
+                if len(d) >= (1 if key.startswith("COT_") else 5):
                     got = (idx, d)
                     break
                 errs.append("izvor%d: premalo podataka (%d)" % (idx + 1, len(d)))
