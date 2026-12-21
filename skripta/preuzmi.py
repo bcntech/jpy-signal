@@ -20,16 +20,23 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "podaci.txt
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def get(url, tries=2, timeout=40):
+T0 = time.time()
+BUDGET = 270   # sekundi ukupno; posle toga se preostali izvori preskacu
+
+
+def get(url, tries=2, timeout=20):
     last = None
     for i in range(tries):
+        if time.time() - T0 > BUDGET:
+            raise TimeoutError("budzet vremena potrosen")
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:  # noqa
             last = e
-            time.sleep(3)
+            print("  greska:", url[:70], str(e)[:60], flush=True)
+            time.sleep(2)
     raise last
 
 
@@ -168,6 +175,7 @@ def main():
     status = []
     result = {}
     for key, (sources, (lo, hi)) in SERIES.items():
+        print("serija", key, "t=%ds" % (time.time() - T0), flush=True)
         got = None
         errs = []
         for idx, (url, parser) in enumerate(sources):

@@ -15,11 +15,11 @@ concurrency:
 jobs:
   preuzmi:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Preuzmi podatke
-        run: python3 skripta/preuzmi.py
+        run: python3 -u skripta/preuzmi.py
       - name: Upisi ako ima promena
         run: |
           git config user.name "podaci-bot"
