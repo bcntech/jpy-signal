@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Skida dnevne cene (Twelve Data, kljuc iz okruzenja TD_KEY) i pravi izvestaj.txt + izvestaj.json.
+Kljuc se NIKAD ne ispisuje i ne upisuje u fajlove."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+GROUPS = [["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD", "EUR/JPY", "GBP/JPY"],
+          ["AUD/CAD", "GBP/AUD", "SPY"]]
+
+
+def fetch(symbols, key):
+    q = urllib.parse.urlencode({"symbol": ",".join(symbols), "interval": "1day", "outputsize": 60, "apikey": key})
+    req = urllib.request.Request("https://api.twelvedata.com/time_series?" + q, headers={"User-Agent": "izvestaj-skripta"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    ok = {k: v for k, v in data.items() if isinstance(v, dict) and v.get("values")}
+    bad = [k for k in symbols if k not in ok]
+    return ok, bad
+
+
+def main():
+    key = os.environ.get("TD_KEY", "").strip()
+    if not key:
+        print("Nema TD_KEY u okruzenju (GitHub Secrets).")
+        return 2
+    tmp = tempfile.mkdtemp()
+    files, missing = [], []
+    for i, g in enumerate(GROUPS):
+        if i:
+            time.sleep(65)  # limit 8 kredita u minuti
+        try:
+            ok, bad = fetch(g, key)
+        except Exception as e:  # noqa
+            print("Greska preuzimanja grupe %d: %s" % (i + 1, type(e).__name__))
+            return 3
+        missing += bad
+        fp = os.path.join(tmp, "cene%d.json" % i)
+        json.dump(ok, open(fp, "w"))
+        files.append(fp)
+    env = dict(os.environ)
+    env["IZVESTAJ_JSON"] = os.path.join(ROOT, "izvestaj.json")
+    env.pop("TD_KEY", None)
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "skripta", "procena.py")] + files,
+                       capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        print("procena.py greska:", r.stderr[-300:])
+        return 4
+    out = r.stdout
+    if missing:
+        out += "Nedostaju cene: " + ", ".join(missing) + "\n"
+    open(os.path.join(ROOT, "izvestaj.txt"), "w", encoding="utf-8").write(out)
+    print(out)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

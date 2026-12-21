@@ -261,6 +261,7 @@ def main():
             print(r[0], "-", ", ".join(r[3]))
     print()
     print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
+    ideas = []
     top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= 4][:4]
     for r in top:
         pair, total, lev = r[0], r[1], r[7]
@@ -275,6 +276,8 @@ def main():
             e = cur_px
             warn = " (cena je vec iza nivoa, ulaz po trzistu)"
         print("  %s %s ulaz %.*f SL %.*f TP1 %.*f | ATR %.*f%s" % (pair, side, dp, e, dp, sl, dp, tp, dp, lev["ATR"], warn))
+        ideas.append({"par": pair, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
+                      "tp1": round(tp, dp), "napomena": warn.strip(" ()")})
     if not top:
         print("  nema para sa jedinicama 4 ili vise")
     print()
@@ -293,6 +296,22 @@ def main():
         print("Upozorenja: " + "; ".join(notes))
     # GOVOR info
     print("Tonovi: " + ", ".join("%s %+.1f" % (c, tone(sig, c, now)) for c in ("USD", "EUR", "GBP", "JPY")))
+    out_json = os.environ.get("IZVESTAJ_JSON")
+    if out_json:
+        data = {
+            "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
+            "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
+                      "vix_z": None if vix_z is None else round(vix_z, 2)},
+            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "redovi": r[2]}
+                       for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
+            "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
+            "usd_opklada": usd_long,
+            "ideje": ideas,
+            "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
+            "upozorenja": notes,
+        }
+        with open(out_json, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

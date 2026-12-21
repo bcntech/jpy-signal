@@ -1,0 +1,28 @@
+name: izvestaj
+on:
+  schedule:
+    - cron: '45 6 * * 1-5'   # 06:45 UTC = 07:45 Beograd, posle podaci.yml (06:30 UTC)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: izvestaj
+  cancel-in-progress: false
+jobs:
+  izvestaj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Napravi izvestaj
+        env:
+          TD_KEY: ${{ secrets.TD_KEY }}
+        run: python3 -u skripta/izvestaj.py
+      - name: Upisi izvestaj
+        run: |
+          git config user.name "podaci-bot"
+          git config user.email "podaci-bot@users.noreply.github.com"
+          git add izvestaj.txt izvestaj.json
+          git diff --cached --quiet || git commit -m "izvestaj: automatsko azuriranje"
+          git pull --rebase origin main
+          git push

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jutarnja procena</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#111418">
+<style>
+:root{--bg:#111418;--card:#1b2027;--tx:#e8ecf1;--mu:#8b97a6;--up:#3ddc84;--dn:#ff6b6b;--ln:#2a313b}
+@media(prefers-color-scheme:light){:root{--bg:#f4f6f8;--card:#fff;--tx:#14181d;--mu:#5d6978;--up:#11833f;--dn:#c42b2b;--ln:#dde2e8}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:12px 12px 40px;max-width:560px;margin:auto}
+h1{font-size:19px;margin:6px 2px}.sub{color:var(--mu);font-size:13px;margin:0 2px 10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0}
+.row{display:flex;justify-content:space-between;align-items:center}
+.par{font-weight:600}.z{font-weight:700;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu);font-size:12.5px}
+.bar{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%}
+.rows{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:11.5px;padding:2px 6px;border-radius:6px;background:var(--ln);color:var(--mu)}
+.chip.p{color:var(--up)}.chip.n{color:var(--dn)}
+button{width:100%;padding:12px;border-radius:10px;border:0;background:var(--up);color:#001;font-weight:700;font-size:15px;margin:6px 0}
+.warn{color:#e8a33b;font-size:13px}.foot{color:var(--mu);font-size:12px;margin-top:14px}
+h2{font-size:14px;margin:14px 2px 4px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+</style></head><body>
+<h1>Jutarnja procena</h1>
+<div class="sub" id="sub">Ucitavam...</div>
+<button id="b">Osvezi</button>
+<div id="o"></div>
+<div class="foot">Procena po pojednostavljenim pravilima, nije UKUP iz JForex panela.<br>Ovo nije finansijski savet.</div>
+<script>
+const URL="https://raw.githubusercontent.com/bcntech/jpy-signal/main/izvestaj.json";
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(r){return Object.entries(r).filter(([k,v])=>v!==0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([k,v])=>`<span class="chip ${v>0?'p':'n'}">${E(k)} ${v>0?'+':''}${v}</span>`).join("")}
+function dp(p){return p.includes("JPY")?3:(p==="XAU/USD"?2:5)}
+async function load(){
+ const sub=document.getElementById("sub"),o=document.getElementById("o");
+ try{
+  const r=await fetch(URL+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error(r.status);
+  const d=await r.json();
+  const gen=new Date(d.generisano_utc.replace(" ","T")+":00Z");
+  const age=(Date.now()-gen.getTime())/3600000;
+  sub.innerHTML="Generisano "+gen.toLocaleString("sr-RS",{dateStyle:"short",timeStyle:"short"})+(age>30?' <span class="warn">(star izvestaj, '+Math.round(age)+' h)</span>':"");
+  let h="<h2>Parovi</h2>";
+  d.parovi.forEach(p=>{const up=p.zbir>0,z=p.zbir;const w=Math.min(100,Math.abs(z)*10);
+   h+=`<div class="card"><div class="row"><span class="par">${E(p.par)}</span><span class="z ${up?'up':z<0?'dn':''}">${up?'&#9650;':z<0?'&#9660;':'&#9679;'} ${z>0?'+':''}${z} ${up?'BUY':z<0?'SELL':''}</span></div>
+   <div class="bar"><i style="width:${w}%;background:var(--${up?'up':'dn'})"></i></div>
+   <div class="mu">cena ${E(p.cena)} · za ${p.za} / protiv ${p.protiv}</div><div class="rows">${chips(p.redovi)}</div></div>`});
+  h+="<h2>Jacina valuta</h2><div class='card'><div class='rows'>"+Object.entries(d.valute).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<span class="chip ${v>0?'p':'n'}">${E(c)} ${v>0?'+':''}${v}</span>`).join("")+"</div></div>";
+  if(d.usd_opklada&&d.usd_opklada.length>1)h+=`<div class="card"><b>Isti dolar:</b> <span class="mu">${E(d.usd_opklada.join(", "))} igraju na jak USD, to je jedna opklada.</span></div>`;
+  h+="<h2>Ideje nivoa</h2>";
+  if(d.ideje.length)d.ideje.forEach(i=>{h+=`<div class="card"><div class="row"><span class="par">${E(i.par)}</span><span class="z ${i.strana.startsWith('BUY')?'up':'dn'}">${E(i.strana)}</span></div><div class="mu">ulaz ${i.ulaz} · SL ${i.sl} · TP1 ${i.tp1}${i.napomena?' · '+E(i.napomena):''}</div></div>`});
+  else h+="<div class='card mu'>Nema jakog signala (nijedan par nema 4 ili vise jedinica).</div>";
+  if(d.upozorenja&&d.upozorenja.length)h+=`<h2>Upozorenja</h2><div class="card warn">${d.upozorenja.map(E).join("<br>")}</div>`;
+  o.innerHTML=h;
+ }catch(e){sub.innerHTML='<span class="warn">Ne mogu da ucitam izvestaj ('+E(e.message)+'). Proveri internet ili da li je izvestaj vec napravljen.</span>'}
+}
+document.getElementById("b").onclick=load;load();
+</script></body></html>
