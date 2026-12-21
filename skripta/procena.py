@@ -97,6 +97,19 @@ def zchg(vals, n, win=260):
     return (ch[-1]) / sd
 
 
+def level_z(vals, win):
+    v = vals[-win:]
+    if len(v) < 20:
+        return None
+    mu = sum(v) / len(v)
+    sd = math.sqrt(sum((x - mu) ** 2 for x in v) / len(v))
+    return None if sd < 1e-9 else (v[-1] - mu) / sd
+
+
+def series_vals(ser, key):
+    return [v for _, v in sorted(ser.get(key, {}).items())]
+
+
 def yld_list(ser, key):
     d = ser.get(key, {})
     return sorted(d.items())
@@ -131,6 +144,18 @@ def main():
                 notes.append("%s star %d dana" % (k, age))
         else:
             notes.append("%s nema u podaci.txt" % k)
+    for k, lim in (("VIX", 5), ("COT_EUR", 10)):
+        if k in ser:
+            age = (now.date() - dt.date.fromisoformat(max(ser[k]))).days
+            if age > lim:
+                notes.append("%s star %d dana" % (k, age))
+        else:
+            notes.append("%s nema u podaci.txt" % k)
+    vix_z = level_z(series_vals(ser, "VIX"), 250)
+    vix_u = lv(vix_z, 3) if vix_z is not None else 0
+    cotz = {}
+    for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU"):
+        cotz[c] = level_z(series_vals(ser, "COT_" + c), 52)
     for p, rows in prices.items():
         if p != "SPY" and rows and (now.date() - rows[-1][0]).days > 4:
             notes.append("cena %s stara (%s)" % (p, rows[-1][0]))
@@ -186,6 +211,20 @@ def main():
         # RIZIK
         db = BETA.get(base, 0.0) - BETA.get(quote, 0.0)
         rows["RIZIK"] = max(-3, min(3, int(round(db * risk_u))))
+        # VIX: visok strah = risk-off (obrnuto od RIZIK znaka), ogranicen na +-2
+        rows["VIX"] = max(-2, min(2, int(round(-db * vix_u))))
+        # COT: net pozicija spekulanata (nivo prema 52 nedelje), razlika baza - kotirana
+        zb = cotz.get(base)
+        zq = cotz.get(quote)
+        if zb is not None and zq is not None:
+            zc = (zb - zq) / 1.4
+        elif zb is not None:
+            zc = zb
+        elif zq is not None:
+            zc = -zq
+        else:
+            zc = None
+        rows["COT"] = lv(zc, 3) if zc is not None else 0
         total = sum(rows.values())
         sg = 1 if total >= 0 else -1
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
@@ -209,7 +248,7 @@ def main():
         cnt[q] = cnt.get(q, 0) + 1
     # ispis
     print("PROCENA (nije UKUP iz panela) - %s UTC" % now.strftime("%Y-%m-%d %H:%M"))
-    print("Rizik (SPY 10d z %+.2f -> %+d)" % (risk_z, risk_u))
+    print("Rizik (SPY 10d z %+.2f -> %+d) | VIX z %s" % (risk_z, risk_u, ("%+.2f" % vix_z) if vix_z is not None else "n/a"))
     print()
     for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])):
         pair, total, rows = r[0], r[1], r[2]
