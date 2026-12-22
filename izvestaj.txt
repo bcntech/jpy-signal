@@ -1,0 +1,43 @@
+PROCENA (nije UKUP iz panela) - 2026-12-22 00:14 UTC
+Rizik (SPY 10d z +0.32 -> +1) | VIX z -0.36
+
+EUR/USD ▼ -10 SELL (cena 1.0701 | za 10, protiv 0)
+   TREND -2 MOM -1 SMA -2 GOVOR +0 KAMATA -1 RAZL -3 RIZIK +0 VIX +0 COT -1
+USD/JPY ▲ +9 BUY (cena 161.72 | za 10, protiv 1)
+   TREND +1 MOM +1 SMA +2 GOVOR +0 KAMATA +2 RAZL +2 RIZIK +1 VIX +1 COT -1
+USD/CHF ▲ +9 BUY (cena 0.86604 | za 10, protiv 1)
+   TREND +2 MOM +0 SMA +2 GOVOR +0 KAMATA +2 RAZL +2 RIZIK +1 VIX +1 COT -1
+XAU/USD ▼ -8 SELL (cena 3626.3 | za 8, protiv 0)
+   TREND -1 MOM -1 SMA -2 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +0 VIX +0 COT -1
+GBP/USD ▼ -6 SELL (cena 1.2773 | za 11, protiv 5)
+   TREND -3 MOM -1 SMA -2 GOVOR +0 KAMATA +0 RAZL -5 RIZIK +1 VIX +1 COT +3
+AUD/JPY ▲ +3 BUY (cena 104.98 | za 7, protiv 4)
+   TREND -1 MOM +1 SMA -2 GOVOR +0 KAMATA +2 RAZL +0 RIZIK +2 VIX +2 COT -1
+GBP/JPY ▲ +2 BUY (cena 206.57 | za 8, protiv 6)
+   TREND -2 MOM +0 SMA -2 GOVOR +0 KAMATA +2 RAZL -2 RIZIK +2 VIX +2 COT +2
+AUD/CAD ▼ -2 SELL (cena 0.93266 | za 3, protiv 1)
+   TREND -1 MOM +0 SMA -2 GOVOR +0 KAMATA +1 RAZL +0 RIZIK +0 VIX +0 COT +0
+GBP/AUD ▼ -2 SELL (cena 1.9678 | za 5, protiv 3)
+   TREND -1 MOM -1 SMA +0 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 VIX +0 COT +3
+EUR/JPY ▼ -1 SELL (cena 173.07 | za 5, protiv 4)
+   TREND -2 MOM +0 SMA -2 GOVOR +0 KAMATA +1 RAZL +1 RIZIK +1 VIX +1 COT -1
+
+Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
+  EUR/USD SELL limit ulaz 1.07291 SL 1.07649 TP1 1.06719 | ATR 0.00715
+  USD/JPY BUY limit ulaz 161.39 SL 160.99 TP1 162.03 | ATR 0.80
+  USD/CHF BUY limit ulaz 0.86390 SL 0.86054 TP1 0.86929 | ATR 0.00673
+  XAU/USD SELL limit ulaz 3667.31 SL 3718.42 TP1 3585.53 | ATR 102.22
+
+Jacina valuta (prosek po parovima):
+  USD +8.4
+  CAD +2.0
+  AUD +1.0
+  GBP -2.0
+  JPY -3.2
+  EUR -5.5
+  XAU -8.0
+  CHF -9.0
+
+Parovi koji igraju na jak USD: EUR/USD, GBP/USD, USD/JPY, USD/CHF, XAU/USD
+Upozorenja: UK5Y star 5 dana
+Tonovi: USD +0.0, EUR +0.0, GBP -0.0, JPY +0.0
