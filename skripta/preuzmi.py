@@ -228,6 +228,17 @@ def parse_vix(txt):
     return out
 
 
+def vix_danas():
+    """Cboe odlozena kotacija (oko 15 min): poslednja vrednost, pod datumom trgovanja."""
+    j = json.loads(get("https://cdn.cboe.com/api/global/delayed_quotes/quotes/_VIX.json", tries=1))
+    d = j["data"]
+    v, day = float(d["current_price"]), str(d["last_trade_time"])[:10]
+    if not DATE_RE.match(day) or not 3 <= v <= 150:
+        raise ValueError("neispravno: %s %s" % (day, v))
+    print("  VIX danas:", d["last_trade_time"], v, flush=True)
+    return {day: v}
+
+
 def parse_cot(prefix):
     """CFTC legacy futures-only: kolone 3 = datum (YYYY-MM-DD), 9 i 10 = non-commercial long/short.
     Vrednost = net pozicija (long - short), isto kao u panelu."""
@@ -330,6 +341,11 @@ def main():
                 errs.append("izvor%d: premalo podataka (%d)" % (idx + 1, len(d)))
             except Exception as e:  # noqa
                 errs.append("izvor%d: %s" % (idx + 1, str(e)[:60].replace("\n", " ")))
+        if key == "VIX" and got:
+            try:
+                got[1].update(vix_danas())
+            except Exception as e:  # noqa
+                print("  VIX danas nije uspeo:", type(e).__name__, str(e)[:80], flush=True)
         merged = dict(old.get(key, {}))
         if got:
             merged.update(got[1])

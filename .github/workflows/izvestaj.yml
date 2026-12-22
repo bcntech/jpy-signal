@@ -1,8 +1,7 @@
 name: izvestaj
 on:
   schedule:
-    - cron: '45 6 * * 1-5'   # 06:45 UTC = 07:45 Beograd, posle podaci.yml (06:30 UTC)
-    - cron: '30 13 * * 1-5'  # 13:30 UTC = 14:30 Beograd, pred americku sesiju
+    - cron: '45 6-20/2 * * 1-5'   # na 2 sata, 07:45-21:45 Beograd zimi (leti sat kasnije)
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -15,9 +14,12 @@ concurrency:
 jobs:
   izvestaj:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Skini podatke (prinosi, COT, VIX)
+        continue-on-error: true
+        run: python3 -u skripta/preuzmi.py
       - name: Napravi izvestaj
         env:
           TD_KEY: ${{ secrets.TD_KEY }}
@@ -26,7 +28,7 @@ jobs:
         run: |
           git config user.name "podaci-bot"
           git config user.email "podaci-bot@users.noreply.github.com"
-          git add izvestaj.txt izvestaj.json
+          git add izvestaj.txt izvestaj.json podaci.txt
           git diff --cached --quiet || git commit -m "izvestaj: automatsko azuriranje"
           git pull --rebase origin main
           git push

@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: podaci
+  group: izvestaj
   cancel-in-progress: false
 
 jobs:
