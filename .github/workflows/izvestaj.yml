@@ -1,7 +1,7 @@
 name: izvestaj
 on:
   schedule:
-    - cron: '45 6-20/2 * * 1-5'   # na 2 sata, 07:45-21:45 Beograd zimi (leti sat kasnije)
+    - cron: '40 6-20/2 * * 1-5'   # na 2 sata, 07:45-21:45 Beograd zimi (leti sat kasnije)
   workflow_dispatch: {}
   push:
     branches: [main]
