@@ -11,7 +11,7 @@
 h1{font-size:19px;margin:6px 2px}.sub{color:var(--mu);font-size:13px;margin:0 2px 10px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0}
 .row{display:flex;justify-content:space-between;align-items:center}
-.par{font-weight:600}.z{font-weight:700;font-variant-numeric:tabular-nums}
+.par{font-weight:600}.raz{color:var(--mu);font-weight:500;font-size:.88em}.z{font-weight:700;font-variant-numeric:tabular-nums}
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu);font-size:12.5px}
 .bar{height:5px;border-radius:3px;background:var(--ln);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%}
 .rows{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:11.5px;padding:2px 6px;border-radius:6px;background:var(--ln);color:var(--mu)}
@@ -30,6 +30,7 @@ const URL="https://raw.githubusercontent.com/bcntech/jpy-signal/main/izvestaj.js
 const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function chips(r){return Object.entries(r).filter(([k,v])=>v!==0).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).map(([k,v])=>`<span class="chip ${v>0?'p':'n'}">${E(k)} ${v>0?'+':''}${v}</span>`).join("")}
 function dp(p){return p.includes("JPY")?3:(p==="XAU/USD"?2:5)}
+function raz(v,d=0){if(v==null)return'';const t=Math.abs(v).toFixed(d);return` <span class="raz">(${Number(t)===0?'0':(v>0?'+':'-')+t})</span>`}
 async function load(){
  const sub=document.getElementById("sub"),o=document.getElementById("o");
  try{
@@ -39,11 +40,12 @@ async function load(){
   const gen=new Date(d.generisano_utc.replace(" ","T")+":00Z");
   const age=(Date.now()-gen.getTime())/3600000;
   sub.innerHTML="Generisano "+gen.toLocaleString("sr-RS",{dateStyle:"short",timeStyle:"short"})+(age>30?' <span class="warn">(star izvestaj, '+Math.round(age)+' h)</span>':"");
+  if(d.prethodno_utc)sub.innerHTML+="<br>U zagradi: razlika od izvestaja u "+new Date(d.prethodno_utc.replace(" ","T")+":00Z").toLocaleString("sr-RS",{dateStyle:"short",timeStyle:"short"});
   let h="<h2>Parovi</h2>";
   d.parovi.forEach(p=>{const up=p.zbir>0,z=p.zbir;const mx=p.max||20,w=Math.min(100,Math.abs(z)/mx*100);
-   h+=`<div class="card"><div class="row"><span class="par">${E(p.par)}</span><span class="z ${up?'up':z<0?'dn':''}">${up?'&#9650;':z<0?'&#9660;':'&#9679;'} ${z>0?'+':''}${z} ${up?'BUY':z<0?'SELL':''}</span></div>
+   h+=`<div class="card"><div class="row"><span class="par">${E(p.par)}</span><span class="z ${up?'up':z<0?'dn':''}">${up?'&#9650;':z<0?'&#9660;':'&#9679;'} ${z>0?'+':''}${z}${raz(p.razlika)} ${up?'BUY':z<0?'SELL':''}</span></div>
    <div class="bar"><i style="width:${w}%;background:var(--${up?'up':'dn'})"></i></div>
-   <div class="mu">cena ${E(p.cena)} · max ${mx} · za ${p.za} / protiv ${p.protiv}</div><div class="rows">${chips(p.redovi)}</div></div>`});
+   <div class="mu">cena ${Number(p.cena).toFixed(dp(p.par))}${raz(p.razlika_cena,dp(p.par))} · max ${mx} · za ${p.za} / protiv ${p.protiv}</div><div class="rows">${chips(p.redovi)}</div></div>`});
   h+="<h2>Jacina valuta</h2><div class='card'><div class='rows'>"+Object.entries(d.valute).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<span class="chip ${v>0?'p':'n'}">${E(c)} ${v>0?'+':''}${v}</span>`).join("")+"</div></div>";
   if(d.usd_opklada&&d.usd_opklada.length>1)h+=`<div class="card"><b>Isti dolar:</b> <span class="mu">${E(d.usd_opklada.join(", "))} igraju na jak USD, to je jedna opklada.</span></div>`;
   h+="<h2>Ideje nivoa</h2>";

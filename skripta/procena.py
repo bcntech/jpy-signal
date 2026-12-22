@@ -321,18 +321,32 @@ def main():
     print("Tonovi: " + ", ".join("%s %+.1f" % (c, tone(sig, c, now)) for c in ("USD", "EUR", "GBP", "JPY")))
     out_json = os.environ.get("IZVESTAJ_JSON")
     if out_json:
+        # prethodni izvestaj (isti fajl pre upisa) -> razlika zbira i cene
+        pre, pre_utc = {}, None
+        try:
+            with open(out_json, encoding="utf-8") as f:
+                pj = json.load(f)
+            pre = {x["par"]: x for x in pj.get("parovi", [])}
+            pre_utc = pj.get("generisano_utc")
+        except (OSError, ValueError):
+            pass
         data = {
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
                       "vix_z": None if vix_z is None else round(vix_z, 2)},
             "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
+            "prethodno_utc": pre_utc,
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
             "ideje": ideas,
             "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
             "upozorenja": notes,
         }
+        for x in data["parovi"]:
+            if x["par"] in pre:
+                x["razlika"] = x["zbir"] - pre[x["par"]]["zbir"]
+                x["razlika_cena"] = round(x["cena"] - pre[x["par"]]["cena"], 5)
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
 
