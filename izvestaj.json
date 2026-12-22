@@ -1,5 +1,5 @@
 {
- "generisano_utc": "2026-12-22 01:05",
+ "generisano_utc": "2026-12-22 06:28",
  "rizik": {
   "spy_z": 0.32,
   "spy_jedinice": 1,
@@ -8,16 +8,16 @@
  "parovi": [
   {
    "par": "USD/JPY",
-   "zbir": 7,
-   "cena": 161.64918,
-   "za": 7,
+   "zbir": 8,
+   "cena": 161.65378,
+   "za": 8,
    "protiv": 0,
    "max": 19,
    "redovi": {
     "CENA": 1,
     "GOVOR": 0,
     "KAMATA": 2,
-    "RAZL": 4,
+    "RAZL": 5,
     "RIZIK": 0,
     "COT": 0
    }
@@ -25,7 +25,7 @@
   {
    "par": "USD/CHF",
    "zbir": 7,
-   "cena": 0.86611,
+   "cena": 0.86636,
    "za": 8,
    "protiv": 1,
    "max": 20,
@@ -39,46 +39,62 @@
    }
   },
   {
-   "par": "XAU/USD",
-   "zbir": -7,
-   "cena": 3607.09013,
-   "za": 7,
-   "protiv": 0,
-   "max": 18,
-   "redovi": {
-    "CENA": -2,
-    "GOVOR": 0,
-    "KAMATA": 0,
-    "RAZL": -4,
-    "RIZIK": 0,
-    "COT": -1
-   }
-  },
-  {
    "par": "EUR/USD",
-   "zbir": -5,
-   "cena": 1.06971,
-   "za": 5,
+   "zbir": -6,
+   "cena": 1.06829,
+   "za": 6,
    "protiv": 0,
-   "max": 19,
+   "max": 21,
    "redovi": {
     "CENA": -2,
     "GOVOR": 0,
     "KAMATA": -1,
-    "RAZL": -1,
+    "RAZL": -2,
     "RIZIK": 0,
     "COT": -1
    }
   },
   {
-   "par": "AUD/JPY",
-   "zbir": 3,
-   "cena": 104.94551,
-   "za": 4,
+   "par": "XAU/USD",
+   "zbir": -5,
+   "cena": 3600.2441,
+   "za": 6,
    "protiv": 1,
+   "max": 17,
+   "redovi": {
+    "CENA": -2,
+    "GOVOR": 0,
+    "KAMATA": 0,
+    "RAZL": -3,
+    "RIZIK": 1,
+    "COT": -1
+   }
+  },
+  {
+   "par": "GBP/USD",
+   "zbir": -2,
+   "cena": 1.2757,
+   "za": 5,
+   "protiv": 3,
+   "max": 21,
+   "redovi": {
+    "CENA": -2,
+    "GOVOR": 0,
+    "KAMATA": 0,
+    "RAZL": -3,
+    "RIZIK": 1,
+    "COT": 2
+   }
+  },
+  {
+   "par": "AUD/JPY",
+   "zbir": 2,
+   "cena": 104.83702,
+   "za": 4,
+   "protiv": 2,
    "max": 19,
    "redovi": {
-    "CENA": 0,
+    "CENA": -1,
     "GOVOR": 0,
     "KAMATA": 3,
     "RAZL": 0,
@@ -87,28 +103,12 @@
    }
   },
   {
-   "par": "GBP/JPY",
-   "zbir": 2,
-   "cena": 206.50172,
-   "za": 4,
-   "protiv": 2,
-   "max": 18,
-   "redovi": {
-    "CENA": -1,
-    "GOVOR": 0,
-    "KAMATA": 2,
-    "RAZL": -1,
-    "RIZIK": 1,
-    "COT": 1
-   }
-  },
-  {
    "par": "AUD/CAD",
    "zbir": 2,
-   "cena": 0.93277,
+   "cena": 0.93176,
    "za": 3,
    "protiv": 1,
-   "max": 18,
+   "max": 19,
    "redovi": {
     "CENA": -1,
     "GOVOR": 0,
@@ -119,28 +119,44 @@
    }
   },
   {
-   "par": "GBP/USD",
-   "zbir": 1,
-   "cena": 1.27744,
+   "par": "EUR/JPY",
+   "zbir": -1,
+   "cena": 172.70075,
    "za": 3,
    "protiv": 2,
-   "max": 18,
+   "max": 19,
    "redovi": {
     "CENA": -2,
     "GOVOR": 0,
-    "KAMATA": 0,
-    "RAZL": 0,
-    "RIZIK": 1,
-    "COT": 2
+    "KAMATA": 1,
+    "RAZL": 1,
+    "RIZIK": 0,
+    "COT": -1
+   }
+  },
+  {
+   "par": "GBP/JPY",
+   "zbir": -1,
+   "cena": 206.21962,
+   "za": 4,
+   "protiv": 3,
+   "max": 20,
+   "redovi": {
+    "CENA": -2,
+    "GOVOR": 0,
+    "KAMATA": 2,
+    "RAZL": -2,
+    "RIZIK": 0,
+    "COT": 1
    }
   },
   {
    "par": "GBP/AUD",
    "zbir": -1,
-   "cena": 1.96775,
+   "cena": 1.96691,
    "za": 3,
    "protiv": 2,
-   "max": 18,
+   "max": 19,
    "redovi": {
     "CENA": -1,
     "GOVOR": 0,
@@ -149,36 +165,21 @@
     "RIZIK": -1,
     "COT": 2
    }
-  },
-  {
-   "par": "EUR/JPY",
-   "zbir": 0,
-   "cena": 172.92148,
-   "za": 2,
-   "protiv": 2,
-   "max": 19,
-   "redovi": {
-    "CENA": -1,
-    "GOVOR": 0,
-    "KAMATA": 1,
-    "RAZL": 1,
-    "RIZIK": 0,
-    "COT": -1
-   }
   }
  ],
  "valute": {
-  "EUR": -2.5,
-  "USD": 5.0,
-  "GBP": 0.7,
-  "JPY": -3.0,
+  "EUR": -3.5,
+  "USD": 5.6,
+  "GBP": -1.3,
+  "JPY": -2.0,
   "CHF": -7.0,
-  "AUD": 2.0,
-  "XAU": -7.0,
+  "AUD": 1.7,
+  "XAU": -5.0,
   "CAD": -2.0
  },
  "usd_opklada": [
   "EUR/USD",
+  "GBP/USD",
   "USD/JPY",
   "USD/CHF",
   "XAU/USD"
@@ -201,19 +202,19 @@
    "napomena": ""
   },
   {
-   "par": "XAU/USD",
-   "strana": "SELL limit",
-   "ulaz": 3667.31,
-   "sl": 3718.42,
-   "tp1": 3585.53,
-   "napomena": ""
-  },
-  {
    "par": "EUR/USD",
    "strana": "SELL limit",
    "ulaz": 1.07291,
    "sl": 1.07649,
    "tp1": 1.06719,
+   "napomena": ""
+  },
+  {
+   "par": "XAU/USD",
+   "strana": "SELL limit",
+   "ulaz": 3667.31,
+   "sl": 3718.42,
+   "tp1": 3585.53,
    "napomena": ""
   }
  ],
