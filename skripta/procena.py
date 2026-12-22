@@ -140,7 +140,9 @@ def main():
         if k in ser:
             last = max(ser[k])
             age = (now.date() - dt.date.fromisoformat(last)).days
-            if age > 4:
+            # Banka Engleske objavljuje sa kasnjenjem od oko 3 radna dana, to nije greska
+            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 4
+            if age > lim:
                 notes.append("%s star %d dana" % (k, age))
         else:
             notes.append("%s nema u podaci.txt" % k)
