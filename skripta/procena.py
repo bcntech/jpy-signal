@@ -16,9 +16,6 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
          "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD"]
 GOVOR_DANA = 3.0
-# osetljivost valute na rizik (risk-on = +): koristi se za RIZIK red
-BETA = {"AUD": 1.0, "NZD": 1.0, "CAD": 0.5, "GBP": 0.5, "EUR": 0.25, "USD": -0.25,
-        "JPY": -1.0, "CHF": -1.0, "XAU": -0.5}
 # rezervne kamate (%), koriste se samo ako signal.txt nema vrednost; proveri povremeno
 KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0}
 YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y"}
@@ -31,6 +28,37 @@ def lv(z, cap):
     if a >= 0.25 and s == 0:
         s = 1
     return int(math.copysign(s, z)) if s else 0
+
+
+# --- KALIBRACIJA (2017-04 do 2026-12, 10 parova; grana "kalibracija") ---
+# 1 jedinica = 0.15 sigme nedeljnog pomeraja cene za RAZL i RIZIK.
+# VEZA = izmerena korelacija nedeljne promene para sa razlikom prinosa / sa SPY.
+UNIT = 0.15
+VEZA_RAZL = {"EUR/USD": 0.25, "GBP/USD": 0.0, "USD/JPY": 0.50, "USD/CHF": 0.41, "AUD/JPY": 0.0,
+             "XAU/USD": 0.35, "EUR/JPY": 0.23, "GBP/JPY": 0.10, "AUD/CAD": 0.0, "GBP/AUD": 0.0}
+VEZA_RIZIK = {"EUR/USD": 0.19, "GBP/USD": 0.34, "USD/JPY": 0.03, "USD/CHF": -0.16, "AUD/JPY": 0.59,
+              "XAU/USD": 0.21, "EUR/JPY": 0.20, "GBP/JPY": 0.32, "AUD/CAD": 0.40, "GBP/AUD": -0.35}
+# Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
+CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
+PRAG_IDEJE = 5
+RISK_NORM = 2.02
+
+
+def units(z, cap):
+    """sigma -> jedinice: 1 jedinica = 2/cap sigme."""
+    return max(-cap, min(cap, int(round(z * cap / 2.0))))
+
+
+def cap_of(r):
+    return min(CAP_VEZA, int(round(2.0 * abs(r) / UNIT)))
+
+
+def linked(z, r):
+    if z is None:
+        return 0
+    z = max(-2.0, min(2.0, z))
+    c = cap_of(r)
+    return max(-c, min(c, int(round(z * r / UNIT))))
 
 
 def load_prices(paths):
@@ -154,7 +182,8 @@ def main():
         else:
             notes.append("%s nema u podaci.txt" % k)
     vix_z = level_z(series_vals(ser, "VIX"), 250)
-    vix_u = lv(vix_z, 3) if vix_z is not None else 0
+    # zajednicki rizik: SPY 10d (gore = apetit) i VIX nivo (visok = strah), normirano na sigma 1
+    risk_all = (risk_z - (vix_z if vix_z is not None else 0.0)) / RISK_NORM
     cotz = {}
     for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU"):
         cotz[c] = level_z(series_vals(ser, "COT_" + c), 52)
@@ -175,12 +204,12 @@ def main():
         base, quote = pair.split("/")
         closes = [r[1] for r in prices[pair]]
         rows = {}
-        rows["TREND"] = lv(price_z(closes, 10), 4)
-        rows["MOM"] = lv(price_z(closes, 3), 2)
+        # CENA: trend 10d + zamah 3d + proseci 20/50, kao JEDAN segment (mere skoro isto, r 0.4-0.7)
         s20 = sum(closes[-20:]) / 20.0
         s50 = sum(closes[-50:]) / min(50, len(closes[-50:]))
-        rows["SMA"] = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
-        rows["SMA"] = max(-2, min(2, rows["SMA"]))
+        sma = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
+        zc_ = (price_z(closes, 10) / 0.94 + price_z(closes, 3) / 0.98 + sma / 1.79) / 2.52
+        rows["CENA"] = units(zc_, CAP_CENA)
         gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
         if base == "XAU":
             gv = -tone(sig, "USD", now)
@@ -188,33 +217,24 @@ def main():
         rb, sb = rate(sig, base)
         rq, sq = rate(sig, quote)
         if base != "XAU" and rb is not None and rq is not None:
-            rows["KAMATA"] = max(-2, min(2, int(round((rb - rq) / 1.5))))
+            rows["KAMATA"] = max(-CAP_KAMATA, min(CAP_KAMATA, int(round((rb - rq) / 1.15))))
         else:
             rows["KAMATA"] = 0
-        # RAZL
+        # RAZL: 5-dnevna promena razlike prinosa x izmerena veza sa tim parom
+        z = None
         if base == "XAU":
-            rows["RAZL"] = lv(-us10, 4) if us10 is not None else 0
+            z = -us10 if us10 is not None else None
         elif base in YLD and quote in YLD:
-            zb, zq = ychg.get(base), ychg.get(quote)
-            if zb is not None and zq is not None:
-                lb = dict(yld_list(ser, YLD[base]))
-                lq = dict(yld_list(ser, YLD[quote]))
-                com = sorted(set(lb) & set(lq))
-                diff = [lb[d] - lq[d] for d in com]
-                z = zchg(diff, 5)
-                rows["RAZL"] = lv(z, 6) if z is not None else 0
-            else:
-                rows["RAZL"] = 0
-        else:
-            zb = ychg.get(base) if base in YLD else None
-            zq = ychg.get(quote) if quote in YLD else None
-            z = (zb or 0.0) - (zq or 0.0)
-            rows["RAZL"] = lv(z, 3) if (zb is not None or zq is not None) else 0
-        # RIZIK
-        db = BETA.get(base, 0.0) - BETA.get(quote, 0.0)
-        rows["RIZIK"] = max(-3, min(3, int(round(db * risk_u))))
-        # VIX: visok strah = risk-off (obrnuto od RIZIK znaka), ogranicen na +-2
-        rows["VIX"] = max(-2, min(2, int(round(-db * vix_u))))
+            lb = dict(yld_list(ser, YLD[base]))
+            lq = dict(yld_list(ser, YLD[quote]))
+            z = zchg([lb[d] - lq[d] for d in sorted(set(lb) & set(lq))], 5)
+        elif base in YLD:
+            z = ychg.get(base)
+        elif quote in YLD and ychg.get(quote) is not None:
+            z = -ychg[quote]
+        rows["RAZL"] = linked(z, VEZA_RAZL[pair])
+        # RIZIK: SPY i VIX kao JEDAN segment x izmerena veza para sa berzom
+        rows["RIZIK"] = linked(risk_all, VEZA_RIZIK[pair])
         # COT: net pozicija spekulanata (nivo prema 52 nedelje), razlika baza - kotirana
         zb = cotz.get(base)
         zq = cotz.get(quote)
@@ -226,8 +246,10 @@ def main():
             zc = -zq
         else:
             zc = None
-        rows["COT"] = lv(zc, 3) if zc is not None else 0
+        rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
+        mx = (CAP_CENA + CAP_GOVOR + CAP_COT + (0 if base == "XAU" else CAP_KAMATA)
+              + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair]))
         sg = 1 if total >= 0 else -1
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
         con = sum(-v * sg for v in rows.values() if v * sg < 0)
@@ -236,7 +258,7 @@ def main():
         h, l, c = bars[-2][2], bars[-2][3], bars[-2][1]
         pv = (h + l + c) / 3.0
         lev = {"P": pv, "R1": 2 * pv - l, "S1": 2 * pv - h, "ATR": atr}
-        results.append((pair, total, rows, [], pro, con, closes[-1], lev))
+        results.append((pair, total, rows, [], pro, con, closes[-1], lev, mx))
     # jacina valuta: zbir po parovima (osnovna +, kotirana -)
     cur = {}
     cnt = {}
@@ -256,7 +278,7 @@ def main():
         pair, total, rows = r[0], r[1], r[2]
         arrow = "\u25B2" if total > 0 else ("\u25BC" if total < 0 else "\u25CF")
         side = "BUY" if total > 0 else ("SELL" if total < 0 else "-")
-        print("%s %s %+d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, side, r[6], r[4], r[5]))
+        print("%s %s %+d od %d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, r[8], side, r[6], r[4], r[5]))
         print("   " + " ".join("%s %+d" % (k, v) for k, v in rows.items()))
     for r in results:
         if r[1] is None:
@@ -264,7 +286,7 @@ def main():
     print()
     print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
     ideas = []
-    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= 4][:4]
+    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= PRAG_IDEJE][:4]
     for r in top:
         pair, total, lev = r[0], r[1], r[7]
         dp = 2 if "JPY" in pair else (2 if pair == "XAU/USD" else 5)
@@ -281,7 +303,7 @@ def main():
         ideas.append({"par": pair, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
                       "tp1": round(tp, dp), "napomena": warn.strip(" ()")})
     if not top:
-        print("  nema para sa jedinicama 4 ili vise")
+        print("  nema para sa jedinicama %d ili vise" % PRAG_IDEJE + "")
     print()
     print("Jacina valuta (prosek po parovima):")
     for c, v in sorted(cur.items(), key=lambda x: -x[1] / cnt[x[0]]):
@@ -304,7 +326,7 @@ def main():
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
                       "vix_z": None if vix_z is None else round(vix_z, 2)},
-            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "redovi": r[2]}
+            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
