@@ -32,12 +32,11 @@ def lv(z, cap):
 
 # --- KALIBRACIJA (2017-04 do 2026-12, 10 parova; grana "kalibracija") ---
 # 1 jedinica = 0.15 sigme nedeljnog pomeraja cene za RAZL i RIZIK.
+# VEZA je merena od 2023 (206 nedelja), jer je 2020. i 2022. veza funte i prinosa bila obrnuta.
 # VEZA = izmerena korelacija nedeljne promene para sa razlikom prinosa / sa SPY.
 UNIT = 0.15
-VEZA_RAZL = {"EUR/USD": 0.25, "GBP/USD": 0.0, "USD/JPY": 0.50, "USD/CHF": 0.41, "AUD/JPY": 0.0,
-             "XAU/USD": 0.35, "EUR/JPY": 0.23, "GBP/JPY": 0.10, "AUD/CAD": 0.0, "GBP/AUD": 0.0}
-VEZA_RIZIK = {"EUR/USD": 0.19, "GBP/USD": 0.34, "USD/JPY": 0.03, "USD/CHF": -0.16, "AUD/JPY": 0.59,
-              "XAU/USD": 0.21, "EUR/JPY": 0.20, "GBP/JPY": 0.32, "AUD/CAD": 0.40, "GBP/AUD": -0.35}
+VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.0, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05}
+VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09, "AUD/JPY": 0.46, "XAU/USD": 0.23, "EUR/JPY": 0.15, "GBP/JPY": 0.21, "AUD/CAD": 0.45, "GBP/AUD": -0.34}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
 PRAG_IDEJE = 5
