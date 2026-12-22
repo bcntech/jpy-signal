@@ -1,5 +1,5 @@
 {
- "generisano_utc": "2026-12-22 00:14",
+ "generisano_utc": "2026-12-22 01:05",
  "rizik": {
   "spy_z": 0.32,
   "spy_jedinice": 1,
@@ -7,212 +7,183 @@
  },
  "parovi": [
   {
-   "par": "EUR/USD",
-   "zbir": -10,
-   "cena": 1.07014,
-   "za": 10,
-   "protiv": 0,
-   "redovi": {
-    "TREND": -2,
-    "MOM": -1,
-    "SMA": -2,
-    "GOVOR": 0,
-    "KAMATA": -1,
-    "RAZL": -3,
-    "RIZIK": 0,
-    "VIX": 0,
-    "COT": -1
-   }
-  },
-  {
    "par": "USD/JPY",
-   "zbir": 9,
-   "cena": 161.72305,
-   "za": 10,
-   "protiv": 1,
+   "zbir": 7,
+   "cena": 161.64918,
+   "za": 7,
+   "protiv": 0,
+   "max": 19,
    "redovi": {
-    "TREND": 1,
-    "MOM": 1,
-    "SMA": 2,
+    "CENA": 1,
     "GOVOR": 0,
     "KAMATA": 2,
-    "RAZL": 2,
-    "RIZIK": 1,
-    "VIX": 1,
-    "COT": -1
+    "RAZL": 4,
+    "RIZIK": 0,
+    "COT": 0
    }
   },
   {
    "par": "USD/CHF",
-   "zbir": 9,
-   "cena": 0.86604,
-   "za": 10,
+   "zbir": 7,
+   "cena": 0.86611,
+   "za": 8,
    "protiv": 1,
+   "max": 20,
    "redovi": {
-    "TREND": 2,
-    "MOM": 0,
-    "SMA": 2,
+    "CENA": 1,
     "GOVOR": 0,
-    "KAMATA": 2,
-    "RAZL": 2,
-    "RIZIK": 1,
-    "VIX": 1,
+    "KAMATA": 3,
+    "RAZL": 4,
+    "RIZIK": 0,
     "COT": -1
    }
   },
   {
    "par": "XAU/USD",
-   "zbir": -8,
-   "cena": 3626.26317,
-   "za": 8,
+   "zbir": -7,
+   "cena": 3607.09013,
+   "za": 7,
    "protiv": 0,
+   "max": 18,
    "redovi": {
-    "TREND": -1,
-    "MOM": -1,
-    "SMA": -2,
+    "CENA": -2,
     "GOVOR": 0,
     "KAMATA": 0,
-    "RAZL": -3,
+    "RAZL": -4,
     "RIZIK": 0,
-    "VIX": 0,
     "COT": -1
    }
   },
   {
-   "par": "GBP/USD",
-   "zbir": -6,
-   "cena": 1.2773,
-   "za": 11,
-   "protiv": 5,
+   "par": "EUR/USD",
+   "zbir": -5,
+   "cena": 1.06971,
+   "za": 5,
+   "protiv": 0,
+   "max": 19,
    "redovi": {
-    "TREND": -3,
-    "MOM": -1,
-    "SMA": -2,
+    "CENA": -2,
     "GOVOR": 0,
-    "KAMATA": 0,
-    "RAZL": -5,
-    "RIZIK": 1,
-    "VIX": 1,
-    "COT": 3
+    "KAMATA": -1,
+    "RAZL": -1,
+    "RIZIK": 0,
+    "COT": -1
    }
   },
   {
    "par": "AUD/JPY",
    "zbir": 3,
-   "cena": 104.98479,
-   "za": 7,
-   "protiv": 4,
+   "cena": 104.94551,
+   "za": 4,
+   "protiv": 1,
+   "max": 19,
    "redovi": {
-    "TREND": -1,
-    "MOM": 1,
-    "SMA": -2,
+    "CENA": 0,
     "GOVOR": 0,
-    "KAMATA": 2,
+    "KAMATA": 3,
     "RAZL": 0,
-    "RIZIK": 2,
-    "VIX": 2,
+    "RIZIK": 1,
     "COT": -1
    }
   },
   {
    "par": "GBP/JPY",
    "zbir": 2,
-   "cena": 206.56623,
-   "za": 8,
-   "protiv": 6,
+   "cena": 206.50172,
+   "za": 4,
+   "protiv": 2,
+   "max": 18,
    "redovi": {
-    "TREND": -2,
-    "MOM": 0,
-    "SMA": -2,
+    "CENA": -1,
     "GOVOR": 0,
     "KAMATA": 2,
-    "RAZL": -2,
-    "RIZIK": 2,
-    "VIX": 2,
-    "COT": 2
+    "RAZL": -1,
+    "RIZIK": 1,
+    "COT": 1
    }
   },
   {
    "par": "AUD/CAD",
-   "zbir": -2,
-   "cena": 0.93266,
+   "zbir": 2,
+   "cena": 0.93277,
    "za": 3,
    "protiv": 1,
+   "max": 18,
    "redovi": {
-    "TREND": -1,
-    "MOM": 0,
-    "SMA": -2,
+    "CENA": -1,
     "GOVOR": 0,
-    "KAMATA": 1,
+    "KAMATA": 2,
     "RAZL": 0,
-    "RIZIK": 0,
-    "VIX": 0,
+    "RIZIK": 1,
     "COT": 0
    }
   },
   {
-   "par": "GBP/AUD",
-   "zbir": -2,
-   "cena": 1.9678,
-   "za": 5,
-   "protiv": 3,
+   "par": "GBP/USD",
+   "zbir": 1,
+   "cena": 1.27744,
+   "za": 3,
+   "protiv": 2,
+   "max": 18,
    "redovi": {
-    "TREND": -1,
-    "MOM": -1,
-    "SMA": 0,
+    "CENA": -2,
+    "GOVOR": 0,
+    "KAMATA": 0,
+    "RAZL": 0,
+    "RIZIK": 1,
+    "COT": 2
+   }
+  },
+  {
+   "par": "GBP/AUD",
+   "zbir": -1,
+   "cena": 1.96775,
+   "za": 3,
+   "protiv": 2,
+   "max": 18,
+   "redovi": {
+    "CENA": -1,
     "GOVOR": 0,
     "KAMATA": -1,
-    "RAZL": -2,
-    "RIZIK": 0,
-    "VIX": 0,
-    "COT": 3
+    "RAZL": 0,
+    "RIZIK": -1,
+    "COT": 2
    }
   },
   {
    "par": "EUR/JPY",
-   "zbir": -1,
-   "cena": 173.0672,
-   "za": 5,
-   "protiv": 4,
+   "zbir": 0,
+   "cena": 172.92148,
+   "za": 2,
+   "protiv": 2,
+   "max": 19,
    "redovi": {
-    "TREND": -2,
-    "MOM": 0,
-    "SMA": -2,
+    "CENA": -1,
     "GOVOR": 0,
     "KAMATA": 1,
     "RAZL": 1,
-    "RIZIK": 1,
-    "VIX": 1,
+    "RIZIK": 0,
     "COT": -1
    }
   }
  ],
  "valute": {
-  "EUR": -5.5,
-  "USD": 8.4,
-  "GBP": -2.0,
-  "JPY": -3.2,
-  "CHF": -9.0,
-  "AUD": 1.0,
-  "XAU": -8.0,
-  "CAD": 2.0
+  "EUR": -2.5,
+  "USD": 5.0,
+  "GBP": 0.7,
+  "JPY": -3.0,
+  "CHF": -7.0,
+  "AUD": 2.0,
+  "XAU": -7.0,
+  "CAD": -2.0
  },
  "usd_opklada": [
   "EUR/USD",
-  "GBP/USD",
   "USD/JPY",
   "USD/CHF",
   "XAU/USD"
  ],
  "ideje": [
-  {
-   "par": "EUR/USD",
-   "strana": "SELL limit",
-   "ulaz": 1.07291,
-   "sl": 1.07649,
-   "tp1": 1.06719,
-   "napomena": ""
-  },
   {
    "par": "USD/JPY",
    "strana": "BUY limit",
@@ -236,6 +207,14 @@
    "sl": 3718.42,
    "tp1": 3585.53,
    "napomena": ""
+  },
+  {
+   "par": "EUR/USD",
+   "strana": "SELL limit",
+   "ulaz": 1.07291,
+   "sl": 1.07649,
+   "tp1": 1.06719,
+   "napomena": ""
   }
  ],
  "tonovi": {
@@ -244,7 +223,5 @@
   "GBP": -0.0,
   "JPY": 0.0
  },
- "upozorenja": [
-  "UK5Y star 5 dana"
- ]
+ "upozorenja": []
 }
