@@ -1,5 +1,5 @@
 {
- "generisano_utc": "2026-12-22 09:20",
+ "generisano_utc": "2026-12-22 09:50",
  "rizik": {
   "spy_z": 0.32,
   "spy_jedinice": 1,
@@ -9,7 +9,7 @@
   {
    "par": "USD/JPY",
    "zbir": 8,
-   "cena": 161.5025,
+   "cena": 161.48771,
    "za": 8,
    "protiv": 0,
    "max": 19,
@@ -20,12 +20,14 @@
     "RAZL": 5,
     "RIZIK": 0,
     "COT": 0
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.01479
   },
   {
    "par": "USD/CHF",
    "zbir": 7,
-   "cena": 0.86489,
+   "cena": 0.86527,
    "za": 8,
    "protiv": 1,
    "max": 20,
@@ -36,12 +38,14 @@
     "RAZL": 4,
     "RIZIK": 0,
     "COT": -1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": 0.00038
   },
   {
    "par": "EUR/USD",
    "zbir": -5,
-   "cena": 1.0715,
+   "cena": 1.0714,
    "za": 5,
    "protiv": 0,
    "max": 21,
@@ -52,12 +56,14 @@
     "RAZL": -2,
     "RIZIK": 0,
     "COT": -1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.0001
   },
   {
    "par": "XAU/USD",
    "zbir": -5,
-   "cena": 3595.70331,
+   "cena": 3590.92154,
    "za": 6,
    "protiv": 1,
    "max": 17,
@@ -68,12 +74,14 @@
     "RAZL": -3,
     "RIZIK": 1,
     "COT": -1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -4.78177
   },
   {
    "par": "AUD/JPY",
    "zbir": 3,
-   "cena": 105.00278,
+   "cena": 104.92957,
    "za": 4,
    "protiv": 1,
    "max": 19,
@@ -84,12 +92,14 @@
     "RAZL": 0,
     "RIZIK": 1,
     "COT": -1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.07321
   },
   {
    "par": "GBP/USD",
    "zbir": -2,
-   "cena": 1.27792,
+   "cena": 1.2776,
    "za": 5,
    "protiv": 3,
    "max": 21,
@@ -100,12 +110,14 @@
     "RAZL": -3,
     "RIZIK": 1,
     "COT": 2
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.00032
   },
   {
    "par": "AUD/CAD",
    "zbir": 2,
-   "cena": 0.93374,
+   "cena": 0.93354,
    "za": 3,
    "protiv": 1,
    "max": 19,
@@ -116,12 +128,14 @@
     "RAZL": 0,
     "RIZIK": 1,
     "COT": 0
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.0002
   },
   {
    "par": "GBP/AUD",
    "zbir": -1,
-   "cena": 1.9655,
+   "cena": 1.96634,
    "za": 3,
    "protiv": 2,
    "max": 19,
@@ -132,12 +146,14 @@
     "RAZL": 0,
     "RIZIK": -1,
     "COT": 2
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": 0.00084
   },
   {
    "par": "EUR/JPY",
    "zbir": 0,
-   "cena": 173.06197,
+   "cena": 173.01348,
    "za": 2,
    "protiv": 2,
    "max": 19,
@@ -148,12 +164,14 @@
     "RAZL": 1,
     "RIZIK": 0,
     "COT": -1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.04849
   },
   {
    "par": "GBP/JPY",
    "zbir": 0,
-   "cena": 206.37711,
+   "cena": 206.31667,
    "za": 4,
    "protiv": 4,
    "max": 20,
@@ -164,9 +182,12 @@
     "RAZL": -2,
     "RIZIK": 1,
     "COT": 1
-   }
+   },
+   "razlika": 0,
+   "razlika_cena": -0.06044
   }
  ],
+ "prethodno_utc": "2026-12-22 09:20",
  "valute": {
   "EUR": -2.5,
   "USD": 5.4,
