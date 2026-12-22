@@ -1,15 +1,15 @@
 {
- "generisano_utc": "2026-12-22 06:28",
+ "generisano_utc": "2026-12-22 06:59",
  "rizik": {
   "spy_z": 0.32,
   "spy_jedinice": 1,
-  "vix_z": -0.36
+  "vix_z": -0.47
  },
  "parovi": [
   {
    "par": "USD/JPY",
    "zbir": 8,
-   "cena": 161.65378,
+   "cena": 161.58739,
    "za": 8,
    "protiv": 0,
    "max": 19,
@@ -25,7 +25,7 @@
   {
    "par": "USD/CHF",
    "zbir": 7,
-   "cena": 0.86636,
+   "cena": 0.86694,
    "za": 8,
    "protiv": 1,
    "max": 20,
@@ -41,7 +41,7 @@
   {
    "par": "EUR/USD",
    "zbir": -6,
-   "cena": 1.06829,
+   "cena": 1.06794,
    "za": 6,
    "protiv": 0,
    "max": 21,
@@ -57,7 +57,7 @@
   {
    "par": "XAU/USD",
    "zbir": -5,
-   "cena": 3600.2441,
+   "cena": 3596.40785,
    "za": 6,
    "protiv": 1,
    "max": 17,
@@ -73,7 +73,7 @@
   {
    "par": "GBP/USD",
    "zbir": -2,
-   "cena": 1.2757,
+   "cena": 1.27495,
    "za": 5,
    "protiv": 3,
    "max": 21,
@@ -89,7 +89,7 @@
   {
    "par": "AUD/JPY",
    "zbir": 2,
-   "cena": 104.83702,
+   "cena": 104.80844,
    "za": 4,
    "protiv": 2,
    "max": 19,
@@ -105,7 +105,7 @@
   {
    "par": "AUD/CAD",
    "zbir": 2,
-   "cena": 0.93176,
+   "cena": 0.93209,
    "za": 3,
    "protiv": 1,
    "max": 19,
@@ -121,7 +121,7 @@
   {
    "par": "EUR/JPY",
    "zbir": -1,
-   "cena": 172.70075,
+   "cena": 172.54614,
    "za": 3,
    "protiv": 2,
    "max": 19,
@@ -135,25 +135,9 @@
    }
   },
   {
-   "par": "GBP/JPY",
-   "zbir": -1,
-   "cena": 206.21962,
-   "za": 4,
-   "protiv": 3,
-   "max": 20,
-   "redovi": {
-    "CENA": -2,
-    "GOVOR": 0,
-    "KAMATA": 2,
-    "RAZL": -2,
-    "RIZIK": 0,
-    "COT": 1
-   }
-  },
-  {
    "par": "GBP/AUD",
    "zbir": -1,
-   "cena": 1.96691,
+   "cena": 1.96566,
    "za": 3,
    "protiv": 2,
    "max": 19,
@@ -165,13 +149,29 @@
     "RIZIK": -1,
     "COT": 2
    }
+  },
+  {
+   "par": "GBP/JPY",
+   "zbir": 0,
+   "cena": 205.99975,
+   "za": 4,
+   "protiv": 4,
+   "max": 20,
+   "redovi": {
+    "CENA": -2,
+    "GOVOR": 0,
+    "KAMATA": 2,
+    "RAZL": -2,
+    "RIZIK": 1,
+    "COT": 1
+   }
   }
  ],
  "valute": {
   "EUR": -3.5,
   "USD": 5.6,
-  "GBP": -1.3,
-  "JPY": -2.0,
+  "GBP": -1.0,
+  "JPY": -2.2,
   "CHF": -7.0,
   "AUD": 1.7,
   "XAU": -5.0,
