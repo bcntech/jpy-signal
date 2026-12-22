@@ -15,10 +15,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
-         "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD"]
+         "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD"]
+BR_IDEJA = 5
 GOVOR_DANA = 3.0
 # rezervne kamate (%), koriste se samo ako signal.txt nema vrednost; proveri povremeno
-KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0}
+KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0, "MXN": 6.25, "NOK": 4.5}  # provereno 22.12.2026
 YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y"}
 
 
@@ -36,8 +37,8 @@ def lv(z, cap):
 # VEZA je merena od 2023 (206 nedelja), jer je 2020. i 2022. veza funte i prinosa bila obrnuta.
 # VEZA = izmerena korelacija nedeljne promene para sa razlikom prinosa / sa SPY.
 UNIT = 0.15
-VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.0, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05}
-VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09, "AUD/JPY": 0.46, "XAU/USD": 0.23, "EUR/JPY": 0.15, "GBP/JPY": 0.21, "AUD/CAD": 0.45, "GBP/AUD": -0.34}
+VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.0, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05, "USD/MXN": 0.0, "USD/NOK": 0.24, "NZD/USD": 0.38}
+VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09, "AUD/JPY": 0.46, "XAU/USD": 0.23, "EUR/JPY": 0.15, "GBP/JPY": 0.21, "AUD/CAD": 0.45, "GBP/AUD": -0.34, "USD/MXN": -0.39, "USD/NOK": -0.31, "NZD/USD": 0.34}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
 PRAG_IDEJE = 5
@@ -191,7 +192,7 @@ def main():
     # zajednicki rizik: SPY 10d (gore = apetit) i VIX nivo (visok = strah), normirano na sigma 1
     risk_all = (risk_z - (vix_z if vix_z is not None else 0.0)) / RISK_NORM
     cotz = {}
-    for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU"):
+    for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU", "MXN"):
         cotz[c] = level_z(series_vals(ser, "COT_" + c), 52)
     for p, rows in prices.items():
         if p != "SPY" and rows and (now.date() - rows[-1][0]).days > 4:
@@ -254,7 +255,7 @@ def main():
             zc = None
         rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
-        mx = (CAP_CENA + CAP_GOVOR + CAP_COT + (0 if base == "XAU" else CAP_KAMATA)
+        mx = (CAP_CENA + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
               + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair]))
         sg = 1 if total >= 0 else -1
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
@@ -292,7 +293,7 @@ def main():
     print()
     print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
     ideas = []
-    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= PRAG_IDEJE][:4]
+    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if x[1] != 0][:BR_IDEJA]
     for r in top:
         pair, total, lev = r[0], r[1], r[7]
         dp = 2 if "JPY" in pair else (2 if pair == "XAU/USD" else 5)
@@ -306,17 +307,20 @@ def main():
             e = cur_px
             warn = " (cena je vec iza nivoa, ulaz po trzistu)"
         print("  %s %s ulaz %.*f SL %.*f TP1 %.*f | ATR %.*f%s" % (pair, side, dp, e, dp, sl, dp, tp, dp, lev["ATR"], warn))
-        ideas.append({"par": pair, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
-                      "tp1": round(tp, dp), "napomena": warn.strip(" ()")})
+        if abs(total) < PRAG_IDEJE:
+            warn += " (slab signal, zbir %+d)" % total
+            print("     slab signal, zbir %+d" % total)
+        ideas.append({"par": pair, "slab": abs(total) < PRAG_IDEJE, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
+                      "tp1": round(tp, dp), "napomena": warn.strip(" ()").replace(") (", ", ")})
     if not top:
-        print("  nema para sa jedinicama %d ili vise" % PRAG_IDEJE + "")
+        print("  nema")
     print()
     print("Jacina valuta (prosek po parovima):")
     for c, v in sorted(cur.items(), key=lambda x: -x[1] / cnt[x[0]]):
         print("  %s %+.1f" % (c, v / cnt[c]))
     # ista opklada na USD
     usd = [(r[0], r[1]) for r in results if r[1] is not None and "USD" in r[0].split("/") and r[0] != "XAU/USD"]
-    usd_long = [p for p, t in usd if (t < 0 and p.startswith("EUR") or t < 0 and p.startswith("GBP") or t > 0 and p.startswith("USD"))]
+    usd_long = [p for p, t in usd if (t < 0 and p.endswith("/USD") or t > 0 and p.startswith("USD/"))]
     xr = [x for x in results if x[0] == "XAU/USD" and x[1] is not None]
     if xr and xr[0][1] < 0:
         usd_long.append("XAU/USD")

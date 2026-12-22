@@ -277,6 +277,7 @@ SERIES = {
     "COT_AUD": (cot("AUSTRALIAN DOLLAR"), (-1e6, 1e6)),
     "COT_CAD": (cot("CANADIAN DOLLAR"), (-1e6, 1e6)),
     "COT_NZD": (cot("NZ DOLLAR"), (-1e6, 1e6)),
+    "COT_MXN": (cot("MEXICAN PESO"), (-1e6, 1e6)),
     "COT_XAU": (cot("GOLD - COMMODITY EXCHANGE"), (-1e6, 1e6)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }

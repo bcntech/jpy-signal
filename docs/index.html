@@ -51,8 +51,8 @@ async function load(){
   h+="<h2>Jacina valuta</h2><div class='card'><div class='rows'>"+Object.entries(d.valute).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<span class="chip ${v>0?'p':'n'}">${E(c)} ${v>0?'+':''}${v}</span>`).join("")+"</div></div>";
   if(d.usd_opklada&&d.usd_opklada.length>1)h+=`<div class="card"><b>Isti dolar:</b> <span class="mu">${E(d.usd_opklada.join(", "))} igraju na jak USD, to je jedna opklada.</span></div>`;
   h+="<h2>Ideje nivoa</h2>";
-  if(d.ideje.length)d.ideje.forEach(i=>{h+=`<div class="card"><div class="row"><span class="par">${E(i.par)}</span><span class="z ${i.strana.startsWith('BUY')?'up':'dn'}">${E(i.strana)}</span></div><div class="mu">ulaz ${i.ulaz} · SL ${i.sl} · TP1 ${i.tp1}${i.napomena?' · '+E(i.napomena):''}</div></div>`});
-  else h+="<div class='card mu'>Nema jakog signala (nijedan par nema 5 ili vise jedinica).</div>";
+  if(d.ideje.length)d.ideje.forEach(i=>{h+=`<div class="card"${i.slab?' style="opacity:.6"':''}><div class="row"><span class="par">${E(i.par)}</span><span class="z ${i.strana.startsWith('BUY')?'up':'dn'}">${E(i.strana)}</span></div><div class="mu">ulaz ${i.ulaz} · SL ${i.sl} · TP1 ${i.tp1}${i.napomena?' · '+E(i.napomena):''}</div></div>`});
+  else h+="<div class='card mu'>Nema ideja.</div>";
   if(d.upozorenja&&d.upozorenja.length)h+=`<h2>Upozorenja</h2><div class="card warn">${d.upozorenja.map(E).join("<br>")}</div>`;
   o.innerHTML=h;
  }catch(e){sub.innerHTML='<span class="warn">Ne mogu da ucitam izvestaj ('+E(e.message)+'). Proveri internet ili da li je izvestaj vec napravljen.</span>'}
