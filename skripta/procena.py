@@ -37,8 +37,13 @@ def lv(z, cap):
 # VEZA je merena od 2023 (206 nedelja), jer je 2020. i 2022. veza funte i prinosa bila obrnuta.
 # VEZA = izmerena korelacija nedeljne promene para sa razlikom prinosa / sa SPY.
 UNIT = 0.15
-VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.0, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05, "USD/MXN": 0.0, "USD/NOK": 0.24, "NZD/USD": 0.38}
+VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.29, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05, "USD/MXN": 0.0, "USD/NOK": 0.24, "NZD/USD": 0.38}
 VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09, "AUD/JPY": 0.46, "XAU/USD": 0.23, "EUR/JPY": 0.15, "GBP/JPY": 0.21, "AUD/CAD": 0.45, "GBP/AUD": -0.34, "USD/MXN": -0.39, "USD/NOK": -0.31, "NZD/USD": 0.34}
+# Sve medjusobne kombinacije (2023-2026): veza se koristi samo ako ima isti znak u sve 4 godine, inace 0.
+# Kad nijedna valuta para nema svoj prinos (SAD, Nemacka, Britanija), RAZL gleda americki 2g prinos.
+VALUTE = ["XAU", "EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "NOK", "MXN", "JPY"]
+SVE_RAZL = {"XAU/EUR": 0.18, "XAU/GBP": 0.2, "XAU/AUD": 0.19, "XAU/NZD": 0.0, "XAU/USD": 0.3, "XAU/CAD": 0.24, "XAU/CHF": 0.0, "XAU/NOK": 0.17, "XAU/MXN": 0.27, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.0, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.0, "EUR/CHF": 0.33, "EUR/NOK": 0.0, "EUR/MXN": -0.17, "EUR/JPY": 0.32, "GBP/AUD": 0.0, "GBP/NZD": 0.19, "GBP/USD": 0.28, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": 0.0, "GBP/MXN": 0.0, "GBP/JPY": 0.27, "AUD/NZD": 0.26, "AUD/USD": 0.25, "AUD/CAD": 0.0, "AUD/CHF": 0.19, "AUD/NOK": 0.0, "AUD/MXN": -0.35, "AUD/JPY": 0.29, "NZD/USD": 0.38, "NZD/CAD": -0.29, "NZD/CHF": 0.0, "NZD/NOK": 0.0, "NZD/MXN": -0.42, "NZD/JPY": 0.0, "USD/CAD": 0.29, "USD/CHF": 0.45, "USD/NOK": 0.24, "USD/MXN": 0.0, "USD/JPY": 0.53, "CAD/CHF": 0.33, "CAD/NOK": 0.0, "CAD/MXN": -0.29, "CAD/JPY": 0.39, "CHF/NOK": 0.0, "CHF/MXN": -0.43, "CHF/JPY": 0.0, "NOK/MXN": -0.33, "NOK/JPY": 0.23, "MXN/JPY": 0.46}
+SVE_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": 0.0, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": 0.0, "EUR/AUD": -0.46, "EUR/NZD": -0.28, "EUR/USD": 0.0, "EUR/CAD": 0.0, "EUR/CHF": 0.0, "EUR/NOK": -0.26, "EUR/MXN": -0.28, "EUR/JPY": 0.0, "GBP/AUD": -0.34, "GBP/NZD": -0.18, "GBP/USD": 0.0, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": -0.16, "GBP/MXN": -0.2, "GBP/JPY": 0.21, "AUD/NZD": 0.25, "AUD/USD": 0.49, "AUD/CAD": 0.45, "AUD/CHF": 0.45, "AUD/NOK": 0.15, "AUD/MXN": 0.0, "AUD/JPY": 0.45, "NZD/USD": 0.33, "NZD/CAD": 0.22, "NZD/CHF": 0.31, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.3, "USD/CHF": 0.0, "USD/NOK": -0.31, "USD/MXN": -0.39, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.2, "CAD/MXN": -0.25, "CAD/JPY": 0.0, "CHF/NOK": -0.27, "CHF/MXN": -0.28, "CHF/JPY": 0.0, "NOK/MXN": 0.0, "NOK/JPY": 0.3, "MXN/JPY": 0.29}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
 PRAG_IDEJE = 5
@@ -49,6 +54,37 @@ def beograd(utc):
     """'YYYY-MM-DD HH:MM' UTC -> datum u Beogradu"""
     t = dt.datetime.strptime(utc, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
     return t.astimezone(ZoneInfo("Europe/Belgrade")).date()
+
+
+for _k, _v in SVE_RAZL.items():
+    VEZA_RAZL.setdefault(_k, _v)
+for _k, _v in SVE_RIZIK.items():
+    VEZA_RIZIK.setdefault(_k, _v)
+
+
+def sve_cene(prices):
+    """Cene svih kombinacija iz vec skinutih parova (samo zakljucne; bez dodatnih poziva)."""
+    p = {k: {r[0]: r[1] for r in v} for k, v in prices.items()}
+    u = {}
+    for c in ("XAU", "EUR", "GBP", "NZD"):
+        if c + "/USD" in p:
+            u[c] = p[c + "/USD"]
+    for c in ("CHF", "NOK", "MXN", "JPY"):
+        if "USD/" + c in p:
+            u[c] = {d: 1.0 / v for d, v in p["USD/" + c].items()}
+    if "AUD/JPY" in p and "JPY" in u:
+        u["AUD"] = {d: v * u["JPY"][d] for d, v in p["AUD/JPY"].items() if d in u["JPY"]}
+    if "AUD/CAD" in p and "AUD" in u:
+        u["CAD"] = {d: u["AUD"][d] / v for d, v in p["AUD/CAD"].items() if d in u["AUD"]}
+    if u:
+        u["USD"] = {d: 1.0 for d in next(iter(u.values()))}
+    out = {}
+    for i, a in enumerate(VALUTE):
+        for b in VALUTE[i + 1:]:
+            k = a + "/" + b
+            if k not in prices and a in u and b in u:
+                out[k] = [(d, u[a][d] / u[b][d], None, None) for d in sorted(set(u[a]) & set(u[b]))]
+    return out
 
 
 def units(z, cap):
@@ -204,7 +240,9 @@ def main():
         ychg[cur] = zchg(lst, 5)
     us10 = zchg([v for _, v in yld_list(ser, "US10Y")], 5)
     results = []
-    for pair in PAIRS:
+    izvedene = sve_cene(prices)
+    prices.update(izvedene)
+    for pair in PAIRS + sorted(izvedene):
         if pair not in prices or len(prices[pair]) < 30:
             results.append((pair, None, {}, ["nema cena"]))
             continue
@@ -219,7 +257,7 @@ def main():
         rows["CENA"] = units(zc_, CAP_CENA)
         gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
         if base == "XAU":
-            gv = -tone(sig, "USD", now)
+            gv = -tone(sig, quote, now)
         rows["GOVOR"] = max(-4, min(4, int(round(gv))))
         rb, sb = rate(sig, base)
         rq, sq = rate(sig, quote)
@@ -239,6 +277,8 @@ def main():
             z = ychg.get(base)
         elif quote in YLD and ychg.get(quote) is not None:
             z = -ychg[quote]
+        elif base not in YLD and quote not in YLD:
+            z = ychg.get("USD")
         rows["RAZL"] = linked(z, VEZA_RAZL[pair])
         # RIZIK: SPY i VIX kao JEDAN segment x izmerena veza para sa berzom
         rows["RIZIK"] = linked(risk_all, VEZA_RIZIK[pair])
@@ -261,12 +301,16 @@ def main():
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
         con = sum(-v * sg for v in rows.values() if v * sg < 0)
         bars = prices[pair]
+        if bars[-1][2] is None:
+            results.append((pair, total, rows, [], pro, con, closes[-1], None, mx))
+            continue
         atr = sum(b[2] - b[3] for b in bars[-15:-1]) / 14.0
         h, l, c = bars[-2][2], bars[-2][3], bars[-2][1]
         pv = (h + l + c) / 3.0
         lev = {"P": pv, "R1": 2 * pv - l, "S1": 2 * pv - h, "ATR": atr}
         results.append((pair, total, rows, [], pro, con, closes[-1], lev, mx))
-    # jacina valuta: zbir po parovima (osnovna +, kotirana -)
+    sve = [x for x in results if x[1] is not None]
+    # jacina valuta: prosek protiv svih ostalih valuta; zbir po parovima (osnovna +, kotirana -)
     cur = {}
     cnt = {}
     for r in results:
@@ -277,6 +321,7 @@ def main():
         cur[q] = cur.get(q, 0) - r[1]
         cnt[b] = cnt.get(b, 0) + 1
         cnt[q] = cnt.get(q, 0) + 1
+    results = [x for x in results if x[0] in PAIRS]
     # ispis
     print("PROCENA (nije UKUP iz panela) - %s UTC" % now.strftime("%Y-%m-%d %H:%M"))
     print("Rizik (SPY 10d z %+.2f -> %+d) | VIX z %s" % (risk_z, risk_u, ("%+.2f" % vix_z) if vix_z is not None else "n/a"))
@@ -290,6 +335,10 @@ def main():
     for r in results:
         if r[1] is None:
             print(r[0], "-", ", ".join(r[3]))
+    van = [x for x in sorted(sve, key=lambda x: -abs(x[1])) if x[0] not in PAIRS][:5]
+    if van:
+        print()
+        print("Najjace medjusobne kombinacije van liste: " + ", ".join("%s %+d" % (x[0], x[1]) for x in van))
     print()
     print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
     ideas = []
@@ -353,6 +402,7 @@ def main():
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
             "prethodno_utc": pre_utc,
             "juce": juce,
+            "sve": {x[0]: {"z": x[1], "max": x[8], "cena": x[6], "za": x[4], "protiv": x[5], "r": x[2]} for x in sve},
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
             "ideje": ideas,

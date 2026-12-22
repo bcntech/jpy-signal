@@ -19,11 +19,15 @@ h1{font-size:19px;margin:6px 2px}.sub{color:var(--mu);font-size:13px;margin:0 2p
 button{width:100%;padding:12px;border-radius:10px;border:0;background:var(--up);color:#001;font-weight:700;font-size:15px;margin:6px 0}
 .warn{color:#e8a33b;font-size:13px}.foot{color:var(--mu);font-size:12px;margin-top:14px}
 h2{font-size:14px;margin:14px 2px 4px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+select{flex:1;padding:11px 8px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:16px;font-weight:600}
+.mw{overflow-x:auto}.mx{border-collapse:collapse;width:100%;font-size:11.5px;font-variant-numeric:tabular-nums}.mx th{color:var(--mu);font-weight:600;padding:3px 1px}.mx td{text-align:center;padding:0;border:1px solid var(--bg);height:30px;min-width:25px;cursor:pointer}.mx td.d{background:var(--ln);cursor:default}.mx td.s{outline:2px solid var(--tx);outline-offset:-2px}
+.top{display:flex;flex-wrap:wrap;gap:5px}.top button{width:auto;margin:0;padding:8px 10px;font-size:13px;background:var(--ln);color:var(--tx)}
 </style></head><body>
 <h1>Jutarnja procena</h1>
 <div class="sub" id="sub">Ucitavam...</div>
 <button id="b">Osvezi</button>
 <div id="o"></div>
+<div id="k"></div>
 <div class="foot">Procena po pojednostavljenim pravilima, nije UKUP iz JForex panela.<br>Zbir opisuje stanje. Na istoriji 2017-2026 nije predvidjao narednih 5 dana bolje od slucaja.<br>Ovo nije finansijski savet.</div>
 <script>
 const URL="https://raw.githubusercontent.com/bcntech/jpy-signal/main/izvestaj.json";
@@ -32,6 +36,21 @@ function chips(r){return Object.entries(r).filter(([k,v])=>v!==0).sort((a,b)=>Ma
 function dp(p){return p.includes("JPY")?3:(p==="XAU/USD"?2:5)}
 function raz(v,d=0){if(v==null)return'';const t=Math.abs(v).toFixed(d);return` <span class="raz">(${Number(t)===0?'0':(v>0?'+':'-')+t})</span>`}
 function jj(d,p){const y=d.juce&&d.juce.parovi&&d.juce.parovi[p.par];if(!y)return'';const r=p.zbir-y.zbir;return`<div class="mu">od juce: zbir <b class="${r>0?'up':r<0?'dn':''}">${r>0?'+':''}${r}</b> · cena${raz(p.cena-y.cena,dp(p.par))}</div>`}
+const VAL=["USD","EUR","GBP","JPY","CHF","AUD","CAD","NZD","NOK","MXN","XAU"];let D=null,A1="CHF",B1="JPY";
+function par(a,b){if(a===b)return null;let x=D.sve[a+"/"+b],m=1;if(!x){x=D.sve[b+"/"+a];m=-1}if(!x)return null;const r={};for(const k in x.r)r[k]=x.r[k]*m;return{z:x.z*m,max:x.max,za:x.za,protiv:x.protiv,cena:m>0?x.cena:1/x.cena,r}}
+function cf(v){return v>=1000?v.toFixed(2):v>=20?v.toFixed(3):v>=.01?v.toFixed(5):v.toPrecision(5)}
+function boja(z){if(!z)return'';return`background:color-mix(in srgb,var(--${z>0?'up':'dn'}) ${Math.min(75,Math.abs(z)*7)}%,var(--card))`}
+function bir(a,b){A1=a;B1=b;kom()}
+function kom(){const k=document.getElementById("k");if(!D||!D.sve){k.innerHTML="";return}
+ const op=s=>VAL.map(v=>`<option${v===s?' selected':''}>${v}</option>`).join("");
+ let h=`<h2>Izmeri bilo koju kombinaciju</h2><div class="row" style="gap:8px"><select aria-label="Prva valuta" onchange="bir(this.value,B1)">${op(A1)}</select><button style="width:auto;padding:11px 14px;margin:0" aria-label="Zameni" onclick="bir(B1,A1)">&#8644;</button><select aria-label="Druga valuta" onchange="bir(A1,this.value)">${op(B1)}</select></div>`;
+ const x=par(A1,B1);
+ if(!x)h+='<div class="card mu">Izaberi dve razlicite valute.</div>';
+ else{const c=x.z>0?'up':x.z<0?'dn':'';h+=`<div class="card"><div class="row"><span class="par">${A1}/${B1}</span><span class="z ${c}">${x.z>0?'&#9650; +':x.z<0?'&#9660; ':'&#9679; '}${x.z} ${x.z>0?'BUY':x.z<0?'SELL':''}</span></div><div class="bar"><i style="width:${Math.min(100,Math.abs(x.z)/x.max*100)}%;background:var(--${x.z>0?'up':'dn'})"></i></div><div class="mu">cena ${cf(x.cena)} · max ${x.max} · za ${x.za} / protiv ${x.protiv}</div><div class="rows">${Object.entries(x.r).map(([n,v])=>`<span class="chip ${v>0?'p':v<0?'n':''}">${n} ${v>0?'+':''}${v}</span>`).join("")}</div></div>`}
+ const T=Object.entries(D.sve).sort((a,b)=>Math.abs(b[1].z)-Math.abs(a[1].z));const tb=l=>l.map(([p,v])=>`<button onclick="bir('${p.slice(0,3)}','${p.slice(4)}')">${p} <b class="${v.z>0?'up':'dn'}">${v.z>0?'+':''}${v.z}</b></button>`).join("");
+ h+=`<h2>Najjace bez dolara</h2><div class="top">${tb(T.filter(([p])=>!p.includes("USD")&&!p.includes("XAU")).slice(0,6))}</div>`;
+ h+=`<h2>Sve kombinacije</h2><div class="mw"><table class="mx"><tr><th></th>${VAL.map(v=>`<th>${v}</th>`).join("")}</tr>${VAL.map(a=>`<tr><th>${a}</th>${VAL.map(b=>{const y=par(a,b);return y?`<td class="${a===A1&&b===B1?'s':''}" style="${boja(y.z)}" onclick="bir('${a}','${b}')">${y.z>0?'+':''}${y.z}</td>`:'<td class="d"></td>'}).join("")}</tr>`).join("")}</table></div><div class="mu" style="margin-top:6px">Red prema koloni: zeleno = valuta u redu jaca od one u koloni. Dodirni polje za detalje.</div>`;
+ k.innerHTML=h}
 async function load(){
  const sub=document.getElementById("sub"),o=document.getElementById("o");
  try{
@@ -55,6 +74,7 @@ async function load(){
   else h+="<div class='card mu'>Nema ideja.</div>";
   if(d.upozorenja&&d.upozorenja.length)h+=`<h2>Upozorenja</h2><div class="card warn">${d.upozorenja.map(E).join("<br>")}</div>`;
   o.innerHTML=h;
+  D=d;kom();
  }catch(e){sub.innerHTML='<span class="warn">Ne mogu da ucitam izvestaj ('+E(e.message)+'). Proveri internet ili da li je izvestaj vec napravljen.</span>'}
 }
 document.getElementById("b").onclick=load;load();
