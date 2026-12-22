@@ -11,6 +11,7 @@ import math
 import os
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
@@ -41,6 +42,12 @@ VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
 PRAG_IDEJE = 5
 RISK_NORM = 2.02
+
+
+def beograd(utc):
+    """'YYYY-MM-DD HH:MM' UTC -> datum u Beogradu"""
+    t = dt.datetime.strptime(utc, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+    return t.astimezone(ZoneInfo("Europe/Belgrade")).date()
 
 
 def units(z, cap):
@@ -322,12 +329,16 @@ def main():
     out_json = os.environ.get("IZVESTAJ_JSON")
     if out_json:
         # prethodni izvestaj (isti fajl pre upisa) -> razlika zbira i cene
-        pre, pre_utc = {}, None
+        pre, pre_utc, juce = {}, None, None
         try:
             with open(out_json, encoding="utf-8") as f:
                 pj = json.load(f)
             pre = {x["par"]: x for x in pj.get("parovi", [])}
             pre_utc = pj.get("generisano_utc")
+            # "juce" = poslednji izvestaj prethodnog dana (po Beogradu); vazi ceo dan
+            juce = pj.get("juce")
+            if pre_utc and beograd(pre_utc) < beograd(now.strftime("%Y-%m-%d %H:%M")):
+                juce = {"utc": pre_utc, "parovi": {k: {"zbir": x["zbir"], "cena": x["cena"]} for k, x in pre.items()}}
         except (OSError, ValueError):
             pass
         data = {
@@ -337,6 +348,7 @@ def main():
             "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
             "prethodno_utc": pre_utc,
+            "juce": juce,
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
             "ideje": ideas,

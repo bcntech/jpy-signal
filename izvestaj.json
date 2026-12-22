@@ -245,5 +245,50 @@
   "GBP": -0.0,
   "JPY": 0.0
  },
- "upozorenja": []
+ "upozorenja": [],
+ "juce": {
+  "utc": "2026-12-21 23:43",
+  "parovi": {
+   "USD/JPY": {
+    "zbir": 8,
+    "cena": 161.70954
+   },
+   "USD/CHF": {
+    "zbir": 7,
+    "cena": 0.86582
+   },
+   "EUR/USD": {
+    "zbir": -6,
+    "cena": 1.07034
+   },
+   "XAU/USD": {
+    "zbir": -5,
+    "cena": 3622.86932
+   },
+   "AUD/JPY": {
+    "zbir": 3,
+    "cena": 104.98207
+   },
+   "GBP/USD": {
+    "zbir": -2,
+    "cena": 1.27781
+   },
+   "AUD/CAD": {
+    "zbir": 2,
+    "cena": 0.93272
+   },
+   "GBP/AUD": {
+    "zbir": -1,
+    "cena": 1.96828
+   },
+   "EUR/JPY": {
+    "zbir": 0,
+    "cena": 173.09251
+   },
+   "GBP/JPY": {
+    "zbir": 0,
+    "cena": 206.63185
+   }
+  }
+ }
 }
