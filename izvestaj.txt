@@ -1,40 +1,40 @@
-PROCENA (nije UKUP iz panela) - 2026-12-22 06:59 UTC
+PROCENA (nije UKUP iz panela) - 2026-12-22 09:20 UTC
 Rizik (SPY 10d z +0.32 -> +1) | VIX z -0.47
 
-USD/JPY ▲ +8 od 19 BUY (cena 161.59 | za 8, protiv 0)
+USD/JPY ▲ +8 od 19 BUY (cena 161.5 | za 8, protiv 0)
    CENA +1 GOVOR +0 KAMATA +2 RAZL +5 RIZIK +0 COT +0
-USD/CHF ▲ +7 od 20 BUY (cena 0.86694 | za 8, protiv 1)
+USD/CHF ▲ +7 od 20 BUY (cena 0.86489 | za 8, protiv 1)
    CENA +1 GOVOR +0 KAMATA +3 RAZL +4 RIZIK +0 COT -1
-EUR/USD ▼ -6 od 21 SELL (cena 1.0679 | za 6, protiv 0)
-   CENA -2 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 COT -1
-XAU/USD ▼ -5 od 17 SELL (cena 3596.4 | za 6, protiv 1)
+EUR/USD ▼ -5 od 21 SELL (cena 1.0715 | za 5, protiv 0)
+   CENA -1 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 COT -1
+XAU/USD ▼ -5 od 17 SELL (cena 3595.7 | za 6, protiv 1)
    CENA -2 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +1 COT -1
-GBP/USD ▼ -2 od 21 SELL (cena 1.275 | za 5, protiv 3)
+AUD/JPY ▲ +3 od 19 BUY (cena 105 | za 4, protiv 1)
+   CENA +0 GOVOR +0 KAMATA +3 RAZL +0 RIZIK +1 COT -1
+GBP/USD ▼ -2 od 21 SELL (cena 1.2779 | za 5, protiv 3)
    CENA -2 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +1 COT +2
-AUD/JPY ▲ +2 od 19 BUY (cena 104.81 | za 4, protiv 2)
-   CENA -1 GOVOR +0 KAMATA +3 RAZL +0 RIZIK +1 COT -1
-AUD/CAD ▲ +2 od 19 BUY (cena 0.93209 | za 3, protiv 1)
+AUD/CAD ▲ +2 od 19 BUY (cena 0.93374 | za 3, protiv 1)
    CENA -1 GOVOR +0 KAMATA +2 RAZL +0 RIZIK +1 COT +0
-EUR/JPY ▼ -1 od 19 SELL (cena 172.55 | za 3, protiv 2)
-   CENA -2 GOVOR +0 KAMATA +1 RAZL +1 RIZIK +0 COT -1
-GBP/AUD ▼ -1 od 19 SELL (cena 1.9657 | za 3, protiv 2)
+GBP/AUD ▼ -1 od 19 SELL (cena 1.9655 | za 3, protiv 2)
    CENA -1 GOVOR +0 KAMATA -1 RAZL +0 RIZIK -1 COT +2
-GBP/JPY ● +0 od 20 - (cena 206 | za 4, protiv 4)
+EUR/JPY ● +0 od 19 - (cena 173.06 | za 2, protiv 2)
+   CENA -1 GOVOR +0 KAMATA +1 RAZL +1 RIZIK +0 COT -1
+GBP/JPY ● +0 od 20 - (cena 206.38 | za 4, protiv 4)
    CENA -2 GOVOR +0 KAMATA +2 RAZL -2 RIZIK +1 COT +1
 
 Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
   USD/JPY BUY limit ulaz 161.39 SL 160.99 TP1 162.03 | ATR 0.80
   USD/CHF BUY limit ulaz 0.86390 SL 0.86054 TP1 0.86929 | ATR 0.00673
   EUR/USD SELL limit ulaz 1.07291 SL 1.07649 TP1 1.06719 | ATR 0.00715
-  XAU/USD SELL limit ulaz 3667.31 SL 3718.42 TP1 3585.53 | ATR 102.22
+  XAU/USD SELL limit ulaz 3667.31 SL 3719.10 TP1 3584.44 | ATR 103.58
 
 Jacina valuta (prosek po parovima):
-  USD +5.6
-  AUD +1.7
+  USD +5.4
+  AUD +2.0
   GBP -1.0
   CAD -2.0
-  JPY -2.2
-  EUR -3.5
+  EUR -2.5
+  JPY -2.8
   XAU -5.0
   CHF -7.0
 
