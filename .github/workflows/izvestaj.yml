@@ -2,6 +2,7 @@ name: izvestaj
 on:
   schedule:
     - cron: '45 6 * * 1-5'   # 06:45 UTC = 07:45 Beograd, posle podaci.yml (06:30 UTC)
+    - cron: '30 13 * * 1-5'  # 13:30 UTC = 14:30 Beograd, pred americku sesiju
   workflow_dispatch: {}
 permissions:
   contents: write
