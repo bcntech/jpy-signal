@@ -1,2 +1,23 @@
-EURUSD 2026/11/21 n=7499 [(70, 106868, 106865, 1.1200000047683716, 6.75), (174, 106869, 106865, 2.0199999809265137, 9.449999809265137)] ... (3598544, 106932, 106931, 0.8999999761581421, 2.700000047683716)
-EURUSD 2026/11/16 n=9229 [(86, 107064, 107061, 0.8999999761581421, 0.8999999761581421), (191, 107065, 107062, 6.300000190734863, 0.2199999988079071)] ... (3599533, 107061, 107057, 0.8999999761581421, 1.1200000047683716)
+== EURUSD 2026-12-09 2026-12-22 sati 26 tikova 206410 po satu 7938 | spred prosek 0.26 medijana 0.30 | provizija 0.76 | ukupno 1.02 pipsa
+ tick bar 100 : prosecan raspon 1.60 pipsa barova 2064
+  proboj 20 barova       TP 3.0 SL 3.0 | n  141 | dobitnih 45.4% | bez troska +0.46 pipsa | sa troskom -0.54 (1.pol -0.54, 2.pol +0.00) t -0.9
+  kontra proboja         TP 3.0 SL 3.0 | n  145 | dobitnih 45.5% | bez troska -0.52 pipsa | sa troskom -1.52 (1.pol -1.52, 2.pol +0.00) t -2.7
+  ukrstanje EMA 9/21     TP 3.0 SL 3.0 | n   77 | dobitnih 35.1% | bez troska -0.63 pipsa | sa troskom -1.65 (1.pol -1.65, 2.pol +0.00) t -5.0
+  Bollinger povratak     TP 3.0 SL 3.0 | n  141 | dobitnih 45.4% | bez troska -0.51 pipsa | sa troskom -1.51 (1.pol -1.51, 2.pol +0.00) t -2.6
+  pritisak tikova        TP 3.0 SL 3.0 | n   77 | dobitnih 44.2% | bez troska +0.80 pipsa | sa troskom -0.19 (1.pol -0.19, 2.pol +0.00) t -0.2
+  neravnoteza bid/ask    TP 3.0 SL 3.0 | n   57 | dobitnih 40.4% | bez troska -0.31 pipsa | sa troskom -1.33 (1.pol -1.33, 2.pol +0.00) t -3.4
+  proboj 20 barova       TP10.0 SL 7.0 | n   37 | dobitnih 59.5% | bez troska +4.34 pipsa | sa troskom +3.34 (1.pol +3.34, 2.pol +0.00) t 1.4
+  kontra proboja         TP10.0 SL 7.0 | n   43 | dobitnih 27.9% | bez troska -3.63 pipsa | sa troskom -4.64 (1.pol -4.64, 2.pol +0.00) t -2.2
+  ukrstanje EMA 9/21     TP10.0 SL 7.0 | n   30 | dobitnih 26.7% | bez troska -2.57 pipsa | sa troskom -3.59 (1.pol -3.59, 2.pol +0.00) t -2.8
+  Bollinger povratak     TP10.0 SL 7.0 | n   39 | dobitnih 33.3% | bez troska -2.88 pipsa | sa troskom -3.89 (1.pol -3.89, 2.pol +0.00) t -1.7
+  pritisak tikova        TP10.0 SL 7.0 | n   30 | dobitnih 40.0% | bez troska +1.76 pipsa | sa troskom +0.76 (1.pol +0.76, 2.pol +0.00) t 0.3
+  neravnoteza bid/ask    TP10.0 SL 7.0 | n   21 | dobitnih 52.4% | bez troska +5.33 pipsa | sa troskom +4.33 (1.pol +4.33, 2.pol +0.00) t 1.0
+ tick bar 500 : prosecan raspon 4.07 pipsa barova 412
+  proboj 20 barova       TP 3.0 SL 3.0 | n   48 | dobitnih 43.8% | bez troska -0.10 pipsa | sa troskom -1.10 (1.pol -1.10, 2.pol +0.00) t -2.5
+  kontra proboja         TP 3.0 SL 3.0 | n   50 | dobitnih 48.0% | bez troska +0.09 pipsa | sa troskom -0.91 (1.pol -0.91, 2.pol +0.00) t -2.1
+  Bollinger povratak     TP 3.0 SL 3.0 | n   57 | dobitnih 43.9% | bez troska -1.45 pipsa | sa troskom -2.45 (1.pol -2.45, 2.pol +0.00) t -1.8
+  proboj 20 barova       TP10.0 SL 7.0 | n   25 | dobitnih 44.0% | bez troska +3.56 pipsa | sa troskom +2.56 (1.pol +2.56, 2.pol +0.00) t 0.8
+  kontra proboja         TP10.0 SL 7.0 | n   31 | dobitnih 32.3% | bez troska -3.55 pipsa | sa troskom -4.58 (1.pol -4.58, 2.pol +0.00) t -1.7
+  Bollinger povratak     TP10.0 SL 7.0 | n   29 | dobitnih 31.0% | bez troska -3.90 pipsa | sa troskom -4.93 (1.pol -4.93, 2.pol +0.00) t -1.6
+USDJPY nema podataka
+vreme 1348 s
