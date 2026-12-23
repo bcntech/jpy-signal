@@ -339,8 +339,10 @@ def main():
         cena_stara = rows["CENA"]
         z20 = price_z(closes, 20)
         prejako = abs(z20) > PREJAKO
-        if prejako:
-            rows["CENA"] = -2 if z20 > 0 else 2
+        # postepen prelaz od 1 do 2 sigme (umesto skoka na 1.5), da zbir ne preskace izmedju dva osvezavanja
+        w = max(0.0, min(1.0, abs(z20) - 1.0))
+        if w > 0:
+            rows["CENA"] = int(round(cena_stara * (1 - w) - math.copysign(2.0, z20) * w))
         fer = fer_par(pair)
         if fer:
             rows["FER"] = max(-CAP_FER, min(CAP_FER, int(round(fer["z"] * CAP_FER / 2.0))))
@@ -436,7 +438,7 @@ def main():
         px = prosirenja[pair]
         print("   zbir bez FER i okretanja %+d" % px["stari"]
               + (" | fer cena %.5g (z %+.1f)" % (px["fer"]["cena"], px["fer"]["z"]) if px["fer"] else "")
-              + (" | PREJAKO otislo (20 dana z %+.1f), CENA okrenuta" % px["z20"] if px["prejako"] else ""))
+              + (" | PREJAKO otislo (20 dana z %+.1f), CENA oslabljena ili okrenuta" % px["z20"] if px["prejako"] else ""))
     for r in results:
         if r[1] is None:
             print(r[0], "-", ", ".join(r[3]))
