@@ -16,7 +16,7 @@ GROUPS = [["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD", "EU
 
 
 def fetch(symbols, key):
-    q = urllib.parse.urlencode({"symbol": ",".join(symbols), "interval": "1day", "outputsize": 60, "apikey": key})
+    q = urllib.parse.urlencode({"symbol": ",".join(symbols), "interval": "1day", "outputsize": 200, "apikey": key})
     req = urllib.request.Request("https://api.twelvedata.com/time_series?" + q, headers={"User-Agent": "izvestaj-skripta"})
     with urllib.request.urlopen(req, timeout=40) as r:
         data = json.loads(r.read().decode("utf-8"))
@@ -57,6 +57,8 @@ def main():
         out += "Nedostaju cene: " + ", ".join(missing) + "\n"
     open(os.path.join(ROOT, "izvestaj.txt"), "w", encoding="utf-8").write(out)
     print(out)
+    # dnevnik se dodaje ovde; workflow ga upisuje zajedno sa izvestajem
+    subprocess.run(["git", "add", "dnevnik.csv"], cwd=ROOT, check=False)
     return 0
 
 

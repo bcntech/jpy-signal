@@ -13,6 +13,9 @@ import re
 import sys
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import napredno  # noqa: E402
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
          "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD"]
@@ -47,6 +50,8 @@ VEZA_NAFTA = {"EUR/AUD": -0.24, "EUR/USD": -0.26, "EUR/CAD": -0.35, "EUR/NOK": -
 VEZA_BAKAR = {"XAU/EUR": 0.34, "XAU/GBP": 0.31, "XAU/AUD": 0.27, "XAU/NZD": 0.25, "XAU/USD": 0.38, "XAU/CAD": 0.34, "XAU/CHF": 0.38, "XAU/JPY": 0.38, "EUR/AUD": -0.15, "EUR/CAD": 0.1, "EUR/CHF": 0.15, "EUR/JPY": 0.21, "GBP/AUD": -0.16, "GBP/NZD": -0.11, "GBP/JPY": 0.12, "AUD/USD": 0.22, "AUD/CAD": 0.25, "AUD/CHF": 0.2, "AUD/JPY": 0.22, "NZD/CAD": 0.18, "NZD/CHF": 0.16, "NZD/JPY": 0.22, "USD/CAD": -0.1, "USD/NOK": -0.14, "USD/MXN": -0.15, "CAD/NOK": -0.11, "CAD/MXN": -0.13, "CHF/NOK": -0.11, "NOK/JPY": 0.15, "MXN/JPY": 0.16}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
+CAP_FER = 4      # izmereno: 4 je bolje od 3 i 6 (2023-2026), ali prednost je mala
+PREJAKO = 1.5    # 20-dnevni pomeraj u sigmama; posle toga je cena nastavljala samo u ~44% slucajeva, pa CENA okrece smer
 PRAG_IDEJE = 5
 RISK_NORM = 2.02
 
@@ -88,16 +93,21 @@ def usd_vrednost(prices):
     return u
 
 
-def roba_z(prices, sym):
-    """Petodnevni pomeraj robe u sigmama, izrazen prema korpi valuta (ne u dolarima), da ne ponavlja sam dolar."""
+def roba_niz(prices, sym):
+    """Cena robe prema korpi valuta (ne u dolarima), da ne ponavlja sam dolar: [(datum, vrednost)]."""
     u = usd_vrednost(prices)
     cc = [c for c in VALUTE if c != "XAU"]
     if sym not in prices or any(c not in u for c in cc):
-        return None
+        return []
     v = []
     for d, c in [(r[0], r[1]) for r in prices[sym]]:
         if all(d in u[x] for x in cc):
-            v.append(c / math.exp(sum(math.log(u[x][d]) for x in cc) / len(cc)))
+            v.append((d, c / math.exp(sum(math.log(u[x][d]) for x in cc) / len(cc))))
+    return v
+
+
+def roba_z(prices, sym):
+    v = [x[1] for x in roba_niz(prices, sym)][-60:]
     return price_z(v, 5) if len(v) > 30 else None
 
 
@@ -214,7 +224,9 @@ def price_z(closes, n):
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    prices = load_prices(sys.argv[1:])
+    duge = load_prices(sys.argv[1:])          # sva istorija (fer cena, opklade, dnevnik)
+    duge.update(sve_cene(duge))
+    prices = {k: v[-60:] for k, v in duge.items()}
     ser = load_series()
     sig = load_signal()
     notes = []
@@ -276,9 +288,42 @@ def main():
         ychg[cur] = zchg(lst, 5)
     us10 = zchg([v for _, v in yld_list(ser, "US10Y")], 5)
     results = []
-    izvedene = sve_cene(prices)
-    prices.update(izvedene)
-    for pair in PAIRS + sorted(izvedene):
+    izvedene = sorted(a + "/" + b for i, a in enumerate(VALUTE) for b in VALUTE[i + 1:]
+                      if a + "/" + b in prices and a + "/" + b not in PAIRS)
+    # fer cena: prinosi, berza, nafta i bakar kroz 120 dana
+    def dn(lst):
+        return [(dt.date.fromisoformat(d), v) for d, v in lst]
+    zaj = [[(r[0], math.log(r[1])) for r in duge.get("SPY", [])]]
+    zaj += [[(d, math.log(v)) for d, v in roba_niz(duge, x)] for x in ("BNO", "CPER")]
+    fer_star = {}
+    try:
+        with open(os.path.join(ROOT, "izvestaj.json"), encoding="utf-8") as f:
+            pj0 = json.load(f)
+        t0 = dt.datetime.strptime(pj0["generisano_utc"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+        if (now - t0).days < 3:
+            fer_star = {k: x["fer"] for k, x in pj0.get("sve", {}).items() if x.get("fer")}
+    except (OSError, ValueError, KeyError):
+        pass
+
+    def fer_par(pair):
+        base, quote = pair.split("/")
+        rz = None
+        if base == "XAU":
+            rz = [(d, -v) for d, v in dn(yld_list(ser, "US10Y"))]
+        elif base in YLD and quote in YLD:
+            lb, lq = dict(yld_list(ser, YLD[base])), dict(yld_list(ser, YLD[quote]))
+            rz = dn((d, lb[d] - lq[d]) for d in sorted(set(lb) & set(lq)))
+        elif base in YLD or quote not in YLD:
+            rz = dn(yld_list(ser, YLD.get(base, "US2Y")))
+        else:
+            rz = [(d, -v) for d, v in dn(yld_list(ser, YLD[quote]))]
+        if rz and all(zaj):
+            f = napredno.fer_cena(duge[pair], [rz] + zaj)
+            if f:
+                return {"z": round(f[0], 2), "cena": float("%.6g" % f[1])}
+        return fer_star.get(pair)
+    prosirenja, bez_fer = {}, 0
+    for pair in PAIRS + izvedene:
         if pair not in prices or len(prices[pair]) < 30:
             results.append((pair, None, {}, ["nema cena"]))
             continue
@@ -291,6 +336,16 @@ def main():
         sma = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
         zc_ = (price_z(closes, 10) / 0.94 + price_z(closes, 3) / 0.98 + sma / 1.79) / 2.52
         rows["CENA"] = units(zc_, CAP_CENA)
+        cena_stara = rows["CENA"]
+        z20 = price_z(closes, 20)
+        prejako = abs(z20) > PREJAKO
+        if prejako:
+            rows["CENA"] = -2 if z20 > 0 else 2
+        fer = fer_par(pair)
+        if fer:
+            rows["FER"] = max(-CAP_FER, min(CAP_FER, int(round(fer["z"] * CAP_FER / 2.0))))
+        else:
+            bez_fer += 1
         gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
         if base == "XAU":
             gv = -tone(sig, quote, now)
@@ -335,7 +390,9 @@ def main():
             zc = None
         rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
-        mx = (CAP_CENA + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
+        prosirenja[pair] = {"fer": fer, "prejako": prejako, "z20": round(z20, 2),
+                            "stari": total - rows.get("FER", 0) - rows["CENA"] + cena_stara}
+        mx = (CAP_CENA + (CAP_FER if fer else 0) + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
               + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair])
               + cap_of(VEZA_NAFTA.get(pair, 0.0)) + cap_of(VEZA_BAKAR.get(pair, 0.0)))
         sg = 1 if total >= 0 else -1
@@ -351,6 +408,8 @@ def main():
         lev = {"P": pv, "R1": 2 * pv - l, "S1": 2 * pv - h, "ATR": atr}
         results.append((pair, total, rows, [], pro, con, closes[-1], lev, mx))
     sve = [x for x in results if x[1] is not None]
+    if bez_fer:
+        notes.append("fer cena nedostaje za %d kombinacija" % bez_fer)
     # jacina valuta: prosek protiv svih ostalih valuta; zbir po parovima (osnovna +, kotirana -)
     cur = {}
     cnt = {}
@@ -374,6 +433,10 @@ def main():
         side = "BUY" if total > 0 else ("SELL" if total < 0 else "-")
         print("%s %s %+d od %d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, r[8], side, r[6], r[4], r[5]))
         print("   " + " ".join("%s %+d" % (k, v) for k, v in rows.items()))
+        px = prosirenja[pair]
+        print("   zbir bez FER i okretanja %+d" % px["stari"]
+              + (" | fer cena %.5g (z %+.1f)" % (px["fer"]["cena"], px["fer"]["z"]) if px["fer"] else "")
+              + (" | PREJAKO otislo (20 dana z %+.1f), CENA okrenuta" % px["z20"] if px["prejako"] else ""))
     for r in results:
         if r[1] is None:
             print(r[0], "-", ", ".join(r[3]))
@@ -403,8 +466,19 @@ def main():
             print("     slab signal, zbir %+d" % total)
         ideas.append({"par": pair, "slab": abs(total) < PRAG_IDEJE, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
                       "tp1": round(tp, dp), "napomena": warn.strip(" ()").replace(") (", ", ")})
+        sd = math.sqrt(sum(v * v for v in napredno.prinosi(prices[pair], 59).values()) / max(1, len(prices[pair]) - 1))
+        ideas[-1]["raspon5"] = round(cur_px * sd * math.sqrt(5), dp)
+        ideas[-1]["zbir"] = total
     if not top:
         print("  nema")
+    opk = napredno.opklade([(r[0], 1 if r[1] > 0 else -1) for r in top], duge)
+    if top:
+        print("  Stvarno nezavisnih opklada: %.1f od %d. Grupe istih: %s" % (
+            opk["nezavisnih"], opk["ideja"], " | ".join(", ".join(g) for g in opk["grupe"])))
+        for i in ideas:
+            g = next(g for g in opk["grupe"] if i["par"] in g)
+            i["isto_kao"] = g[0] if g[0] != i["par"] else None
+            i["u_grupi"] = len(g)
     print()
     print("Jacina valuta (prosek po parovima):")
     for c, v in sorted(cur.items(), key=lambda x: -x[1] / cnt[x[0]]):
@@ -436,20 +510,39 @@ def main():
                 juce = {"utc": pre_utc, "parovi": {k: {"zbir": x["zbir"], "cena": x["cena"]} for k, x in pre.items()}}
         except (OSError, ValueError):
             pass
+        # dnevnik: prvi izvestaj radnog dana, posle 6h po Beogradu
+        bg = now.astimezone(ZoneInfo("Europe/Belgrade"))
+        novi = []
+        if bg.weekday() < 5 and bg.hour >= 6:
+            idx = {i["par"]: i for i in ideas}
+            for r in results:
+                if r[1] is None:
+                    continue
+                k, i = r[0], idx.get(r[0])
+                pr = napredno.prinosi(prices[k], 59)
+                novi.append({"datum": bg.date().isoformat(), "bar": prices[k][-1][0].isoformat(), "par": k, "zbir": str(r[1]),
+                             "zbir_stari": str(prosirenja[k]["stari"]), "fer": str(r[2].get("FER", "")), "cena": repr(r[6]),
+                             "sd": "%.6f" % math.sqrt(sum(v * v for v in pr.values()) / len(pr)),
+                             "ideja": "" if not i else i["strana"].split()[0] + (" trziste" if "iza nivoa" in i["napomena"] else " limit"),
+                             "ulaz": i["ulaz"] if i else "", "sl": i["sl"] if i else "", "tp": i["tp1"] if i else "",
+                             "ishod5": "", "ideja_ishod": ""})
+        tacnost = napredno.dnevnik(os.path.join(ROOT, "dnevnik.csv"), bg.date().isoformat(), novi, duge)
         data = {
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
                       "vix_z": None if vix_z is None else round(vix_z, 2)},
             "roba": {"utc": roba_utc, "NAFTA": None if roba["NAFTA"] is None else round(roba["NAFTA"], 2),
                      "BAKAR": None if roba["BAKAR"] is None else round(roba["BAKAR"], 2)},
-            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
+            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2], **prosirenja[r[0]]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
             "prethodno_utc": pre_utc,
             "juce": juce,
-            "sve": {x[0]: {"z": x[1], "max": x[8], "cena": x[6], "za": x[4], "protiv": x[5], "r": x[2]} for x in sve},
+            "sve": {x[0]: {"z": x[1], "max": x[8], "cena": x[6], "za": x[4], "protiv": x[5], "r": x[2], **prosirenja[x[0]]} for x in sve},
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
             "ideje": ideas,
+            "opklade": opk,
+            "tacnost": tacnost,
             "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
             "upozorenja": notes,
         }
