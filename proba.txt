@@ -1,54 +1,5 @@
-serija DE2Y t=0s
-serija DE10Y t=0s
-serija UK5Y t=1s
-serija UK10Y t=3s
-serija BOERATE t=5s
-serija CH2Y t=5s
-serija CH10Y t=6s
-serija US2Y t=8s
-serija US10Y t=9s
-serija JP2Y t=9s
-serija CA2Y t=11s
-serija NO3Y t=11s
-serija AU6M t=12s
-serija RATE_AUD t=13s
-serija RATE_CAD t=13s
-serija RATE_NOK t=13s
-serija VIX t=14s
-serija COT_EUR t=14s
-serija COT_GBP t=14s
-serija COT_JPY t=14s
-serija COT_CHF t=14s
-serija COT_AUD t=14s
-serija COT_CAD t=14s
-serija COT_NZD t=14s
-serija COT_MXN t=14s
-serija COT_XAU t=15s
-serija CISS t=15s
-#STATUS DE2Y OK izvor=1 novih=400 zadnji=2026-12-23
-#STATUS DE10Y OK izvor=1 novih=400 zadnji=2026-12-23
-#STATUS UK5Y OK izvor=1 novih=498 +Riksbank=3(od 2026-12-18) zadnji=2026-12-22
-#STATUS UK10Y OK izvor=1 novih=498 +Riksbank=3(od 2026-12-18) zadnji=2026-12-22
-#STATUS BOERATE OK izvor=1 novih=501 zadnji=2026-12-22
-#STATUS CH2Y OK izvor=1 novih=372 zadnji=2026-11-30
-#STATUS CH10Y OK izvor=1 novih=377 zadnji=2026-12-22
-#STATUS US2Y OK izvor=1 novih=244 zadnji=2026-12-22
-#STATUS US10Y OK izvor=1 novih=244 zadnji=2026-12-22
-#STATUS JP2Y OK izvor=1 novih=12957 zadnji=2026-12-22
-#STATUS CA2Y OK izvor=1 novih=388 zadnji=2026-12-21
-#STATUS NO3Y OK izvor=1 novih=395 zadnji=2026-12-22
-#STATUS AU6M OK izvor=1 novih=4013 zadnji=2026-12-22
-#STATUS RATE_AUD OK izvor=1 novih=4044 zadnji=2026-12-22
-#STATUS RATE_CAD OK izvor=1 novih=402 zadnji=2026-12-21
-#STATUS RATE_NOK OK izvor=1 novih=396 zadnji=2026-12-22
-#STATUS VIX OK izvor=1 novih=9343 zadnji=2026-12-22
-#STATUS COT_EUR OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_GBP OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_JPY OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_CHF OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_AUD OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_CAD OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_NZD OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_MXN OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS COT_XAU OK izvor=1 novih=51 zadnji=2026-12-16
-#STATUS CISS OK izvor=1 novih=405 zadnji=2026-12-18
+## novi 78147 ﻿"CubeId";"rendeiduebd"\n"PublishingDate";"2026-12-01 14:30"\n\n"Date";"D0";"D1";"Value"\n"2022-06-01";"CHF";"2J";"-0.038"\n"2022-06-01";"CHF";"10J";"0.866"\n"2022-06-02";"CHF";"2J";"0.042"\n"2022-06-02";"CHF";"10J";"0.93"\n"2022-06-03";"CHF";"2J";"0.088"\n"2022-06-03";"CHF";"10J";"0.962"\n"2022-06- ... 026-11-24";"CHF";"10J";"0.563"\n"2026-11-25";"CHF";"2J";"0.351"\n"2026-11-25";"CHF";"10J";"0.556"\n"2026-11-26";"CHF";"2J";"0.377"\n"2026-11-26";"CHF";"10J";"0.575"\n"2026-11-27";"CHF";"2J";"0.395"\n"2026-11-27";"CHF";"10J";"0.589"\n"2026-11-30";"CHF";"2J";"0.376"\n"2026-11-30";"CHF";"10J";"0.583"\n
+## stari 22202 ﻿"CubeId";"rendoblid"\n"PublishingDate";"2025-09-01 14:29"\n\n"Date";"D0";"Value"\n"2022-06-01";"2J";"-0.038"\n"2022-06-02";"2J";"0.042"\n"2022-06-03";"2J";"0.088"\n"2022-06-06";"2J";\n"2022-06-07";"2J";"0.096"\n"2022-06-08";"2J";"0.111"\n"2022-06-09";"2J";"0.004"\n"2022-06-10";"2J";"0.184"\n"2022-0 ... 7-17";"2J";"-0.057"\n"2025-07-18";"2J";"-0.045"\n"2025-07-21";"2J";"-0.064"\n"2025-07-22";"2J";"-0.095"\n"2025-07-23";"2J";"-0.101"\n"2025-07-24";"2J";"-0.086"\n"2025-07-25";"2J";"-0.075"\n"2025-07-28";"2J";"-0.129"\n"2025-07-29";"2J";"-0.12"\n"2025-07-30";"2J";"-0.118"\n"2025-07-31";"2J";"-0.083"\n
+## rss 70205 <?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:cb="http://www.cbwiki.net/wiki/index.php/Specification_1.2/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" versi ... "http://www.cbwiki.net/wiki/index.php/RSS-CB_1.2_RDF_Schema#ObservationPeriod" />\n            <cb:frequency>daily</cb:frequency>\n            <cb:period>2026-12-17</cb:period>\n          </cb:observationPeriod>\n        </cb:interestRate>\n      </cb:statistics>\n    </item>\n  </channel>\n</rss>\n
+## kal 6819 [{"title":"Private Sector Credit m\/m","country":"AUD","date":"2026-12-20T19:30:00-05:00","impact":"Low","forecast":"0.4%","previous":"0.4%"},{"title":"1-y Loan Prime Rate","country":"CNY","date":"2026-12-20T20:00:00-05:00","impact":"Low","forecast":"3.00%","previous":"3.00%"},{"title":"5-y Loan Pri ... 5:00","impact":"Holiday","forecast":"","previous":""},{"title":"Bank Holiday","country":"CAD","date":"2026-12-25T08:00:00-05:00","impact":"Holiday","forecast":"","previous":""},{"title":"Bank Holiday","country":"USD","date":"2026-12-25T08:00:00-05:00","impact":"Holiday","forecast":"","previous":""}]
+## kaln 42 GRESKA HTTPError HTTP Error 404: Not Found ... GRESKA HTTPError HTTP Error 404: Not Found
