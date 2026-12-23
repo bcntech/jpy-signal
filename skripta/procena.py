@@ -556,6 +556,18 @@ def main():
                 x["razlika_cena"] = round(x["cena"] - pre[x["par"]]["cena"], 5)
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
+        # mali fajl za JForex panele: par;zbir;povratak;FER;PREJAKO;max;fer_cena;prejako(0/1);strana;ulaz;SL;TP1  (ulaz samo za ideje sa stranice)
+        idx = {i["par"]: i for i in ideas if not i["slab"]}
+        with open(os.path.join(ROOT, "panel.txt"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("#utc=%s\n" % data["generisano_utc"])
+            for r in results:
+                if r[1] is None:
+                    continue
+                x, i = prosirenja[r[0]], idx.get(r[0])
+                v = x["povratak"]
+                f.write(";".join(str(k) for k in (r[0], r[1], v["z"], v["FER"], v["PREJAKO"], v["max"], x["fer"]["cena"] if x["fer"] else "",
+                                                  int(x["prejako"]), i["strana"].split()[0] if i else "-", i["ulaz"] if i else "-",
+                                                  i["sl"] if i else "-", i["tp1"] if i else "-")) + "\n")
 
 
 if __name__ == "__main__":
