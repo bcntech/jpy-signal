@@ -1,0 +1,60 @@
+SERIES len=35729
+SEGVB2YC SE GVB 2 Year 1987-01-07 2026-12-22 False
+SEGVB5YC SE GVB 5 Year 1985-01-02 2026-12-22 False
+SEGVB7YC SE GVB 7 Year 1987-01-02 2026-12-22 False
+SEGVB10YC SE GVB 10 Year 1987-01-02 2026-12-22 False
+SEGVB5YSTFIXC SE STFIX 5 Year 1990-07-02 2019-12-30 True
+USGVB5Y US 5 Year 1987-02-02 2026-12-22 False
+JPGVB5Y JP 5 Year 1987-03-23 2026-12-22 False
+DEGVB5Y DE 5 Year 1987-02-09 2026-12-22 False
+NLGVB5Y NL 5 Year 1987-02-09 2026-12-22 False
+FRGVB5Y FR 5 Year 1988-02-08 2026-12-22 False
+GBGVB5Y GB 5 Year 1987-01-02 2026-12-22 False
+EMGVB5Y EU 5 Year 1999-01-04 2026-12-22 False
+USGVB10Y US 10 Year 1991-01-02 2026-12-22 False
+JPGVB10Y JP 10 Year 1987-01-05 2026-12-22 False
+DEGVB10Y DE 10 Year 1987-02-09 2026-12-22 False
+NLGVB10Y NL 10 Year 1987-02-09 2026-12-22 False
+FRGVB10Y FR 10 Year 1988-02-08 2026-12-22 False
+GBGVB10Y GB 10 Year 1987-01-02 2026-12-22 False
+EMGVB10Y EU 10 Year 1999-01-04 2026-12-22 False
+NOGVB10Y NO 10 Year 1990-05-31 2026-12-22 False
+DKGVB10Y DK 10 Year 1982-01-04 2026-12-22 False
+FIGVB10Y FI 10 Year 1990-04-02 2026-12-22 False
+GBGVB5Y [{"date":"2026-11-20","value":4.8911},{"date":"2026-11-23","value":4.8873},{"date":"2026-11-24","value":4.8747},{"date":"2026-11-25","value":4.8002},{"date":"2026-11-26","value":4.8365},{"date":"2026-11-27","value":4.875},{"date":"2026-11-30","value":4.868},{"date":"2026-12-01","value":4.9541},{"date":"2026-12-02","value":4.9293},{"date":"2026-12-03","value":4.9499},{"date":"2026-12-04","value":4.8918},{"date":"2026-12-07","value":4.8507},{"date":"2026-12-08","value":4.849},{"date":"2026-12-09","value":4.8272},{"date":"2026-12-10","value":4.8226},{"date":"2026-12-11","value":4.7232},{"date":"2026-12-14","value":4.6803},{"date":"2026-12-15","value":4.6443},{"date":"2026-12-16","value":4.6388},{"date":"2026-12-17","value":4.7064},{"date":"2026-12-18","value":4.6745},{"date":"2026-12-21","value":4.67},{"date":"2026-12-22","value":4.6814}]
+GBGVB10Y [{"date":"2026-11-20","value":5.2427},{"date":"2026-11-23","value":5.2047},{"date":"2026-11-24","value":5.1936},{"date":"2026-11-25","value":5.136},{"date":"2026-11-26","value":5.1575},{"date":"2026-11-27","value":5.1784},{"date":"2026-11-30","value":5.1787},{"date":"2026-12-01","value":5.2579},{"date":"2026-12-02","value":5.2448},{"date":"2026-12-03","value":5.2491},{"date":"2026-12-04","value":5.1774},{"date":"2026-12-07","value":5.1466},{"date":"2026-12-08","value":5.1241},{"date":"2026-12-09","value":5.1306},{"date":"2026-12-10","value":5.1118},{"date":"2026-12-11","value":5.0319},{"date":"2026-12-14","value":5.0183},{"date":"2026-12-15","value":4.9729},{"date":"2026-12-16","value":4.9671},{"date":"2026-12-17","value":5.0396},{"date":"2026-12-18","value":5.0165},{"date":"2026-12-21","value":5.0348},{"date":"2026-12-22","value":5.0327}]
+GBGVB2Y 
+## https://www.dmo.gov.uk/data/XmlDataReport?reportCode=D10B len=104 
+
+
+
+
+<Error><ErrorDetails Message="Report code 'D10B' cannot be exported as an XML file."/></Error>
+## https://www.dmo.gov.uk/data/XmlDataReport?reportCode=D4H len=15238 <head><title>ShieldSquare Captcha</title><script type="text/javascript">
+	window.SSJSInternal = 18155;
+
+	var __uzdbm_1 = "608e9559-b865-4a08-af33-c9bc3bb8d70e";
+	var __uzdbm_2 = "ZTQ5YzhjN2UtYmhiei00NjFlLWJhNDctZTZkMWFkNzZiODk2JDUyLjE1NC4xOS4yMzU=";
+	
+	(function(w, d, e, u, c, g, a, b){
+		w["SSJSConnectorObj"] = w["SSJSConnectorObj"] || {ss_cid : c, domain_info: g};
+		a = d.createElement(e);
+		a.async = true;
+		a.src = u;
+		b = d.getElementsByTagName(e)[0];
+		b.parentNode.insertBefore(a, b);
+	})
+## https://www.dmo.gov.uk/data/pdfdatareport?reportCode=D10B len=15238 <head><title>ShieldSquare Captcha</title><script type="text/javascript">
+	window.SSJSInternal = 18155;
+
+	var __uzdbm_1 = "abdf53ea-17da-44a9-9f10-c4b85469e5ed";
+	var __uzdbm_2 = "NTA4NjVjNzYtYmhiei00OWFlLWI4YTctN2IxMWUyZGVlOTYyJDUyLjE1NC4xOS4yMzU=";
+	
+	(function(w, d, e, u, c, g, a, b){
+		w["SSJSConnectorObj"] = w["SSJSConnectorObj"] || {ss_cid : c, domain_info: g};
+		a = d.createElement(e);
+		a.async = true;
+		a.src = u;
+		b = d.getElementsByTagName(e)[0];
+		b.parentNode.insertBefore(a, b);
+	})
