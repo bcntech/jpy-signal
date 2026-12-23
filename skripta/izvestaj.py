@@ -25,7 +25,23 @@ def fetch(symbols, key):
     return ok, bad
 
 
+def skini_kalendar():
+    """Forex Factory nedeljni kalendar (bez kljuca). Ako ne uspe, ostaje prethodni fajl."""
+    put = os.path.join(ROOT, "kalendar.json")
+    try:
+        req = urllib.request.Request("https://nfs.faireconomy.media/ff_calendar_thisweek.json", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            j = json.loads(r.read().decode("utf-8"))
+        j = [e for e in j if e.get("impact") in ("High", "Holiday")]
+        if j:
+            with open(put, "w", encoding="utf-8") as f:
+                json.dump({"skinuto": time.strftime("%Y-%m-%d %H:%M", time.gmtime()), "dogadjaji": j}, f, ensure_ascii=False, indent=0)
+    except Exception as e:  # noqa
+        print("Kalendar nije skinut:", type(e).__name__)
+
+
 def main():
+    skini_kalendar()
     key = os.environ.get("TD_KEY", "").strip()
     if not key:
         print("Nema TD_KEY u okruzenju (GitHub Secrets).")
@@ -58,7 +74,7 @@ def main():
     open(os.path.join(ROOT, "izvestaj.txt"), "w", encoding="utf-8").write(out)
     print(out)
     # dnevnik se dodaje ovde; workflow ga upisuje zajedno sa izvestajem
-    subprocess.run(["git", "add", "dnevnik.csv"], cwd=ROOT, check=False)
+    subprocess.run(["git", "add", "dnevnik.csv", "kalendar.json"], cwd=ROOT, check=False)
     return 0
 
 

@@ -1,5 +1,6 @@
 """Fer cena, broj stvarno nezavisnih opklada i dnevnik tacnosti (bez spoljnih biblioteka)."""
 import csv
+import json
 import datetime as dt
 import math
 import os
@@ -99,7 +100,7 @@ def opklade(ideje, cene):
 
 
 # ---------------- dnevnik ----------------
-KOL = ["datum", "bar", "par", "zbir", "zbir_stari", "fer", "cena", "sd", "ideja", "ulaz", "sl", "tp", "ishod5", "ideja_ishod"]
+KOL = ["datum", "bar", "par", "zbir", "povratak", "spojeno", "cena", "sd", "ideja", "ulaz", "sl", "tp", "ishod5", "ideja_ishod"]
 
 
 def citaj(put):
@@ -163,5 +164,26 @@ def dnevnik(put, danas, novi, cene):
     ish = [z["ideja_ishod"] for z in got if z["ideja"]]
     return {"od": zap[0]["datum"] if zap else None, "upisano": len(zap), "zavrseno": len(got),
             "dana": len({z["datum"] for z in got}),
-            "zbir": pog("zbir", 1), "zbir5": pog("zbir", 5), "stari5": pog("zbir_stari", 5), "fer": pog("fer", 2),
+            "zbir": pog("zbir", 1), "zbir5": pog("zbir", 5), "povratak3": pog("povratak", 3), "spojeno5": pog("spojeno", 5),
             "ideje": {k: ish.count(k) for k in ("TP", "SL", "istek", "bez ulaza")}}
+
+
+# ---------------- kalendar ----------------
+def kalendar(put, now):
+    """Jaki dogadjaji od pre 2 h do kraja nedelje: [{utc, val, ime, prog, pre}] + praznici. Datum iz izvora nosi svoj pomeraj."""
+    try:
+        with open(put, encoding="utf-8") as f:
+            j = json.load(f)
+    except (OSError, ValueError):
+        return None
+    jaki, praznici = [], {}
+    for e in j.get("dogadjaji", []):
+        t = dt.datetime.fromisoformat(e["date"]).astimezone(dt.timezone.utc)
+        if e["impact"] == "High" and t > now - dt.timedelta(hours=2):
+            jaki.append({"utc": t.strftime("%Y-%m-%d %H:%M"), "val": e["country"], "ime": e["title"][:60],
+                         "prog": e.get("forecast", ""), "pre": e.get("previous", "")})
+        elif e["impact"] == "Holiday" and t.date() >= now.date():
+            praznici.setdefault(e["date"][:10], [])
+            if e["country"] not in praznici[e["date"][:10]]:
+                praznici[e["date"][:10]].append(e["country"])
+    return {"skinuto": j.get("skinuto"), "jaki": sorted(jaki, key=lambda x: x["utc"]), "praznici": praznici}

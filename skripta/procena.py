@@ -23,7 +23,7 @@ BR_IDEJA = 5
 GOVOR_DANA = 3.0
 # rezervne kamate (%), samo ako nema ni u signal.txt ni u podaci.txt (RATE_AUD/CAD/NOK se citaju same); proveri CHF i MXN povremeno
 KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0, "MXN": 6.25, "NOK": 4.5}  # provereno 22.12.2026
-YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y", "JPY": "JP2Y", "CAD": "CA2Y", "NOK": "NO3Y", "AUD": "AU6M"}
+YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y", "JPY": "JP2Y", "CAD": "CA2Y", "NOK": "NO3Y", "AUD": "AU6M", "CHF": "CH10Y"}   # CH: 2g se objavljuje mesecno, 10g dnevno
 AU_SKALA = 1.72   # 6m kamata se pomera slabije od 2g prinosa
 
 
@@ -44,14 +44,15 @@ def lv(z, cap):
 UNIT = 0.15
 # Kad nijedna valuta para nema svoj prinos, RAZL gleda americki 2g prinos.
 VALUTE = ["XAU", "EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "NOK", "MXN", "JPY"]
-VEZA_RAZL = {"XAU/EUR": 0.17, "XAU/GBP": 0.0, "XAU/AUD": 0.17, "XAU/NZD": 0.12, "XAU/USD": 0.27, "XAU/CAD": 0.22, "XAU/CHF": 0.13, "XAU/NOK": 0.0, "XAU/MXN": 0.2, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.28, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.38, "EUR/CHF": 0.29, "EUR/NOK": 0.28, "EUR/MXN": 0.0, "EUR/JPY": 0.38, "GBP/AUD": 0.29, "GBP/NZD": 0.13, "GBP/USD": 0.33, "GBP/CAD": 0.38, "GBP/CHF": 0.0, "GBP/NOK": 0.36, "GBP/MXN": 0.0, "GBP/JPY": 0.34, "AUD/NZD": 0.29, "AUD/USD": 0.33, "AUD/CAD": 0.32, "AUD/CHF": 0.27, "AUD/NOK": 0.35, "AUD/MXN": 0.0, "AUD/JPY": 0.27, "NZD/USD": 0.36, "NZD/CAD": 0.3, "NZD/CHF": 0.0, "NZD/NOK": 0.24, "NZD/MXN": -0.34, "NZD/JPY": 0.13, "USD/CAD": 0.5, "USD/CHF": 0.44, "USD/NOK": 0.43, "USD/MXN": 0.0, "USD/JPY": 0.52, "CAD/CHF": 0.31, "CAD/NOK": 0.41, "CAD/MXN": 0.0, "CAD/JPY": 0.45, "CHF/NOK": 0.24, "CHF/MXN": -0.33, "CHF/JPY": 0.21, "NOK/MXN": 0.0, "NOK/JPY": 0.35, "MXN/JPY": 0.0}
-VEZA_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": -0.15, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": -0.14, "EUR/AUD": -0.47, "EUR/NZD": -0.36, "EUR/USD": 0.22, "EUR/CAD": -0.1, "EUR/CHF": 0.0, "EUR/NOK": -0.3, "EUR/MXN": -0.27, "EUR/JPY": 0.0, "GBP/AUD": -0.32, "GBP/NZD": -0.21, "GBP/USD": 0.34, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": -0.17, "GBP/MXN": -0.2, "GBP/JPY": 0.23, "AUD/NZD": 0.24, "AUD/USD": 0.48, "AUD/CAD": 0.42, "AUD/CHF": 0.44, "AUD/NOK": 0.0, "AUD/MXN": 0.0, "AUD/JPY": 0.42, "NZD/USD": 0.42, "NZD/CAD": 0.24, "NZD/CHF": 0.34, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.31, "USD/CHF": 0.0, "USD/NOK": -0.33, "USD/MXN": -0.31, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.21, "CAD/MXN": -0.18, "CAD/JPY": 0.22, "CHF/NOK": -0.29, "CHF/MXN": -0.26, "CHF/JPY": 0.0, "NOK/MXN": 0.0, "NOK/JPY": 0.31, "MXN/JPY": 0.24}
-VEZA_NAFTA = {"EUR/AUD": -0.24, "EUR/USD": -0.26, "EUR/CAD": -0.35, "EUR/NOK": -0.41, "GBP/AUD": -0.18, "GBP/USD": -0.23, "GBP/CAD": -0.27, "GBP/NOK": -0.35, "AUD/NZD": 0.19, "AUD/JPY": 0.14, "NZD/CAD": -0.16, "NZD/NOK": -0.31, "CAD/CHF": 0.26, "CAD/NOK": -0.16, "CAD/JPY": 0.15, "CHF/NOK": -0.29, "NOK/JPY": 0.23}
-VEZA_BAKAR = {"XAU/EUR": 0.34, "XAU/GBP": 0.31, "XAU/AUD": 0.27, "XAU/NZD": 0.25, "XAU/USD": 0.38, "XAU/CAD": 0.34, "XAU/CHF": 0.38, "XAU/JPY": 0.38, "EUR/AUD": -0.15, "EUR/CAD": 0.1, "EUR/CHF": 0.15, "EUR/JPY": 0.21, "GBP/AUD": -0.16, "GBP/NZD": -0.11, "GBP/JPY": 0.12, "AUD/USD": 0.22, "AUD/CAD": 0.25, "AUD/CHF": 0.2, "AUD/JPY": 0.22, "NZD/CAD": 0.18, "NZD/CHF": 0.16, "NZD/JPY": 0.22, "USD/CAD": -0.1, "USD/NOK": -0.14, "USD/MXN": -0.15, "CAD/NOK": -0.11, "CAD/MXN": -0.13, "CHF/NOK": -0.11, "NOK/JPY": 0.15, "MXN/JPY": 0.16}
+VEZA_RAZL = {"XAU/EUR": 0.17, "XAU/GBP": 0.0, "XAU/AUD": 0.17, "XAU/NZD": 0.12, "XAU/USD": 0.27, "XAU/CAD": 0.22, "XAU/CHF": 0.13, "XAU/NOK": 0.0, "XAU/MXN": 0.2, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.28, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.38, "EUR/CHF": 0.28, "EUR/NOK": 0.28, "EUR/MXN": 0.0, "EUR/JPY": 0.38, "GBP/AUD": 0.29, "GBP/NZD": 0.13, "GBP/USD": 0.33, "GBP/CAD": 0.38, "GBP/CHF": 0.19, "GBP/NOK": 0.36, "GBP/MXN": 0.0, "GBP/JPY": 0.34, "AUD/NZD": 0.29, "AUD/USD": 0.33, "AUD/CAD": 0.32, "AUD/CHF": 0.21, "AUD/NOK": 0.35, "AUD/MXN": 0.0, "AUD/JPY": 0.27, "NZD/USD": 0.36, "NZD/CAD": 0.3, "NZD/CHF": 0.0, "NZD/NOK": 0.24, "NZD/MXN": -0.34, "NZD/JPY": 0.13, "USD/CAD": 0.5, "USD/CHF": 0.43, "USD/NOK": 0.43, "USD/MXN": 0.0, "USD/JPY": 0.52, "CAD/CHF": 0.33, "CAD/NOK": 0.41, "CAD/MXN": 0.0, "CAD/JPY": 0.45, "CHF/NOK": 0.21, "CHF/MXN": 0.0, "CHF/JPY": 0.31, "NOK/MXN": 0.0, "NOK/JPY": 0.35, "MXN/JPY": 0.0}
+VEZA_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": -0.15, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": -0.14, "EUR/AUD": -0.47, "EUR/NZD": -0.36, "EUR/USD": 0.22, "EUR/CAD": -0.1, "EUR/CHF": 0.0, "EUR/NOK": -0.3, "EUR/MXN": -0.27, "EUR/JPY": 0.0, "GBP/AUD": -0.32, "GBP/NZD": -0.21, "GBP/USD": 0.34, "GBP/CAD": 0.0, "GBP/CHF": 0.22, "GBP/NOK": -0.17, "GBP/MXN": -0.2, "GBP/JPY": 0.23, "AUD/NZD": 0.24, "AUD/USD": 0.48, "AUD/CAD": 0.42, "AUD/CHF": 0.43, "AUD/NOK": 0.0, "AUD/MXN": 0.0, "AUD/JPY": 0.42, "NZD/USD": 0.42, "NZD/CAD": 0.24, "NZD/CHF": 0.34, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.31, "USD/CHF": 0.0, "USD/NOK": -0.33, "USD/MXN": -0.31, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.21, "CAD/MXN": -0.18, "CAD/JPY": 0.22, "CHF/NOK": -0.29, "CHF/MXN": -0.23, "CHF/JPY": 0.11, "NOK/MXN": 0.0, "NOK/JPY": 0.31, "MXN/JPY": 0.24}
+VEZA_NAFTA = {"EUR/AUD": -0.24, "EUR/USD": -0.26, "EUR/CAD": -0.35, "EUR/NOK": -0.41, "GBP/AUD": -0.18, "GBP/USD": -0.23, "GBP/CAD": -0.27, "GBP/NOK": -0.35, "AUD/NZD": 0.19, "AUD/JPY": 0.14, "NZD/CAD": -0.16, "NZD/NOK": -0.31, "CAD/CHF": 0.31, "CAD/NOK": -0.16, "CAD/JPY": 0.15, "CHF/NOK": -0.34, "NOK/JPY": 0.23}
+VEZA_BAKAR = {"XAU/EUR": 0.34, "XAU/GBP": 0.31, "XAU/AUD": 0.27, "XAU/NZD": 0.25, "XAU/USD": 0.38, "XAU/CAD": 0.34, "XAU/CHF": 0.38, "XAU/JPY": 0.38, "EUR/AUD": -0.15, "EUR/CAD": 0.1, "EUR/CHF": 0.17, "EUR/JPY": 0.21, "GBP/AUD": -0.16, "GBP/NZD": -0.11, "GBP/JPY": 0.12, "AUD/USD": 0.22, "AUD/CAD": 0.25, "AUD/CHF": 0.21, "AUD/JPY": 0.22, "NZD/CAD": 0.18, "NZD/CHF": 0.16, "NZD/JPY": 0.22, "USD/CAD": -0.1, "USD/NOK": -0.14, "USD/MXN": -0.15, "CAD/NOK": -0.11, "CAD/MXN": -0.13, "CHF/NOK": -0.12, "NOK/JPY": 0.15, "MXN/JPY": 0.16, "CHF/MXN": -0.13}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
-CAP_FER = 4      # izmereno: 4 je bolje od 3 i 6 (2023-2026), ali prednost je mala
-PREJAKO = 1.5    # 20-dnevni pomeraj u sigmama; posle toga je cena nastavljala samo u ~44% slucajeva, pa CENA okrece smer
+# POVRATAK je POSEBAN broj (ne ulazi u zbir): FER do 4 + PREJAKO do 2
+CAP_FER, CAP_OKRET = 4, 2
+PREJAKO = 1.5    # 20-dnevni pomeraj u sigmama za upozorenje
 PRAG_IDEJE = 5
 RISK_NORM = 2.02
 
@@ -255,12 +256,12 @@ def main():
         for k, v in roba.items():
             if v is None:
                 notes.append(k + " nedostaje, red je 0")
-    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE", "JP2Y", "CA2Y", "NO3Y", "AU6M"):
+    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE", "JP2Y", "CA2Y", "NO3Y", "AU6M", "CH10Y"):
         if k in ser:
             last = max(ser[k])
             age = (now.date() - dt.date.fromisoformat(last)).days
             # Banka Engleske objavljuje sa kasnjenjem od oko 3 radna dana, to nije greska
-            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 6 if k in ("JP2Y", "CA2Y", "NO3Y", "AU6M") else 4
+            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 6 if k in ("JP2Y", "CA2Y", "NO3Y", "AU6M", "CH10Y") else 4
             if age > lim:
                 notes.append("%s star %d dana" % (k, age))
         else:
@@ -336,18 +337,16 @@ def main():
         sma = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
         zc_ = (price_z(closes, 10) / 0.94 + price_z(closes, 3) / 0.98 + sma / 1.79) / 2.52
         rows["CENA"] = units(zc_, CAP_CENA)
-        cena_stara = rows["CENA"]
+        # poseban broj POVRATAK: udaljenost od fer cene + prejak pomeraj za 20 dana (postepeno od 1 do 2 sigme)
         z20 = price_z(closes, 20)
-        prejako = abs(z20) > PREJAKO
-        # postepen prelaz od 1 do 2 sigme (umesto skoka na 1.5), da zbir ne preskace izmedju dva osvezavanja
         w = max(0.0, min(1.0, abs(z20) - 1.0))
-        if w > 0:
-            rows["CENA"] = int(round(cena_stara * (1 - w) - math.copysign(2.0, z20) * w))
+        okret = int(round(-math.copysign(CAP_OKRET, z20) * w)) if w > 0 else 0
         fer = fer_par(pair)
-        if fer:
-            rows["FER"] = max(-CAP_FER, min(CAP_FER, int(round(fer["z"] * CAP_FER / 2.0))))
-        else:
+        if not fer:
             bez_fer += 1
+        fer_u = max(-CAP_FER, min(CAP_FER, int(round(fer["z"] * CAP_FER / 2.0)))) if fer else 0
+        prosirenja[pair] = {"fer": fer, "prejako": abs(z20) > PREJAKO, "z20": round(z20, 2),
+                            "povratak": {"z": fer_u + okret, "FER": fer_u, "PREJAKO": okret, "max": CAP_FER + CAP_OKRET}}
         gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
         if base == "XAU":
             gv = -tone(sig, quote, now)
@@ -392,9 +391,7 @@ def main():
             zc = None
         rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
-        prosirenja[pair] = {"fer": fer, "prejako": prejako, "z20": round(z20, 2),
-                            "stari": total - rows.get("FER", 0) - rows["CENA"] + cena_stara}
-        mx = (CAP_CENA + (CAP_FER if fer else 0) + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
+        mx = (CAP_CENA + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
               + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair])
               + cap_of(VEZA_NAFTA.get(pair, 0.0)) + cap_of(VEZA_BAKAR.get(pair, 0.0)))
         sg = 1 if total >= 0 else -1
@@ -436,9 +433,11 @@ def main():
         print("%s %s %+d od %d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, r[8], side, r[6], r[4], r[5]))
         print("   " + " ".join("%s %+d" % (k, v) for k, v in rows.items()))
         px = prosirenja[pair]
-        print("   zbir bez FER i okretanja %+d" % px["stari"]
-              + (" | fer cena %.5g (z %+.1f)" % (px["fer"]["cena"], px["fer"]["z"]) if px["fer"] else "")
-              + (" | PREJAKO otislo (20 dana z %+.1f), CENA oslabljena ili okrenuta" % px["z20"] if px["prejako"] else ""))
+        pv = px["povratak"]
+        print("   POSEBNO (van zbira) povratak %+d od %d: FER %+d PREJAKO %+d" % (pv["z"], pv["max"], pv["FER"], pv["PREJAKO"])
+              + (" | fer cena %.5g" % px["fer"]["cena"] if px["fer"] else "")
+              + (" | prejako otislo za 20 dana (z %+.1f)" % px["z20"] if px["prejako"] else "")
+              + (" | PROTIV zbira" if pv["z"] * total < 0 and abs(pv["z"]) >= 3 else ""))
     for r in results:
         if r[1] is None:
             print(r[0], "-", ", ".join(r[3]))
@@ -471,6 +470,7 @@ def main():
         sd = math.sqrt(sum(v * v for v in napredno.prinosi(prices[pair], 59).values()) / max(1, len(prices[pair]) - 1))
         ideas[-1]["raspon5"] = round(cur_px * sd * math.sqrt(5), dp)
         ideas[-1]["zbir"] = total
+        ideas[-1]["povratak"] = prosirenja[pair]["povratak"]["z"]
     if not top:
         print("  nema")
     opk = napredno.opklade([(r[0], 1 if r[1] > 0 else -1) for r in top], duge)
@@ -523,7 +523,8 @@ def main():
                 k, i = r[0], idx.get(r[0])
                 pr = napredno.prinosi(prices[k], 59)
                 novi.append({"datum": bg.date().isoformat(), "bar": prices[k][-1][0].isoformat(), "par": k, "zbir": str(r[1]),
-                             "zbir_stari": str(prosirenja[k]["stari"]), "fer": str(r[2].get("FER", "")), "cena": repr(r[6]),
+                             "povratak": str(prosirenja[k]["povratak"]["z"]),
+                             "spojeno": str(r[1] + prosirenja[k]["povratak"]["z"]), "cena": repr(r[6]),
                              "sd": "%.6f" % math.sqrt(sum(v * v for v in pr.values()) / len(pr)),
                              "ideja": "" if not i else i["strana"].split()[0] + (" trziste" if "iza nivoa" in i["napomena"] else " limit"),
                              "ulaz": i["ulaz"] if i else "", "sl": i["sl"] if i else "", "tp": i["tp1"] if i else "",
@@ -544,6 +545,7 @@ def main():
             "usd_opklada": usd_long,
             "ideje": ideas,
             "opklade": opk,
+            "kalendar": napredno.kalendar(os.path.join(ROOT, "kalendar.json"), now),
             "tacnost": tacnost,
             "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
             "upozorenja": notes,
