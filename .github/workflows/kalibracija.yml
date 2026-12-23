@@ -8,10 +8,10 @@ permissions:
 jobs:
   proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u skripta/proba.py
+      - run: pip install -q numpy && python3 -u skripta/proba.py
       - run: |
           git config user.name "podaci-bot"
           git config user.email "podaci-bot@users.noreply.github.com"
