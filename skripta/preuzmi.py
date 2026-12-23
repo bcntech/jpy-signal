@@ -166,6 +166,24 @@ def boe(code):
             "&Dateto=now&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N" % (y, code), parse_boe)
 
 
+# Kad Banka Engleske pauzira (praznici), nastavak daje Riksbank (Svedska) za iste drzavne obveznice.
+# Nivo se malo razlikuje, pa se na poslednju BoE vrednost dodaje samo PROMENA iz Riksbank serije.
+RIKSBANK = {"UK5Y": "GBGVB5Y", "UK10Y": "GBGVB10Y"}
+
+
+def nastavi_uk(key, boe_d):
+    last = max(boe_d)
+    if (dt.datetime.now(dt.timezone.utc).date() - dt.date.fromisoformat(last)).days <= 1:
+        return {}
+    od = (dt.date.fromisoformat(last) - dt.timedelta(days=10)).isoformat()
+    do = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    j = json.loads(get("https://api.riksbank.se/swea/v1/Observations/%s/%s/%s" % (RIKSBANK[key], od, do)))
+    r = {x["date"]: float(x["value"]) for x in j}
+    if last not in r:
+        raise ValueError("nema zajednickog datuma " + last)
+    return {d: round(boe_d[last] + v - r[last], 4) for d, v in r.items() if d > last}
+
+
 SNB_RSS = "https://www.snb.ch/public/en/rss/interestRates"
 
 
@@ -345,6 +363,14 @@ def main():
         if got:
             merged.update(got[1])
             note = "OK izvor=%d novih=%d" % (got[0] + 1, len(got[1]))
+            if key in RIKSBANK:
+                try:
+                    nast = nastavi_uk(key, got[1])
+                    if nast:
+                        merged.update(nast)
+                        note += " +Riksbank=%d(od %s)" % (len(nast), min(nast))
+                except Exception as e:  # noqa
+                    note += " Riksbank:%s" % str(e)[:50].replace("\n", " ")
         else:
             note = "NEUSPELO (ostaju stari podaci) " + " | ".join(errs)
         if key in YIELDS:
