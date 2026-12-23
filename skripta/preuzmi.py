@@ -166,26 +166,52 @@ def boe(code):
             "&Dateto=now&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N" % (y, code), parse_boe)
 
 
+# Kad Banka Engleske pauzira (praznici), nastavak daje Riksbank (Svedska) za iste drzavne obveznice.
+# Nivo se malo razlikuje, pa se na poslednju BoE vrednost dodaje samo PROMENA iz Riksbank serije.
+RIKSBANK = {"UK5Y": "GBGVB5Y", "UK10Y": "GBGVB10Y"}
+
+
+def nastavi_uk(key, boe_d):
+    last = max(boe_d)
+    if (dt.datetime.now(dt.timezone.utc).date() - dt.date.fromisoformat(last)).days <= 1:
+        return {}
+    od = (dt.date.fromisoformat(last) - dt.timedelta(days=10)).isoformat()
+    do = dt.datetime.now(dt.timezone.utc).date().isoformat()
+    j = json.loads(get("https://api.riksbank.se/swea/v1/Observations/%s/%s/%s" % (RIKSBANK[key], od, do)))
+    r = {x["date"]: float(x["value"]) for x in j}
+    if last not in r:
+        raise ValueError("nema zajednickog datuma " + last)
+    return {d: round(boe_d[last] + v - r[last], 4) for d, v in r.items() if d > last}
+
+
+SNB_RSS = "https://www.snb.ch/public/en/rss/interestRates"
+
+
 def parse_snb(tenor):
+    """SNB nova tabela rendeiduebd (stara rendoblid stoji od 07/2025): Date;CHF;10J;vrednost. Objava jednom mesecno.
+    Za 10g se dodaje dnevna vrednost iz SNB RSS-a."""
     def f(txt):
-        if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
-            raise ValueError("HTML umesto podataka")
         out = {}
         for line in txt.splitlines():
-            q = line.replace('"', "").split(";")
-            if len(q) < 3 or not DATE_RE.match(q[0].strip()):
-                continue
-            if q[1].strip() in (tenor + "J", tenor + "Y", tenor):
-                v = num(q[2])
+            q = [x.strip() for x in line.replace('"', "").split(";")]
+            if len(q) == 4 and DATE_RE.match(q[0]) and q[1] == "CHF" and q[2] == tenor + "J":
+                v = num(q[3])
                 if v is not None:
-                    out[q[0].strip()] = v
+                    out[q[0]] = v
+        if tenor == "10":
+            try:
+                for v, d in re.findall(r"CH: (-?[0-9.]+) R10 ([0-9]{4}-[0-9]{2}-[0-9]{2}) SNB Yield", get(SNB_RSS)):
+                    out[d] = float(v)
+            except Exception as e:  # noqa
+                print("  SNB RSS nije uspeo:", type(e).__name__, flush=True)
         return out
     return f
 
 
 def snb(tenor):
-    y = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=520)
-    return ("https://data.snb.ch/api/cube/rendoblid/data/csv/en?fromDate=" + y.strftime("%Y-%m"), parse_snb(tenor))
+    y = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=560)
+    return ("https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=" + y.strftime("%Y-%m-%d")
+            + "&dimSel=D0(CHF),D1(2J,10J)", parse_snb(tenor))
 
 
 def parse_treasury(col):
@@ -255,6 +281,52 @@ def cot(prefix):
             ("https://www.cftc.gov/dea/newcot/deafut.txt", parse_cot(prefix))]
 
 
+MOF = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+
+
+def parse_mof(txt):
+    """Japan MoF: Date,1Y,2Y,...  (istorija do kraja proslog meseca + poseban fajl za tekuci mesec)"""
+    out = {}
+    for t in (txt, get(MOF + "jgbcme.csv")):
+        for line in t.splitlines():
+            q = line.split(",")
+            m = re.match(r"^(\d{4})/(\d{1,2})/(\d{1,2})$", q[0].strip())
+            if m and len(q) > 2:
+                v = num(q[2])
+                if v is not None:
+                    out["%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3)))] = v
+    return out
+
+
+def parse_rba(series_id):
+    """RBA tabela F1 (dnevna): kolona se trazi po 'Series ID', datum je DD-Mon-YYYY"""
+    def f(txt):
+        ci, out = None, {}
+        for line in txt.splitlines():
+            q = line.strip().split(",")
+            if q[0] == "Series ID" and series_id in q:
+                ci = q.index(series_id)
+            elif ci is not None and len(q) > ci and re.match(r"^\d\d-[A-Z][a-z]{2}-\d{4}$", q[0]):
+                v = num(q[ci])
+                if v is not None:
+                    out[dt.datetime.strptime(q[0], "%d-%b-%Y").strftime("%Y-%m-%d")] = v
+        if ci is None:
+            raise ValueError("nema serije " + series_id)
+        return out
+    return f
+
+
+RBA_F1 = "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
+
+
+def boc(sid):
+    return ("https://www.bankofcanada.ca/valet/observations/" + sid + "/csv?start_date=2025-06-01", parse_generic)
+
+
+def norges(path):
+    return ("https://data.norges-bank.no/api/data/" + path + "?format=csv&startPeriod=2025-06-01&locale=en", parse_generic)
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -267,8 +339,17 @@ SERIES = {
     "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
     "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
+    "CH2Y": ([snb("2")], (-2, 10)),
+    "CH10Y": ([snb("10")], (-2, 10)),
     "US2Y": ([treasury("2 Yr")], (0, 15)),
     "US10Y": ([treasury("10 Yr")], (0, 15)),
+    "JP2Y": ([(MOF + "historical/jgbcme_all.csv", parse_mof)], (-1, 10)),
+    "CA2Y": ([boc("BD.CDN.2YR.DQ.YLD")], (-1, 15)),
+    "NO3Y": ([norges("GOVT_GENERIC_RATES/B.3Y.GBON")], (-1, 15)),
+    "AU6M": ([(RBA_F1, parse_rba("FIRMMBAB180D"))], (-1, 15)),   # 2g prinos RBA daje samo jednom nedeljno
+    "RATE_AUD": ([(RBA_F1, parse_rba("FIRMMCRTD"))], (-1, 20)),
+    "RATE_CAD": ([boc("V39079")], (-1, 20)),
+    "RATE_NOK": ([norges("IR/B.KPRA.SD.R")], (-1, 20)),
     "VIX": ([("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", parse_vix)], (3, 150)),
     "COT_EUR": (cot("EURO FX - CHICAGO"), (-1e6, 1e6)),
     "COT_GBP": (cot("BRITISH POUND"), (-1e6, 1e6)),
@@ -277,10 +358,11 @@ SERIES = {
     "COT_AUD": (cot("AUSTRALIAN DOLLAR"), (-1e6, 1e6)),
     "COT_CAD": (cot("CANADIAN DOLLAR"), (-1e6, 1e6)),
     "COT_NZD": (cot("NZ DOLLAR"), (-1e6, 1e6)),
+    "COT_MXN": (cot("MEXICAN PESO"), (-1e6, 1e6)),
     "COT_XAU": (cot("GOLD - COMMODITY EXCHANGE"), (-1e6, 1e6)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "US2Y", "US10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y", "US2Y", "US10Y", "JP2Y", "CA2Y", "NO3Y", "AU6M"}
 
 
 def clean_yields(d):
@@ -334,13 +416,21 @@ def main():
         if got:
             merged.update(got[1])
             note = "OK izvor=%d novih=%d" % (got[0] + 1, len(got[1]))
+            if key in RIKSBANK:
+                try:
+                    nast = nastavi_uk(key, got[1])
+                    if nast:
+                        merged.update(nast)
+                        note += " +Riksbank=%d(od %s)" % (len(nast), min(nast))
+                except Exception as e:  # noqa
+                    note += " Riksbank:%s" % str(e)[:50].replace("\n", " ")
         else:
             note = "NEUSPELO (ostaju stari podaci) " + " | ".join(errs)
         if key in YIELDS:
             removed = clean_yields(merged)
             if removed:
                 note += " izbaceno=" + ",".join(removed[-3:])
-        ks = sorted(merged)[-KEEP:]
+        ks = sorted(merged)[-(30 if key.startswith("RATE_") else KEEP):]
         merged = {k: merged[k] for k in ks}
         result[key] = merged
         last = ks[-1] if ks else "nema"

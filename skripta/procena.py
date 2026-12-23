@@ -11,17 +11,17 @@ import math
 import os
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
-         "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD"]
+         "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD"]
+BR_IDEJA = 5
 GOVOR_DANA = 3.0
-# osetljivost valute na rizik (risk-on = +): koristi se za RIZIK red
-BETA = {"AUD": 1.0, "NZD": 1.0, "CAD": 0.5, "GBP": 0.5, "EUR": 0.25, "USD": -0.25,
-        "JPY": -1.0, "CHF": -1.0, "XAU": -0.5}
-# rezervne kamate (%), koriste se samo ako signal.txt nema vrednost; proveri povremeno
-KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0}
-YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y"}
+# rezervne kamate (%), samo ako nema ni u signal.txt ni u podaci.txt (RATE_AUD/CAD/NOK se citaju same); proveri CHF i MXN povremeno
+KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0, "MXN": 6.25, "NOK": 4.5}  # provereno 22.12.2026
+YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y", "JPY": "JP2Y", "CAD": "CA2Y", "NOK": "NO3Y", "AUD": "AU6M"}
+AU_SKALA = 1.72   # 6m kamata se pomera slabije od 2g prinosa
 
 
 def lv(z, cap):
@@ -31,6 +31,91 @@ def lv(z, cap):
     if a >= 0.25 and s == 0:
         s = 1
     return int(math.copysign(s, z)) if s else 0
+
+
+# --- KALIBRACIJA (2017-04 do 2026-12, 10 parova; grana "kalibracija") ---
+# 1 jedinica = 0.15 sigme nedeljnog pomeraja cene za RAZL, RIZIK, NAFTA i BAKAR.
+# VEZA (23.12.2026) = tezina iz ZAJEDNICKE regresije sva cetiri segmenta (2023-2026), da se isto ne broji dvaput.
+# Segment se koristi samo ako mu je znak isti u sve 4 godine i tezina bar 0.10, inace 0.
+# Provera na nevidjenim 2025-26 (tezine iz 2023-24): veza sa kretanjem 0.36, ranije 0.25. Ovo OBJASNJAVA kretanje, ne predvidja ga.
+UNIT = 0.15
+# Kad nijedna valuta para nema svoj prinos, RAZL gleda americki 2g prinos.
+VALUTE = ["XAU", "EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "NOK", "MXN", "JPY"]
+VEZA_RAZL = {"XAU/EUR": 0.17, "XAU/GBP": 0.0, "XAU/AUD": 0.17, "XAU/NZD": 0.12, "XAU/USD": 0.27, "XAU/CAD": 0.22, "XAU/CHF": 0.13, "XAU/NOK": 0.0, "XAU/MXN": 0.2, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.28, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.38, "EUR/CHF": 0.29, "EUR/NOK": 0.28, "EUR/MXN": 0.0, "EUR/JPY": 0.38, "GBP/AUD": 0.29, "GBP/NZD": 0.13, "GBP/USD": 0.33, "GBP/CAD": 0.38, "GBP/CHF": 0.0, "GBP/NOK": 0.36, "GBP/MXN": 0.0, "GBP/JPY": 0.34, "AUD/NZD": 0.29, "AUD/USD": 0.33, "AUD/CAD": 0.32, "AUD/CHF": 0.27, "AUD/NOK": 0.35, "AUD/MXN": 0.0, "AUD/JPY": 0.27, "NZD/USD": 0.36, "NZD/CAD": 0.3, "NZD/CHF": 0.0, "NZD/NOK": 0.24, "NZD/MXN": -0.34, "NZD/JPY": 0.13, "USD/CAD": 0.5, "USD/CHF": 0.44, "USD/NOK": 0.43, "USD/MXN": 0.0, "USD/JPY": 0.52, "CAD/CHF": 0.31, "CAD/NOK": 0.41, "CAD/MXN": 0.0, "CAD/JPY": 0.45, "CHF/NOK": 0.24, "CHF/MXN": -0.33, "CHF/JPY": 0.21, "NOK/MXN": 0.0, "NOK/JPY": 0.35, "MXN/JPY": 0.0}
+VEZA_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": -0.15, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": -0.14, "EUR/AUD": -0.47, "EUR/NZD": -0.36, "EUR/USD": 0.22, "EUR/CAD": -0.1, "EUR/CHF": 0.0, "EUR/NOK": -0.3, "EUR/MXN": -0.27, "EUR/JPY": 0.0, "GBP/AUD": -0.32, "GBP/NZD": -0.21, "GBP/USD": 0.34, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": -0.17, "GBP/MXN": -0.2, "GBP/JPY": 0.23, "AUD/NZD": 0.24, "AUD/USD": 0.48, "AUD/CAD": 0.42, "AUD/CHF": 0.44, "AUD/NOK": 0.0, "AUD/MXN": 0.0, "AUD/JPY": 0.42, "NZD/USD": 0.42, "NZD/CAD": 0.24, "NZD/CHF": 0.34, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.31, "USD/CHF": 0.0, "USD/NOK": -0.33, "USD/MXN": -0.31, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.21, "CAD/MXN": -0.18, "CAD/JPY": 0.22, "CHF/NOK": -0.29, "CHF/MXN": -0.26, "CHF/JPY": 0.0, "NOK/MXN": 0.0, "NOK/JPY": 0.31, "MXN/JPY": 0.24}
+VEZA_NAFTA = {"EUR/AUD": -0.24, "EUR/USD": -0.26, "EUR/CAD": -0.35, "EUR/NOK": -0.41, "GBP/AUD": -0.18, "GBP/USD": -0.23, "GBP/CAD": -0.27, "GBP/NOK": -0.35, "AUD/NZD": 0.19, "AUD/JPY": 0.14, "NZD/CAD": -0.16, "NZD/NOK": -0.31, "CAD/CHF": 0.26, "CAD/NOK": -0.16, "CAD/JPY": 0.15, "CHF/NOK": -0.29, "NOK/JPY": 0.23}
+VEZA_BAKAR = {"XAU/EUR": 0.34, "XAU/GBP": 0.31, "XAU/AUD": 0.27, "XAU/NZD": 0.25, "XAU/USD": 0.38, "XAU/CAD": 0.34, "XAU/CHF": 0.38, "XAU/JPY": 0.38, "EUR/AUD": -0.15, "EUR/CAD": 0.1, "EUR/CHF": 0.15, "EUR/JPY": 0.21, "GBP/AUD": -0.16, "GBP/NZD": -0.11, "GBP/JPY": 0.12, "AUD/USD": 0.22, "AUD/CAD": 0.25, "AUD/CHF": 0.2, "AUD/JPY": 0.22, "NZD/CAD": 0.18, "NZD/CHF": 0.16, "NZD/JPY": 0.22, "USD/CAD": -0.1, "USD/NOK": -0.14, "USD/MXN": -0.15, "CAD/NOK": -0.11, "CAD/MXN": -0.13, "CHF/NOK": -0.11, "NOK/JPY": 0.15, "MXN/JPY": 0.16}
+# Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
+CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
+PRAG_IDEJE = 5
+RISK_NORM = 2.02
+
+
+def beograd(utc):
+    """'YYYY-MM-DD HH:MM' UTC -> datum u Beogradu"""
+    t = dt.datetime.strptime(utc, "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+    return t.astimezone(ZoneInfo("Europe/Belgrade")).date()
+
+
+def sve_cene(prices):
+    """Cene svih kombinacija iz vec skinutih parova (samo zakljucne; bez dodatnih poziva)."""
+    u = usd_vrednost(prices)
+    out = {}
+    for i, a in enumerate(VALUTE):
+        for b in VALUTE[i + 1:]:
+            k = a + "/" + b
+            if k not in prices and a in u and b in u:
+                out[k] = [(d, u[a][d] / u[b][d], None, None) for d in sorted(set(u[a]) & set(u[b]))]
+    return out
+
+
+def usd_vrednost(prices):
+    """Vrednost svake valute u dolarima, po datumu."""
+    p = {k: {r[0]: r[1] for r in v} for k, v in prices.items()}
+    u = {}
+    for c in ("XAU", "EUR", "GBP", "NZD"):
+        if c + "/USD" in p:
+            u[c] = p[c + "/USD"]
+    for c in ("CHF", "NOK", "MXN", "JPY"):
+        if "USD/" + c in p:
+            u[c] = {d: 1.0 / v for d, v in p["USD/" + c].items()}
+    if "AUD/JPY" in p and "JPY" in u:
+        u["AUD"] = {d: v * u["JPY"][d] for d, v in p["AUD/JPY"].items() if d in u["JPY"]}
+    if "AUD/CAD" in p and "AUD" in u:
+        u["CAD"] = {d: u["AUD"][d] / v for d, v in p["AUD/CAD"].items() if d in u["AUD"]}
+    if u:
+        u["USD"] = {d: 1.0 for d in next(iter(u.values()))}
+    return u
+
+
+def roba_z(prices, sym):
+    """Petodnevni pomeraj robe u sigmama, izrazen prema korpi valuta (ne u dolarima), da ne ponavlja sam dolar."""
+    u = usd_vrednost(prices)
+    cc = [c for c in VALUTE if c != "XAU"]
+    if sym not in prices or any(c not in u for c in cc):
+        return None
+    v = []
+    for d, c in [(r[0], r[1]) for r in prices[sym]]:
+        if all(d in u[x] for x in cc):
+            v.append(c / math.exp(sum(math.log(u[x][d]) for x in cc) / len(cc)))
+    return price_z(v, 5) if len(v) > 30 else None
+
+
+def units(z, cap):
+    """sigma -> jedinice: 1 jedinica = 2/cap sigme."""
+    return max(-cap, min(cap, int(round(z * cap / 2.0))))
+
+
+def cap_of(r):
+    return min(CAP_VEZA, int(round(2.0 * abs(r) / UNIT)))
+
+
+def linked(z, r):
+    if z is None:
+        return 0
+    z = max(-2.0, min(2.0, z))
+    c = cap_of(r)
+    return max(-c, min(c, int(round(z * r / UNIT))))
 
 
 def load_prices(paths):
@@ -77,9 +162,11 @@ def tone(sig, cur, now):
     return ton * max(0.0, 1.0 - age / GOVOR_DANA)
 
 
-def rate(sig, cur):
+def rate(sig, cur, ser=None):
     if cur in sig and sig[cur][2] is not None:
         return sig[cur][2], "signal.txt"
+    if ser and ser.get("RATE_" + cur):
+        return series_vals(ser, "RATE_" + cur)[-1], "podaci.txt"
     if cur in KAMATA_DEF:
         return KAMATA_DEF[cur], "rezerva"
     return None, ""
@@ -112,6 +199,8 @@ def series_vals(ser, key):
 
 def yld_list(ser, key):
     d = ser.get(key, {})
+    if key == "AU6M":
+        return sorted((k, v * AU_SKALA) for k, v in d.items())
     return sorted(d.items())
 
 
@@ -136,12 +225,30 @@ def main():
     if "SPY" not in prices:
         notes.append("SPY nedostaje - RIZIK 0")
     # starost serija
-    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE"):
+    for cur, k in YLD.items():
+        if k in ser and (now.date() - dt.date.fromisoformat(max(ser[k]))).days > 10:
+            notes.append("%s star preko 10 dana, RAZL za %s je 0" % (k, cur))
+            del ser[k]
+    roba, roba_utc = {"NAFTA": roba_z(prices, "BNO"), "BAKAR": roba_z(prices, "CPER")}, now.strftime("%Y-%m-%d %H:%M")
+    if None in roba.values():
+        # nema cena robe u ulazu -> poslednja vrednost sa GitHub izvestaja, ako nije starija od 3 dana
+        try:
+            with open(os.path.join(ROOT, "izvestaj.json"), encoding="utf-8") as f:
+                rj = json.load(f)["roba"]
+            t0 = dt.datetime.strptime(rj["utc"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            if (now - t0).days < 3:
+                roba, roba_utc = {k: rj[k] if v is None else v for k, v in roba.items()}, rj["utc"]
+        except (OSError, ValueError, KeyError):
+            pass
+        for k, v in roba.items():
+            if v is None:
+                notes.append(k + " nedostaje, red je 0")
+    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE", "JP2Y", "CA2Y", "NO3Y", "AU6M"):
         if k in ser:
             last = max(ser[k])
             age = (now.date() - dt.date.fromisoformat(last)).days
             # Banka Engleske objavljuje sa kasnjenjem od oko 3 radna dana, to nije greska
-            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 4
+            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 6 if k in ("JP2Y", "CA2Y", "NO3Y", "AU6M") else 4
             if age > lim:
                 notes.append("%s star %d dana" % (k, age))
         else:
@@ -154,12 +261,13 @@ def main():
         else:
             notes.append("%s nema u podaci.txt" % k)
     vix_z = level_z(series_vals(ser, "VIX"), 250)
-    vix_u = lv(vix_z, 3) if vix_z is not None else 0
+    # zajednicki rizik: SPY 10d (gore = apetit) i VIX nivo (visok = strah), normirano na sigma 1
+    risk_all = (risk_z - (vix_z if vix_z is not None else 0.0)) / RISK_NORM
     cotz = {}
-    for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU"):
+    for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU", "MXN"):
         cotz[c] = level_z(series_vals(ser, "COT_" + c), 52)
     for p, rows in prices.items():
-        if p != "SPY" and rows and (now.date() - rows[-1][0]).days > 4:
+        if p not in ("SPY", "BNO", "CPER") and rows and (now.date() - rows[-1][0]).days > 4:
             notes.append("cena %s stara (%s)" % (p, rows[-1][0]))
     # promene prinosa (5 opazanja) po valuti
     ychg = {}
@@ -168,53 +276,52 @@ def main():
         ychg[cur] = zchg(lst, 5)
     us10 = zchg([v for _, v in yld_list(ser, "US10Y")], 5)
     results = []
-    for pair in PAIRS:
+    izvedene = sve_cene(prices)
+    prices.update(izvedene)
+    for pair in PAIRS + sorted(izvedene):
         if pair not in prices or len(prices[pair]) < 30:
             results.append((pair, None, {}, ["nema cena"]))
             continue
         base, quote = pair.split("/")
         closes = [r[1] for r in prices[pair]]
         rows = {}
-        rows["TREND"] = lv(price_z(closes, 10), 4)
-        rows["MOM"] = lv(price_z(closes, 3), 2)
+        # CENA: trend 10d + zamah 3d + proseci 20/50, kao JEDAN segment (mere skoro isto, r 0.4-0.7)
         s20 = sum(closes[-20:]) / 20.0
         s50 = sum(closes[-50:]) / min(50, len(closes[-50:]))
-        rows["SMA"] = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
-        rows["SMA"] = max(-2, min(2, rows["SMA"]))
+        sma = (1 if closes[-1] > s20 else -1) + (1 if closes[-1] > s50 else -1)
+        zc_ = (price_z(closes, 10) / 0.94 + price_z(closes, 3) / 0.98 + sma / 1.79) / 2.52
+        rows["CENA"] = units(zc_, CAP_CENA)
         gv = tone(sig, base, now) - (tone(sig, quote, now) if quote != "USD" or base != "XAU" else 0.0)
         if base == "XAU":
-            gv = -tone(sig, "USD", now)
+            gv = -tone(sig, quote, now)
         rows["GOVOR"] = max(-4, min(4, int(round(gv))))
-        rb, sb = rate(sig, base)
-        rq, sq = rate(sig, quote)
+        rb, sb = rate(sig, base, ser)
+        rq, sq = rate(sig, quote, ser)
         if base != "XAU" and rb is not None and rq is not None:
-            rows["KAMATA"] = max(-2, min(2, int(round((rb - rq) / 1.5))))
+            rows["KAMATA"] = max(-CAP_KAMATA, min(CAP_KAMATA, int(round((rb - rq) / 1.15))))
         else:
             rows["KAMATA"] = 0
-        # RAZL
+        # RAZL: 5-dnevna promena razlike prinosa x izmerena veza sa tim parom
+        z = None
         if base == "XAU":
-            rows["RAZL"] = lv(-us10, 4) if us10 is not None else 0
+            z = -us10 if us10 is not None else None
         elif base in YLD and quote in YLD:
-            zb, zq = ychg.get(base), ychg.get(quote)
-            if zb is not None and zq is not None:
-                lb = dict(yld_list(ser, YLD[base]))
-                lq = dict(yld_list(ser, YLD[quote]))
-                com = sorted(set(lb) & set(lq))
-                diff = [lb[d] - lq[d] for d in com]
-                z = zchg(diff, 5)
-                rows["RAZL"] = lv(z, 6) if z is not None else 0
-            else:
-                rows["RAZL"] = 0
-        else:
-            zb = ychg.get(base) if base in YLD else None
-            zq = ychg.get(quote) if quote in YLD else None
-            z = (zb or 0.0) - (zq or 0.0)
-            rows["RAZL"] = lv(z, 3) if (zb is not None or zq is not None) else 0
-        # RIZIK
-        db = BETA.get(base, 0.0) - BETA.get(quote, 0.0)
-        rows["RIZIK"] = max(-3, min(3, int(round(db * risk_u))))
-        # VIX: visok strah = risk-off (obrnuto od RIZIK znaka), ogranicen na +-2
-        rows["VIX"] = max(-2, min(2, int(round(-db * vix_u))))
+            lb = dict(yld_list(ser, YLD[base]))
+            lq = dict(yld_list(ser, YLD[quote]))
+            z = zchg([lb[d] - lq[d] for d in sorted(set(lb) & set(lq))], 5)
+        elif base in YLD:
+            z = ychg.get(base)
+        elif quote in YLD and ychg.get(quote) is not None:
+            z = -ychg[quote]
+        elif base not in YLD and quote not in YLD:
+            z = ychg.get("USD")
+        rows["RAZL"] = linked(z, VEZA_RAZL[pair])
+        # RIZIK: SPY i VIX kao JEDAN segment x izmerena veza para sa berzom
+        rows["RIZIK"] = linked(risk_all, VEZA_RIZIK[pair])
+        # NAFTA i BAKAR: petodnevni pomeraj x izmerena veza (prikazuju se samo gde veza postoji)
+        for k, w in (("NAFTA", VEZA_NAFTA), ("BAKAR", VEZA_BAKAR)):
+            if pair in w:
+                rows[k] = linked(roba[k], w[pair])
         # COT: net pozicija spekulanata (nivo prema 52 nedelje), razlika baza - kotirana
         zb = cotz.get(base)
         zq = cotz.get(quote)
@@ -226,18 +333,25 @@ def main():
             zc = -zq
         else:
             zc = None
-        rows["COT"] = lv(zc, 3) if zc is not None else 0
+        rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
+        mx = (CAP_CENA + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
+              + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair])
+              + cap_of(VEZA_NAFTA.get(pair, 0.0)) + cap_of(VEZA_BAKAR.get(pair, 0.0)))
         sg = 1 if total >= 0 else -1
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
         con = sum(-v * sg for v in rows.values() if v * sg < 0)
         bars = prices[pair]
+        if bars[-1][2] is None:
+            results.append((pair, total, rows, [], pro, con, closes[-1], None, mx))
+            continue
         atr = sum(b[2] - b[3] for b in bars[-15:-1]) / 14.0
         h, l, c = bars[-2][2], bars[-2][3], bars[-2][1]
         pv = (h + l + c) / 3.0
         lev = {"P": pv, "R1": 2 * pv - l, "S1": 2 * pv - h, "ATR": atr}
-        results.append((pair, total, rows, [], pro, con, closes[-1], lev))
-    # jacina valuta: zbir po parovima (osnovna +, kotirana -)
+        results.append((pair, total, rows, [], pro, con, closes[-1], lev, mx))
+    sve = [x for x in results if x[1] is not None]
+    # jacina valuta: prosek protiv svih ostalih valuta; zbir po parovima (osnovna +, kotirana -)
     cur = {}
     cnt = {}
     for r in results:
@@ -248,23 +362,29 @@ def main():
         cur[q] = cur.get(q, 0) - r[1]
         cnt[b] = cnt.get(b, 0) + 1
         cnt[q] = cnt.get(q, 0) + 1
+    results = [x for x in results if x[0] in PAIRS]
     # ispis
     print("PROCENA (nije UKUP iz panela) - %s UTC" % now.strftime("%Y-%m-%d %H:%M"))
     print("Rizik (SPY 10d z %+.2f -> %+d) | VIX z %s" % (risk_z, risk_u, ("%+.2f" % vix_z) if vix_z is not None else "n/a"))
+    print("Roba prema korpi valuta, 5 dana: " + ", ".join("%s z %s" % (k, "n/a" if v is None else "%+.2f" % v) for k, v in roba.items()))
     print()
     for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])):
         pair, total, rows = r[0], r[1], r[2]
         arrow = "\u25B2" if total > 0 else ("\u25BC" if total < 0 else "\u25CF")
         side = "BUY" if total > 0 else ("SELL" if total < 0 else "-")
-        print("%s %s %+d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, side, r[6], r[4], r[5]))
+        print("%s %s %+d od %d %s (cena %.5g | za %d, protiv %d)" % (pair, arrow, total, r[8], side, r[6], r[4], r[5]))
         print("   " + " ".join("%s %+d" % (k, v) for k, v in rows.items()))
     for r in results:
         if r[1] is None:
             print(r[0], "-", ", ".join(r[3]))
+    van = [x for x in sorted(sve, key=lambda x: -abs(x[1])) if x[0] not in PAIRS][:5]
+    if van:
+        print()
+        print("Najjace medjusobne kombinacije van liste: " + ", ".join("%s %+d" % (x[0], x[1]) for x in van))
     print()
     print("Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):")
     ideas = []
-    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if abs(x[1]) >= 4][:4]
+    top = [x for x in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])) if x[1] != 0][:BR_IDEJA]
     for r in top:
         pair, total, lev = r[0], r[1], r[7]
         dp = 2 if "JPY" in pair else (2 if pair == "XAU/USD" else 5)
@@ -278,17 +398,20 @@ def main():
             e = cur_px
             warn = " (cena je vec iza nivoa, ulaz po trzistu)"
         print("  %s %s ulaz %.*f SL %.*f TP1 %.*f | ATR %.*f%s" % (pair, side, dp, e, dp, sl, dp, tp, dp, lev["ATR"], warn))
-        ideas.append({"par": pair, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
-                      "tp1": round(tp, dp), "napomena": warn.strip(" ()")})
+        if abs(total) < PRAG_IDEJE:
+            warn += " (slab signal, zbir %+d)" % total
+            print("     slab signal, zbir %+d" % total)
+        ideas.append({"par": pair, "slab": abs(total) < PRAG_IDEJE, "strana": side, "ulaz": round(e, dp), "sl": round(sl, dp),
+                      "tp1": round(tp, dp), "napomena": warn.strip(" ()").replace(") (", ", ")})
     if not top:
-        print("  nema para sa jedinicama 4 ili vise")
+        print("  nema")
     print()
     print("Jacina valuta (prosek po parovima):")
     for c, v in sorted(cur.items(), key=lambda x: -x[1] / cnt[x[0]]):
         print("  %s %+.1f" % (c, v / cnt[c]))
     # ista opklada na USD
     usd = [(r[0], r[1]) for r in results if r[1] is not None and "USD" in r[0].split("/") and r[0] != "XAU/USD"]
-    usd_long = [p for p, t in usd if (t < 0 and p.startswith("EUR") or t < 0 and p.startswith("GBP") or t > 0 and p.startswith("USD"))]
+    usd_long = [p for p, t in usd if (t < 0 and p.endswith("/USD") or t > 0 and p.startswith("USD/"))]
     xr = [x for x in results if x[0] == "XAU/USD" and x[1] is not None]
     if xr and xr[0][1] < 0:
         usd_long.append("XAU/USD")
@@ -300,18 +423,40 @@ def main():
     print("Tonovi: " + ", ".join("%s %+.1f" % (c, tone(sig, c, now)) for c in ("USD", "EUR", "GBP", "JPY")))
     out_json = os.environ.get("IZVESTAJ_JSON")
     if out_json:
+        # prethodni izvestaj (isti fajl pre upisa) -> razlika zbira i cene
+        pre, pre_utc, juce = {}, None, None
+        try:
+            with open(out_json, encoding="utf-8") as f:
+                pj = json.load(f)
+            pre = {x["par"]: x for x in pj.get("parovi", [])}
+            pre_utc = pj.get("generisano_utc")
+            # "juce" = poslednji izvestaj prethodnog dana (po Beogradu); vazi ceo dan
+            juce = pj.get("juce")
+            if pre_utc and beograd(pre_utc) < beograd(now.strftime("%Y-%m-%d %H:%M")):
+                juce = {"utc": pre_utc, "parovi": {k: {"zbir": x["zbir"], "cena": x["cena"]} for k, x in pre.items()}}
+        except (OSError, ValueError):
+            pass
         data = {
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
                       "vix_z": None if vix_z is None else round(vix_z, 2)},
-            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "redovi": r[2]}
+            "roba": {"utc": roba_utc, "NAFTA": None if roba["NAFTA"] is None else round(roba["NAFTA"], 2),
+                     "BAKAR": None if roba["BAKAR"] is None else round(roba["BAKAR"], 2)},
+            "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
+            "prethodno_utc": pre_utc,
+            "juce": juce,
+            "sve": {x[0]: {"z": x[1], "max": x[8], "cena": x[6], "za": x[4], "protiv": x[5], "r": x[2]} for x in sve},
             "valute": {c: round(v / cnt[c], 1) for c, v in cur.items()},
             "usd_opklada": usd_long,
             "ideje": ideas,
             "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
             "upozorenja": notes,
         }
+        for x in data["parovi"]:
+            if x["par"] in pre:
+                x["razlika"] = x["zbir"] - pre[x["par"]]["zbir"]
+                x["razlika_cena"] = round(x["cena"] - pre[x["par"]]["cena"], 5)
         with open(out_json, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
 
