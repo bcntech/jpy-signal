@@ -1,34 +1,34 @@
-PROCENA (nije UKUP iz panela) - 2026-12-22 23:33 UTC
-Rizik (SPY 10d z +0.13 -> +0) | VIX z -0.47
+PROCENA (nije UKUP iz panela) - 2026-12-23 10:26 UTC
+Rizik (SPY 10d z +0.13 -> +0) | VIX z -0.38
 
-USD/JPY ▲ +9 od 19 BUY (cena 161.63 | za 9, protiv 0)
+USD/JPY ▲ +9 od 19 BUY (cena 161.77 | za 9, protiv 0)
    CENA +1 GOVOR +0 KAMATA +2 RAZL +6 RIZIK +0 COT +0
-USD/CHF ▲ +8 od 20 BUY (cena 0.86484 | za 9, protiv 1)
+USD/CHF ▲ +8 od 20 BUY (cena 0.86585 | za 9, protiv 1)
    CENA +1 GOVOR +0 KAMATA +3 RAZL +5 RIZIK +0 COT -1
-XAU/USD ▼ -7 od 17 SELL (cena 3607.4 | za 7, protiv 0)
+XAU/USD ▼ -7 od 17 SELL (cena 3606.3 | za 7, protiv 0)
    CENA -2 GOVOR +0 KAMATA +0 RAZL -4 RIZIK +0 COT -1
-EUR/USD ▼ -5 od 21 SELL (cena 1.0704 | za 5, protiv 0)
-   CENA -1 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 COT -1
-AUD/JPY ▲ +5 od 23 BUY (cena 105.13 | za 7, protiv 2)
+EUR/USD ▼ -6 od 21 SELL (cena 1.0688 | za 6, protiv 0)
+   CENA -2 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 COT -1
+AUD/JPY ▲ +5 od 23 BUY (cena 105.07 | za 7, protiv 2)
    CENA -1 GOVOR +0 KAMATA +3 RAZL +3 RIZIK +1 COT -1
-NZD/USD ▼ -5 od 23 SELL (cena 0.53893 | za 6, protiv 1)
+NZD/USD ▼ -5 od 23 SELL (cena 0.53708 | za 6, protiv 1)
    CENA -1 GOVOR +0 KAMATA -1 RAZL -4 RIZIK +1 COT +0
-USD/NOK ▲ +3 od 17 BUY (cena 9.9269 | za 4, protiv 1)
+GBP/USD ▼ -3 od 21 SELL (cena 1.2771 | za 5, protiv 2)
+   CENA -2 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +0 COT +2
+USD/NOK ▲ +3 od 17 BUY (cena 9.9501 | za 4, protiv 1)
    CENA +1 GOVOR +0 KAMATA +0 RAZL +3 RIZIK -1 COT +0
-GBP/USD ▼ -2 od 21 SELL (cena 1.2798 | za 5, protiv 3)
-   CENA -2 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +1 COT +2
-EUR/JPY ▲ +2 od 19 BUY (cena 173 | za 4, protiv 2)
+EUR/JPY ▲ +2 od 19 BUY (cena 172.9 | za 4, protiv 2)
    CENA -1 GOVOR +0 KAMATA +1 RAZL +3 RIZIK +0 COT -1
-AUD/CAD ▲ +2 od 19 BUY (cena 0.93311 | za 3, protiv 1)
+AUD/CAD ▲ +2 od 19 BUY (cena 0.93314 | za 3, protiv 1)
    CENA -1 GOVOR +0 KAMATA +2 RAZL +0 RIZIK +1 COT +0
-GBP/JPY ▼ -1 od 20 SELL (cena 206.85 | za 4, protiv 3)
+GBP/JPY ▼ -1 od 20 SELL (cena 206.59 | za 4, protiv 3)
    CENA -2 GOVOR +0 KAMATA +2 RAZL -2 RIZIK +0 COT +1
-GBP/AUD ▼ -1 od 19 SELL (cena 1.9674 | za 3, protiv 2)
+GBP/AUD ▼ -1 od 19 SELL (cena 1.9664 | za 3, protiv 2)
    CENA -1 GOVOR +0 KAMATA -1 RAZL +0 RIZIK -1 COT +2
-USD/MXN ● +0 od 18 - (cena 19.951 | za 3, protiv 3)
-   CENA +0 GOVOR +0 KAMATA -2 RAZL +0 RIZIK -1 COT +3
+USD/MXN ▲ +1 od 18 BUY (cena 19.969 | za 4, protiv 3)
+   CENA +1 GOVOR +0 KAMATA -2 RAZL +0 RIZIK -1 COT +3
 
-Najjace medjusobne kombinacije van liste: NOK/JPY +7, CHF/MXN -6, MXN/JPY +6, CAD/CHF +5, CAD/JPY +5
+Najjace medjusobne kombinacije van liste: NOK/JPY +7, NZD/MXN -6, CAD/CHF +5, CAD/JPY +5, CHF/MXN -5
 
 Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
   USD/JPY BUY limit ulaz 161.44 SL 161.05 TP1 162.05 | ATR 0.77
@@ -38,17 +38,17 @@ Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
   AUD/JPY BUY limit ulaz 104.83 SL 104.42 TP1 105.49 | ATR 0.83
 
 Jacina valuta (prosek po parovima):
-  USD +4.6
-  MXN +3.3
-  NOK +2.1
+  USD +5.0
+  MXN +3.0
+  NOK +1.7
   AUD +1.5
-  CAD +0.8
-  GBP +0.5
-  NZD -1.0
-  EUR -1.3
-  JPY -2.9
-  CHF -3.6
+  CAD +0.9
+  GBP +0.4
+  EUR -1.0
+  NZD -1.4
+  JPY -2.8
+  CHF -3.3
   XAU -4.0
 
-Parovi koji igraju na jak USD: EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/NOK, NZD/USD, XAU/USD
+Parovi koji igraju na jak USD: EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/MXN, USD/NOK, NZD/USD, XAU/USD
 Tonovi: USD +0.0, EUR +0.0, GBP -0.0, JPY +0.0
