@@ -2,17 +2,17 @@ name: kalibracija
 on:
   push:
     branches: [kalibracija]
-    paths: ['skripta/istorija.py']
+    paths: ['skripta/proba.py']
 permissions:
   contents: write
 jobs:
-  istorija:
+  proba:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u skripta/istorija.py
+      - run: python3 -u skripta/proba.py
       - run: |
           git config user.name "podaci-bot"
           git config user.email "podaci-bot@users.noreply.github.com"
-          git add istorija.csv && git commit -m "istorija za kalibraciju" && git push
+          git add proba.txt && git commit -m "proba" && git push
