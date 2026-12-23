@@ -166,26 +166,34 @@ def boe(code):
             "&Dateto=now&SeriesCodes=%s&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N" % (y, code), parse_boe)
 
 
+SNB_RSS = "https://www.snb.ch/public/en/rss/interestRates"
+
+
 def parse_snb(tenor):
+    """SNB nova tabela rendeiduebd (stara rendoblid stoji od 07/2025): Date;CHF;10J;vrednost. Objava jednom mesecno.
+    Za 10g se dodaje dnevna vrednost iz SNB RSS-a."""
     def f(txt):
-        if "<html" in txt[:500].lower() or "<!doctype" in txt[:500].lower():
-            raise ValueError("HTML umesto podataka")
         out = {}
         for line in txt.splitlines():
-            q = line.replace('"', "").split(";")
-            if len(q) < 3 or not DATE_RE.match(q[0].strip()):
-                continue
-            if q[1].strip() in (tenor + "J", tenor + "Y", tenor):
-                v = num(q[2])
+            q = [x.strip() for x in line.replace('"', "").split(";")]
+            if len(q) == 4 and DATE_RE.match(q[0]) and q[1] == "CHF" and q[2] == tenor + "J":
+                v = num(q[3])
                 if v is not None:
-                    out[q[0].strip()] = v
+                    out[q[0]] = v
+        if tenor == "10":
+            try:
+                for v, d in re.findall(r"CH: (-?[0-9.]+) R10 ([0-9]{4}-[0-9]{2}-[0-9]{2}) SNB Yield", get(SNB_RSS)):
+                    out[d] = float(v)
+            except Exception as e:  # noqa
+                print("  SNB RSS nije uspeo:", type(e).__name__, flush=True)
         return out
     return f
 
 
 def snb(tenor):
-    y = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=520)
-    return ("https://data.snb.ch/api/cube/rendoblid/data/csv/en?fromDate=" + y.strftime("%Y-%m"), parse_snb(tenor))
+    y = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=560)
+    return ("https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=" + y.strftime("%Y-%m-%d")
+            + "&dimSel=D0(CHF),D1(2J,10J)", parse_snb(tenor))
 
 
 def parse_treasury(col):
@@ -267,6 +275,8 @@ SERIES = {
     "UK5Y": ([boe("IUDSNPY")], (-1, 15)),
     "UK10Y": ([boe("IUDMNPY")], (-1, 15)),
     "BOERATE": ([boe("IUDBEDR")], (0, 20)),
+    "CH2Y": ([snb("2")], (-2, 10)),
+    "CH10Y": ([snb("10")], (-2, 10)),
     "US2Y": ([treasury("2 Yr")], (0, 15)),
     "US10Y": ([treasury("10 Yr")], (0, 15)),
     "VIX": ([("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", parse_vix)], (3, 150)),
@@ -281,7 +291,7 @@ SERIES = {
     "COT_XAU": (cot("GOLD - COMMODITY EXCHANGE"), (-1e6, 1e6)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "US2Y", "US10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y", "US2Y", "US10Y"}
 
 
 def clean_yields(d):
