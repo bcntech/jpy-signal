@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 GROUPS = [["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD", "EUR/JPY", "GBP/JPY"],
-          ["AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD", "SPY"]]
+          ["AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD", "SPY", "BNO", "CPER"]]   # BNO = nafta Brent, CPER = bakar
 
 
 def fetch(symbols, key):

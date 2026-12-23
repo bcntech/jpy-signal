@@ -18,9 +18,10 @@ PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
          "EUR/JPY", "GBP/JPY", "AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD"]
 BR_IDEJA = 5
 GOVOR_DANA = 3.0
-# rezervne kamate (%), koriste se samo ako signal.txt nema vrednost; proveri povremeno
+# rezervne kamate (%), samo ako nema ni u signal.txt ni u podaci.txt (RATE_AUD/CAD/NOK se citaju same); proveri CHF i MXN povremeno
 KAMATA_DEF = {"AUD": 4.85, "CAD": 2.75, "CHF": 0.0, "XAU": 0.0, "MXN": 6.25, "NOK": 4.5}  # provereno 22.12.2026
-YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y"}
+YLD = {"USD": "US2Y", "EUR": "DE2Y", "GBP": "UK5Y", "JPY": "JP2Y", "CAD": "CA2Y", "NOK": "NO3Y", "AUD": "AU6M"}
+AU_SKALA = 1.72   # 6m kamata se pomera slabije od 2g prinosa
 
 
 def lv(z, cap):
@@ -33,17 +34,17 @@ def lv(z, cap):
 
 
 # --- KALIBRACIJA (2017-04 do 2026-12, 10 parova; grana "kalibracija") ---
-# 1 jedinica = 0.15 sigme nedeljnog pomeraja cene za RAZL i RIZIK.
-# VEZA je merena od 2023 (206 nedelja), jer je 2020. i 2022. veza funte i prinosa bila obrnuta.
-# VEZA = izmerena korelacija nedeljne promene para sa razlikom prinosa / sa SPY.
+# 1 jedinica = 0.15 sigme nedeljnog pomeraja cene za RAZL, RIZIK, NAFTA i BAKAR.
+# VEZA (23.12.2026) = tezina iz ZAJEDNICKE regresije sva cetiri segmenta (2023-2026), da se isto ne broji dvaput.
+# Segment se koristi samo ako mu je znak isti u sve 4 godine i tezina bar 0.10, inace 0.
+# Provera na nevidjenim 2025-26 (tezine iz 2023-24): veza sa kretanjem 0.36, ranije 0.25. Ovo OBJASNJAVA kretanje, ne predvidja ga.
 UNIT = 0.15
-VEZA_RAZL = {"EUR/USD": 0.42, "GBP/USD": 0.28, "USD/JPY": 0.53, "USD/CHF": 0.45, "AUD/JPY": 0.29, "XAU/USD": 0.3, "EUR/JPY": 0.32, "GBP/JPY": 0.27, "AUD/CAD": 0.0, "GBP/AUD": 0.05, "USD/MXN": 0.0, "USD/NOK": 0.24, "NZD/USD": 0.38}
-VEZA_RIZIK = {"EUR/USD": 0.17, "GBP/USD": 0.27, "USD/JPY": 0.0, "USD/CHF": -0.09, "AUD/JPY": 0.46, "XAU/USD": 0.23, "EUR/JPY": 0.15, "GBP/JPY": 0.21, "AUD/CAD": 0.45, "GBP/AUD": -0.34, "USD/MXN": -0.39, "USD/NOK": -0.31, "NZD/USD": 0.34}
-# Sve medjusobne kombinacije (2023-2026): veza se koristi samo ako ima isti znak u sve 4 godine, inace 0.
-# Kad nijedna valuta para nema svoj prinos (SAD, Nemacka, Britanija), RAZL gleda americki 2g prinos.
+# Kad nijedna valuta para nema svoj prinos, RAZL gleda americki 2g prinos.
 VALUTE = ["XAU", "EUR", "GBP", "AUD", "NZD", "USD", "CAD", "CHF", "NOK", "MXN", "JPY"]
-SVE_RAZL = {"XAU/EUR": 0.18, "XAU/GBP": 0.2, "XAU/AUD": 0.19, "XAU/NZD": 0.0, "XAU/USD": 0.3, "XAU/CAD": 0.24, "XAU/CHF": 0.0, "XAU/NOK": 0.17, "XAU/MXN": 0.27, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.0, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.0, "EUR/CHF": 0.33, "EUR/NOK": 0.0, "EUR/MXN": -0.17, "EUR/JPY": 0.32, "GBP/AUD": 0.0, "GBP/NZD": 0.19, "GBP/USD": 0.28, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": 0.0, "GBP/MXN": 0.0, "GBP/JPY": 0.27, "AUD/NZD": 0.26, "AUD/USD": 0.25, "AUD/CAD": 0.0, "AUD/CHF": 0.19, "AUD/NOK": 0.0, "AUD/MXN": -0.35, "AUD/JPY": 0.29, "NZD/USD": 0.38, "NZD/CAD": -0.29, "NZD/CHF": 0.0, "NZD/NOK": 0.0, "NZD/MXN": -0.42, "NZD/JPY": 0.0, "USD/CAD": 0.29, "USD/CHF": 0.45, "USD/NOK": 0.24, "USD/MXN": 0.0, "USD/JPY": 0.53, "CAD/CHF": 0.33, "CAD/NOK": 0.0, "CAD/MXN": -0.29, "CAD/JPY": 0.39, "CHF/NOK": 0.0, "CHF/MXN": -0.43, "CHF/JPY": 0.0, "NOK/MXN": -0.33, "NOK/JPY": 0.23, "MXN/JPY": 0.46}
-SVE_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": 0.0, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": 0.0, "EUR/AUD": -0.46, "EUR/NZD": -0.28, "EUR/USD": 0.0, "EUR/CAD": 0.0, "EUR/CHF": 0.0, "EUR/NOK": -0.26, "EUR/MXN": -0.28, "EUR/JPY": 0.0, "GBP/AUD": -0.34, "GBP/NZD": -0.18, "GBP/USD": 0.0, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": -0.16, "GBP/MXN": -0.2, "GBP/JPY": 0.21, "AUD/NZD": 0.25, "AUD/USD": 0.49, "AUD/CAD": 0.45, "AUD/CHF": 0.45, "AUD/NOK": 0.15, "AUD/MXN": 0.0, "AUD/JPY": 0.45, "NZD/USD": 0.33, "NZD/CAD": 0.22, "NZD/CHF": 0.31, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.3, "USD/CHF": 0.0, "USD/NOK": -0.31, "USD/MXN": -0.39, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.2, "CAD/MXN": -0.25, "CAD/JPY": 0.0, "CHF/NOK": -0.27, "CHF/MXN": -0.28, "CHF/JPY": 0.0, "NOK/MXN": 0.0, "NOK/JPY": 0.3, "MXN/JPY": 0.29}
+VEZA_RAZL = {"XAU/EUR": 0.17, "XAU/GBP": 0.0, "XAU/AUD": 0.17, "XAU/NZD": 0.12, "XAU/USD": 0.27, "XAU/CAD": 0.22, "XAU/CHF": 0.13, "XAU/NOK": 0.0, "XAU/MXN": 0.2, "XAU/JPY": 0.0, "EUR/GBP": 0.24, "EUR/AUD": 0.28, "EUR/NZD": 0.0, "EUR/USD": 0.42, "EUR/CAD": 0.38, "EUR/CHF": 0.29, "EUR/NOK": 0.28, "EUR/MXN": 0.0, "EUR/JPY": 0.38, "GBP/AUD": 0.29, "GBP/NZD": 0.13, "GBP/USD": 0.33, "GBP/CAD": 0.38, "GBP/CHF": 0.0, "GBP/NOK": 0.36, "GBP/MXN": 0.0, "GBP/JPY": 0.34, "AUD/NZD": 0.29, "AUD/USD": 0.33, "AUD/CAD": 0.32, "AUD/CHF": 0.27, "AUD/NOK": 0.35, "AUD/MXN": 0.0, "AUD/JPY": 0.27, "NZD/USD": 0.36, "NZD/CAD": 0.3, "NZD/CHF": 0.0, "NZD/NOK": 0.24, "NZD/MXN": -0.34, "NZD/JPY": 0.13, "USD/CAD": 0.5, "USD/CHF": 0.44, "USD/NOK": 0.43, "USD/MXN": 0.0, "USD/JPY": 0.52, "CAD/CHF": 0.31, "CAD/NOK": 0.41, "CAD/MXN": 0.0, "CAD/JPY": 0.45, "CHF/NOK": 0.24, "CHF/MXN": -0.33, "CHF/JPY": 0.21, "NOK/MXN": 0.0, "NOK/JPY": 0.35, "MXN/JPY": 0.0}
+VEZA_RIZIK = {"XAU/EUR": 0.0, "XAU/GBP": 0.0, "XAU/AUD": -0.15, "XAU/NZD": 0.0, "XAU/USD": 0.0, "XAU/CAD": 0.0, "XAU/CHF": 0.0, "XAU/NOK": 0.0, "XAU/MXN": 0.0, "XAU/JPY": 0.0, "EUR/GBP": -0.14, "EUR/AUD": -0.47, "EUR/NZD": -0.36, "EUR/USD": 0.22, "EUR/CAD": -0.1, "EUR/CHF": 0.0, "EUR/NOK": -0.3, "EUR/MXN": -0.27, "EUR/JPY": 0.0, "GBP/AUD": -0.32, "GBP/NZD": -0.21, "GBP/USD": 0.34, "GBP/CAD": 0.0, "GBP/CHF": 0.0, "GBP/NOK": -0.17, "GBP/MXN": -0.2, "GBP/JPY": 0.23, "AUD/NZD": 0.24, "AUD/USD": 0.48, "AUD/CAD": 0.42, "AUD/CHF": 0.44, "AUD/NOK": 0.0, "AUD/MXN": 0.0, "AUD/JPY": 0.42, "NZD/USD": 0.42, "NZD/CAD": 0.24, "NZD/CHF": 0.34, "NZD/NOK": 0.0, "NZD/MXN": 0.0, "NZD/JPY": 0.34, "USD/CAD": -0.31, "USD/CHF": 0.0, "USD/NOK": -0.33, "USD/MXN": -0.31, "USD/JPY": 0.0, "CAD/CHF": 0.0, "CAD/NOK": -0.21, "CAD/MXN": -0.18, "CAD/JPY": 0.22, "CHF/NOK": -0.29, "CHF/MXN": -0.26, "CHF/JPY": 0.0, "NOK/MXN": 0.0, "NOK/JPY": 0.31, "MXN/JPY": 0.24}
+VEZA_NAFTA = {"EUR/AUD": -0.24, "EUR/USD": -0.26, "EUR/CAD": -0.35, "EUR/NOK": -0.41, "GBP/AUD": -0.18, "GBP/USD": -0.23, "GBP/CAD": -0.27, "GBP/NOK": -0.35, "AUD/NZD": 0.19, "AUD/JPY": 0.14, "NZD/CAD": -0.16, "NZD/NOK": -0.31, "CAD/CHF": 0.26, "CAD/NOK": -0.16, "CAD/JPY": 0.15, "CHF/NOK": -0.29, "NOK/JPY": 0.23}
+VEZA_BAKAR = {"XAU/EUR": 0.34, "XAU/GBP": 0.31, "XAU/AUD": 0.27, "XAU/NZD": 0.25, "XAU/USD": 0.38, "XAU/CAD": 0.34, "XAU/CHF": 0.38, "XAU/JPY": 0.38, "EUR/AUD": -0.15, "EUR/CAD": 0.1, "EUR/CHF": 0.15, "EUR/JPY": 0.21, "GBP/AUD": -0.16, "GBP/NZD": -0.11, "GBP/JPY": 0.12, "AUD/USD": 0.22, "AUD/CAD": 0.25, "AUD/CHF": 0.2, "AUD/JPY": 0.22, "NZD/CAD": 0.18, "NZD/CHF": 0.16, "NZD/JPY": 0.22, "USD/CAD": -0.1, "USD/NOK": -0.14, "USD/MXN": -0.15, "CAD/NOK": -0.11, "CAD/MXN": -0.13, "CHF/NOK": -0.11, "NOK/JPY": 0.15, "MXN/JPY": 0.16}
 # Za ove segmente veza sa buducom cenom nije izmerena/dokazana, pa imaju isti skroman opseg (procena).
 CAP_CENA, CAP_KAMATA, CAP_COT, CAP_GOVOR, CAP_VEZA = 3, 3, 3, 4, 6
 PRAG_IDEJE = 5
@@ -56,14 +57,20 @@ def beograd(utc):
     return t.astimezone(ZoneInfo("Europe/Belgrade")).date()
 
 
-for _k, _v in SVE_RAZL.items():
-    VEZA_RAZL.setdefault(_k, _v)
-for _k, _v in SVE_RIZIK.items():
-    VEZA_RIZIK.setdefault(_k, _v)
-
-
 def sve_cene(prices):
     """Cene svih kombinacija iz vec skinutih parova (samo zakljucne; bez dodatnih poziva)."""
+    u = usd_vrednost(prices)
+    out = {}
+    for i, a in enumerate(VALUTE):
+        for b in VALUTE[i + 1:]:
+            k = a + "/" + b
+            if k not in prices and a in u and b in u:
+                out[k] = [(d, u[a][d] / u[b][d], None, None) for d in sorted(set(u[a]) & set(u[b]))]
+    return out
+
+
+def usd_vrednost(prices):
+    """Vrednost svake valute u dolarima, po datumu."""
     p = {k: {r[0]: r[1] for r in v} for k, v in prices.items()}
     u = {}
     for c in ("XAU", "EUR", "GBP", "NZD"):
@@ -78,13 +85,20 @@ def sve_cene(prices):
         u["CAD"] = {d: u["AUD"][d] / v for d, v in p["AUD/CAD"].items() if d in u["AUD"]}
     if u:
         u["USD"] = {d: 1.0 for d in next(iter(u.values()))}
-    out = {}
-    for i, a in enumerate(VALUTE):
-        for b in VALUTE[i + 1:]:
-            k = a + "/" + b
-            if k not in prices and a in u and b in u:
-                out[k] = [(d, u[a][d] / u[b][d], None, None) for d in sorted(set(u[a]) & set(u[b]))]
-    return out
+    return u
+
+
+def roba_z(prices, sym):
+    """Petodnevni pomeraj robe u sigmama, izrazen prema korpi valuta (ne u dolarima), da ne ponavlja sam dolar."""
+    u = usd_vrednost(prices)
+    cc = [c for c in VALUTE if c != "XAU"]
+    if sym not in prices or any(c not in u for c in cc):
+        return None
+    v = []
+    for d, c in [(r[0], r[1]) for r in prices[sym]]:
+        if all(d in u[x] for x in cc):
+            v.append(c / math.exp(sum(math.log(u[x][d]) for x in cc) / len(cc)))
+    return price_z(v, 5) if len(v) > 30 else None
 
 
 def units(z, cap):
@@ -148,9 +162,11 @@ def tone(sig, cur, now):
     return ton * max(0.0, 1.0 - age / GOVOR_DANA)
 
 
-def rate(sig, cur):
+def rate(sig, cur, ser=None):
     if cur in sig and sig[cur][2] is not None:
         return sig[cur][2], "signal.txt"
+    if ser and ser.get("RATE_" + cur):
+        return series_vals(ser, "RATE_" + cur)[-1], "podaci.txt"
     if cur in KAMATA_DEF:
         return KAMATA_DEF[cur], "rezerva"
     return None, ""
@@ -183,6 +199,8 @@ def series_vals(ser, key):
 
 def yld_list(ser, key):
     d = ser.get(key, {})
+    if key == "AU6M":
+        return sorted((k, v * AU_SKALA) for k, v in d.items())
     return sorted(d.items())
 
 
@@ -207,12 +225,30 @@ def main():
     if "SPY" not in prices:
         notes.append("SPY nedostaje - RIZIK 0")
     # starost serija
-    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE"):
+    for cur, k in YLD.items():
+        if k in ser and (now.date() - dt.date.fromisoformat(max(ser[k]))).days > 10:
+            notes.append("%s star preko 10 dana, RAZL za %s je 0" % (k, cur))
+            del ser[k]
+    roba, roba_utc = {"NAFTA": roba_z(prices, "BNO"), "BAKAR": roba_z(prices, "CPER")}, now.strftime("%Y-%m-%d %H:%M")
+    if None in roba.values():
+        # nema cena robe u ulazu -> poslednja vrednost sa GitHub izvestaja, ako nije starija od 3 dana
+        try:
+            with open(os.path.join(ROOT, "izvestaj.json"), encoding="utf-8") as f:
+                rj = json.load(f)["roba"]
+            t0 = dt.datetime.strptime(rj["utc"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            if (now - t0).days < 3:
+                roba, roba_utc = {k: rj[k] if v is None else v for k, v in roba.items()}, rj["utc"]
+        except (OSError, ValueError, KeyError):
+            pass
+        for k, v in roba.items():
+            if v is None:
+                notes.append(k + " nedostaje, red je 0")
+    for k in ("US2Y", "US10Y", "DE2Y", "UK5Y", "BOERATE", "JP2Y", "CA2Y", "NO3Y", "AU6M"):
         if k in ser:
             last = max(ser[k])
             age = (now.date() - dt.date.fromisoformat(last)).days
             # Banka Engleske objavljuje sa kasnjenjem od oko 3 radna dana, to nije greska
-            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 4
+            lim = 8 if k in ("UK5Y", "UK10Y", "BOERATE") else 6 if k in ("JP2Y", "CA2Y", "NO3Y", "AU6M") else 4
             if age > lim:
                 notes.append("%s star %d dana" % (k, age))
         else:
@@ -231,7 +267,7 @@ def main():
     for c in ("EUR", "GBP", "JPY", "CHF", "AUD", "CAD", "NZD", "XAU", "MXN"):
         cotz[c] = level_z(series_vals(ser, "COT_" + c), 52)
     for p, rows in prices.items():
-        if p != "SPY" and rows and (now.date() - rows[-1][0]).days > 4:
+        if p not in ("SPY", "BNO", "CPER") and rows and (now.date() - rows[-1][0]).days > 4:
             notes.append("cena %s stara (%s)" % (p, rows[-1][0]))
     # promene prinosa (5 opazanja) po valuti
     ychg = {}
@@ -259,8 +295,8 @@ def main():
         if base == "XAU":
             gv = -tone(sig, quote, now)
         rows["GOVOR"] = max(-4, min(4, int(round(gv))))
-        rb, sb = rate(sig, base)
-        rq, sq = rate(sig, quote)
+        rb, sb = rate(sig, base, ser)
+        rq, sq = rate(sig, quote, ser)
         if base != "XAU" and rb is not None and rq is not None:
             rows["KAMATA"] = max(-CAP_KAMATA, min(CAP_KAMATA, int(round((rb - rq) / 1.15))))
         else:
@@ -282,6 +318,10 @@ def main():
         rows["RAZL"] = linked(z, VEZA_RAZL[pair])
         # RIZIK: SPY i VIX kao JEDAN segment x izmerena veza para sa berzom
         rows["RIZIK"] = linked(risk_all, VEZA_RIZIK[pair])
+        # NAFTA i BAKAR: petodnevni pomeraj x izmerena veza (prikazuju se samo gde veza postoji)
+        for k, w in (("NAFTA", VEZA_NAFTA), ("BAKAR", VEZA_BAKAR)):
+            if pair in w:
+                rows[k] = linked(roba[k], w[pair])
         # COT: net pozicija spekulanata (nivo prema 52 nedelje), razlika baza - kotirana
         zb = cotz.get(base)
         zq = cotz.get(quote)
@@ -296,7 +336,8 @@ def main():
         rows["COT"] = units(zc / 1.31, CAP_COT) if zc is not None else 0
         total = sum(rows.values())
         mx = (CAP_CENA + CAP_GOVOR + (CAP_COT if zc is not None else 0) + (0 if base == "XAU" else CAP_KAMATA)
-              + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair]))
+              + cap_of(VEZA_RAZL[pair]) + cap_of(VEZA_RIZIK[pair])
+              + cap_of(VEZA_NAFTA.get(pair, 0.0)) + cap_of(VEZA_BAKAR.get(pair, 0.0)))
         sg = 1 if total >= 0 else -1
         pro = sum(v * sg for v in rows.values() if v * sg > 0)
         con = sum(-v * sg for v in rows.values() if v * sg < 0)
@@ -325,6 +366,7 @@ def main():
     # ispis
     print("PROCENA (nije UKUP iz panela) - %s UTC" % now.strftime("%Y-%m-%d %H:%M"))
     print("Rizik (SPY 10d z %+.2f -> %+d) | VIX z %s" % (risk_z, risk_u, ("%+.2f" % vix_z) if vix_z is not None else "n/a"))
+    print("Roba prema korpi valuta, 5 dana: " + ", ".join("%s z %s" % (k, "n/a" if v is None else "%+.2f" % v) for k, v in roba.items()))
     print()
     for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1])):
         pair, total, rows = r[0], r[1], r[2]
@@ -398,6 +440,8 @@ def main():
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
                       "vix_z": None if vix_z is None else round(vix_z, 2)},
+            "roba": {"utc": roba_utc, "NAFTA": None if roba["NAFTA"] is None else round(roba["NAFTA"], 2),
+                     "BAKAR": None if roba["BAKAR"] is None else round(roba["BAKAR"], 2)},
             "parovi": [{"par": r[0], "zbir": r[1], "cena": r[6], "za": r[4], "protiv": r[5], "max": r[8], "redovi": r[2]}
                        for r in sorted([x for x in results if x[1] is not None], key=lambda x: -abs(x[1]))],
             "prethodno_utc": pre_utc,

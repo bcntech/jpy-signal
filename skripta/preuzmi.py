@@ -281,6 +281,52 @@ def cot(prefix):
             ("https://www.cftc.gov/dea/newcot/deafut.txt", parse_cot(prefix))]
 
 
+MOF = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
+
+
+def parse_mof(txt):
+    """Japan MoF: Date,1Y,2Y,...  (istorija do kraja proslog meseca + poseban fajl za tekuci mesec)"""
+    out = {}
+    for t in (txt, get(MOF + "jgbcme.csv")):
+        for line in t.splitlines():
+            q = line.split(",")
+            m = re.match(r"^(\d{4})/(\d{1,2})/(\d{1,2})$", q[0].strip())
+            if m and len(q) > 2:
+                v = num(q[2])
+                if v is not None:
+                    out["%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3)))] = v
+    return out
+
+
+def parse_rba(series_id):
+    """RBA tabela F1 (dnevna): kolona se trazi po 'Series ID', datum je DD-Mon-YYYY"""
+    def f(txt):
+        ci, out = None, {}
+        for line in txt.splitlines():
+            q = line.strip().split(",")
+            if q[0] == "Series ID" and series_id in q:
+                ci = q.index(series_id)
+            elif ci is not None and len(q) > ci and re.match(r"^\d\d-[A-Z][a-z]{2}-\d{4}$", q[0]):
+                v = num(q[ci])
+                if v is not None:
+                    out[dt.datetime.strptime(q[0], "%d-%b-%Y").strftime("%Y-%m-%d")] = v
+        if ci is None:
+            raise ValueError("nema serije " + series_id)
+        return out
+    return f
+
+
+RBA_F1 = "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv"
+
+
+def boc(sid):
+    return ("https://www.bankofcanada.ca/valet/observations/" + sid + "/csv?start_date=2025-06-01", parse_generic)
+
+
+def norges(path):
+    return ("https://data.norges-bank.no/api/data/" + path + "?format=csv&startPeriod=2025-06-01&locale=en", parse_generic)
+
+
 def stooq(sym):
     return ("https://stooq.com/q/d/l/?s=" + sym + "&i=d", parse_stooq)
 
@@ -297,6 +343,13 @@ SERIES = {
     "CH10Y": ([snb("10")], (-2, 10)),
     "US2Y": ([treasury("2 Yr")], (0, 15)),
     "US10Y": ([treasury("10 Yr")], (0, 15)),
+    "JP2Y": ([(MOF + "historical/jgbcme_all.csv", parse_mof)], (-1, 10)),
+    "CA2Y": ([boc("BD.CDN.2YR.DQ.YLD")], (-1, 15)),
+    "NO3Y": ([norges("GOVT_GENERIC_RATES/B.3Y.GBON")], (-1, 15)),
+    "AU6M": ([(RBA_F1, parse_rba("FIRMMBAB180D"))], (-1, 15)),   # 2g prinos RBA daje samo jednom nedeljno
+    "RATE_AUD": ([(RBA_F1, parse_rba("FIRMMCRTD"))], (-1, 20)),
+    "RATE_CAD": ([boc("V39079")], (-1, 20)),
+    "RATE_NOK": ([norges("IR/B.KPRA.SD.R")], (-1, 20)),
     "VIX": ([("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv", parse_vix)], (3, 150)),
     "COT_EUR": (cot("EURO FX - CHICAGO"), (-1e6, 1e6)),
     "COT_GBP": (cot("BRITISH POUND"), (-1e6, 1e6)),
@@ -309,7 +362,7 @@ SERIES = {
     "COT_XAU": (cot("GOLD - COMMODITY EXCHANGE"), (-1e6, 1e6)),
     "CISS": ([ecb("CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX"), dbn("ECB/CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX")], (0, 1.5)),
 }
-YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y", "US2Y", "US10Y"}
+YIELDS = {"DE2Y", "DE10Y", "UK5Y", "UK10Y", "CH2Y", "CH10Y", "US2Y", "US10Y", "JP2Y", "CA2Y", "NO3Y", "AU6M"}
 
 
 def clean_yields(d):
@@ -377,7 +430,7 @@ def main():
             removed = clean_yields(merged)
             if removed:
                 note += " izbaceno=" + ",".join(removed[-3:])
-        ks = sorted(merged)[-KEEP:]
+        ks = sorted(merged)[-(30 if key.startswith("RATE_") else KEEP):]
         merged = {k: merged[k] for k in ks}
         result[key] = merged
         last = ks[-1] if ks else "nema"
