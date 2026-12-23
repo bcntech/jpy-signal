@@ -1,9 +1,46 @@
-## CA 479 ﻿"TERMS AND CONDITIONS"\n"https://www.bankofcanada.ca/terms/"\n\n"SERIES"\n"id","label","description","date_format"\n"V39079","Target for the overnight rate (business daily)","Also called the policy i ... ms/"\n\n"SERIES"\n"id","label","description","date_format"\n"V39079","Target for the overnight rate (business daily)","Also called the policy interest rate, the average rate that the Bank of Canada wants to see in the market for overnight money market financing. (V39079)","daily"\n\n"OBSERVATIONS"\n"date","V39079"\n"2026-12-15","2.75"\n"2026-12-16","2.75"\n"2026-12-17","2.75"\n"2026-12-18","2.75"\n"2026-12-21","2.75"
-## CA2 353 ﻿"TERMS AND CONDITIONS"\n"https://www.bankofcanada.ca/terms/"\n\n"SERIES"\n"id","label","description","date_format"\n"V122530","Bank Rate","The interest rate charged by the Bank of Canada on one-day l ... ﻿"TERMS AND CONDITIONS"\n"https://www.bankofcanada.ca/terms/"\n\n"SERIES"\n"id","label","description","date_format"\n"V122530","Bank Rate","The interest rate charged by the Bank of Canada on one-day loans to financial institutions. (V122530)","monthly"\n\n"OBSERVATIONS"\n"date","V122530"\n"2026-09-01","2.50"\n"2026-10-01","2.50"\n"2026-11-01","2.75"
-## NO 612 FREQ;Frequency;INSTRUMENT_TYPE;Instrument Type;TENOR;Tenor;UNIT_MEASURE;Unit of Measure;DECIMALS;COLLECTION;Collection Indicator;TIME_PERIOD;OBS_VALUE;CALC_METHOD;Calculation Method\nB;Business;KPRA;Ke ... s;KPRA;Key policy rate;SD;Policy rate;R;Rate;2;E;End of day;2026-12-16;4.5;;\nB;Business;KPRA;Key policy rate;SD;Policy rate;R;Rate;2;E;End of day;2026-12-17;4.5;;\nB;Business;KPRA;Key policy rate;SD;Policy rate;R;Rate;2;E;End of day;2026-12-18;4.5;;\nB;Business;KPRA;Key policy rate;SD;Policy rate;R;Rate;2;E;End of day;2026-12-21;4.5;;\nB;Business;KPRA;Key policy rate;SD;Policy rate;R;Rate;2;E;End of day;2026-12-22;4.5;;
-## AUcsv 203286 ﻿F2 CAPITAL MARKET YIELDS – GOVERNMENT BONDS\nTitle,Australian Government 2 year bond,Australian Government 3 year bond,Australian Government 5 year bond,Australian Government 10 year bond,Australian G ... \n03-Dec-2026,4.659,4.545,4.575,4.903,2.654\n04-Dec-2026,4.658,4.544,4.569,4.887,2.653\n07-Dec-2026,4.633,4.518,4.543,4.868,2.648\n08-Dec-2026,4.553,4.433,4.459,4.788,2.613\n09-Dec-2026,4.545,4.418,4.442,4.762,2.643\n10-Dec-2026,4.544,4.418,4.434,4.742,2.663\n11-Dec-2026,4.512,4.385,4.395,4.692,2.645\n14-Dec-2026,4.483,4.358,4.371,4.669,2.645\n15-Dec-2026,4.461,4.331,4.344,4.668,2.561\n16-Dec-2026,4.465,4.326,4.340,4.668,2.541
-## AUdaily 42 GRESKA HTTPError HTTP Error 404: Not Found ... GRESKA HTTPError HTTP Error 404: Not Found
-## BIS 52 GRESKA HTTPError HTTP Error 503: Service Unavailable ... GRESKA HTTPError HTTP Error 503: Service Unavailable
-## BIS2 52 GRESKA HTTPError HTTP Error 503: Service Unavailable ... GRESKA HTTPError HTTP Error 503: Service Unavailable
-## BANXICO 258706 \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<!DOCTYPE HTML>\n<html lang="en">\n	<head>\n		<meta charset="ISO-8859-1">\n		<title>Information structure details (SIE, Banco de M&eacute;xico)</title>\n		<meta n ... nbsp;available:</td><td nowrap>&nbsp;' + h + '</td></tr>') +\n							'</table>' +\n							'</td></tr>' +\n							(!i?'':'<tr><td>' +\n							'<table role="presentation" class="fontt" border=0 cellpadding=0 cellspacing=0><tr><td width=' + Math.floor(screen.width / 3) + '>' +\n							'<br>' + i +\n							'</td></tr></table>' +\n							'</td></tr>'\n							) +\n							'</table>';\n				}\n		</script>\n\n	</body>\n</html>
-## BoC2y 481 ﻿"TERMS AND CONDITIONS"\n"https://www.bankofcanada.ca/terms/"\n\n"SERIES"\n"id","label","description","date_format"\n"BD.CDN.2YR.DQ.YLD","Benchmark bond yield, 2-year","The yield on the Government of  ... /"\n\n"SERIES"\n"id","label","description","date_format"\n"BD.CDN.2YR.DQ.YLD","Benchmark bond yield, 2-year","The yield on the Government of Canada 2-year benchmark bond. This series reflects the prevailing interest rate for the 2-year term and is used to monitor short-term government borrowing costs.","daily"\n\n"OBSERVATIONS"\n"date","BD.CDN.2YR.DQ.YLD"\n"2026-12-17","3.21"\n"2026-12-18","3.25"\n"2026-12-21","3.29"
+F1 LM=Tue, 22 D
+LM=Fri, 18 Dec 2026 02:45:45 GMT
+﻿F2 CAP
+SECBREPOEFF Policy rate 1994-06-01 2026-12-23
+SECBDEPOEFF Deposit rate 1994-06-01 2026-12-23
+SECBLENDEFF Lending rate 1994-06-01 2026-12-23
+SECBLIKVEFF Liquidity facility rate 2022-06-08 2026-12-23
+SECBREFEFF Reference rate 2002-07-01 2026-12-23
+SETB1MBENCHC SE TB 1 Month 1983-01-03 2026-12-22
+SETB3MBENCH SE TB 3 Months 1983-01-03 2026-12-22
+SETB6MBENCH SE TB 6 Months 1984-01-02 2026-12-22
+SEGVB2YC SE GVB 2 Year 1987-01-07 2026-12-22
+SEGVB5YC SE GVB 5 Year 1985-01-02 2026-12-22
+SEGVB7YC SE GVB 7 Year 1987-01-02 2026-12-22
+SEGVB10YC SE GVB 10 Year 1987-01-02 2026-12-22
+SEMB2YCACOMB SE MB 2 Year 1994-01-03 2026-12-22
+SEMB5YCACOMB SE MB 5 Year 1986-06-16 2026-12-22
+EUDP3MUSD US 3 Months 1979-11-28 2026-12-22
+EUDP3MJPY JP 3 Months 1979-11-29 2026-12-22
+EUDP3MGBP GB 3 Months 1979-12-19 2026-12-22
+EUDP3MEUR EU 3 Months 1999-01-04 2026-12-22
+EUDP3MNOK NO 3 Months 1981-11-12 2026-12-22
+EUDP3MDKK DK 3 Months 1981-11-12 2026-12-22
+EUDP6MUSD US 6 Months 1979-11-28 2026-12-22
+EUDP6MJPY JP 6 Months 1979-11-29 2026-12-22
+EUDP6MGBP GB 6 Months 1979-11-28 2026-12-22
+EUDP6MEUR EU 6 Months 1999-01-04 2026-12-22
+EUDP6MNOK NO 6 Months 1981-11-12 2026-12-22
+EUDP6MDKK DK 6 Months 1981-11-12 2026-12-22
+USGVB5Y US 5 Year 1987-02-02 2026-12-22
+JPGVB5Y JP 5 Year 1987-03-23 2026-12-22
+DEGVB5Y DE 5 Year 1987-02-09 2026-12-22
+NLGVB5Y NL 5 Year 1987-02-09 2026-12-22
+FRGVB5Y FR 5 Year 1988-02-08 2026-12-22
+GBGVB5Y GB 5 Year 1987-01-02 2026-12-22
+EMGVB5Y EU 5 Year 1999-01-04 2026-12-22
+USGVB10Y US 10 Year 1991-01-02 2026-12-22
+JPGVB10Y JP 10 Year 1987-01-05 2026-12-22
+DEGVB10Y DE 10 Year 1987-02-09 2026-12-22
+NLGVB10Y NL 10 Year 1987-02-09 2026-12-22
+FRGVB10Y FR 10 Year 1988-02-08 2026-12-22
+GBGVB10Y GB 10 Year 1987-01-02 2026-12-22
+EMGVB10Y EU 10 Year 1999-01-04 2026-12-22
+NOGVB10Y NO 10 Year 1990-05-31 2026-12-22
+DKGVB10Y DK 10 Year 1982-01-04 2026-12-22
+FIGVB10Y FI 10 Year 1990-04-02 2026-12-22
