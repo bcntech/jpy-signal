@@ -1,71 +1,70 @@
-PROCENA (nije UKUP iz panela) - 2026-12-23 12:04 UTC
+PROCENA (nije UKUP iz panela) - 2026-12-23 12:06 UTC
 Rizik (SPY 10d z +0.13 -> +0) | VIX z -0.38
 Roba prema korpi valuta, 5 dana: NAFTA z +1.87, BAKAR z +0.81
 
+EUR/USD ▼ -5 od 29 SELL (cena 1.0682 | za 7, protiv 2)
+   CENA +0 FER +2 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 NAFTA -3 COT -1
+   zbir bez FER i okretanja -9 | fer cena 1.0762 (z +1.1) | PREJAKO otislo (20 dana z -1.6), CENA oslabljena ili okrenuta
 USD/JPY ▲ +5 od 23 BUY (cena 161.76 | za 7, protiv 2)
    CENA +1 FER -2 GOVOR +0 KAMATA +2 RAZL +4 RIZIK +0 COT +0
    zbir bez FER i okretanja +7 | fer cena 160.08 (z -1.0)
-AUD/JPY ▲ +5 od 32 BUY (cena 105 | za 8, protiv 3)
+AUD/JPY ▲ +5 od 32 BUY (cena 105.02 | za 8, protiv 3)
    CENA -1 FER +1 GOVOR +0 KAMATA +3 RAZL -1 RIZIK +1 NAFTA +2 BAKAR +1 COT -1
    zbir bez FER i okretanja +4 | fer cena 105.58 (z +0.5)
-AUD/CAD ▲ +4 od 30 BUY (cena 0.93299 | za 7, protiv 3)
+AUD/CAD ▲ +4 od 30 BUY (cena 0.93306 | za 7, protiv 3)
    CENA -1 FER +3 GOVOR +0 KAMATA +2 RAZL -2 RIZIK +1 BAKAR +1 COT +0
    zbir bez FER i okretanja +1 | fer cena 0.94081 (z +1.3)
-USD/NOK ▼ -4 od 26 SELL (cena 9.944 | za 5, protiv 1)
+USD/NOK ▼ -4 od 26 SELL (cena 9.9459 | za 5, protiv 1)
    CENA +1 FER -3 GOVOR +0 KAMATA +0 RAZL +0 RIZIK -1 BAKAR -1 COT +0
-   zbir bez FER i okretanja -1 | fer cena 9.7777 (z -1.7)
-NZD/USD ▼ -4 od 28 SELL (cena 0.53707 | za 6, protiv 2)
+   zbir bez FER i okretanja -1 | fer cena 9.7778 (z -1.7)
+NZD/USD ▼ -4 od 28 SELL (cena 0.53723 | za 6, protiv 2)
    CENA -1 FER +1 GOVOR +0 KAMATA -1 RAZL -4 RIZIK +1 COT +0
    zbir bez FER i okretanja -5 | fer cena 0.5388 (z +0.3)
-EUR/USD ▼ -3 od 29 SELL (cena 1.0682 | za 7, protiv 4)
-   CENA +2 FER +2 GOVOR +0 KAMATA -1 RAZL -2 RIZIK +0 NAFTA -3 COT -1
-   zbir bez FER i okretanja -9 | fer cena 1.0762 (z +1.1) | PREJAKO otislo (20 dana z -1.6), CENA okrenuta
-XAU/USD ▼ -3 od 23 SELL (cena 3602.5 | za 6, protiv 3)
+GBP/USD ▼ -3 od 29 SELL (cena 1.276 | za 7, protiv 4)
+   CENA +1 FER +0 GOVOR +0 KAMATA +0 RAZL -4 RIZIK +1 NAFTA -3 COT +2
+   zbir bez FER i okretanja -6 | fer cena 1.2753 (z -0.1) | PREJAKO otislo (20 dana z -1.7), CENA oslabljena ili okrenuta
+XAU/USD ▼ -3 od 23 SELL (cena 3603.6 | za 6, protiv 3)
    CENA -2 FER +1 GOVOR +0 KAMATA +0 RAZL -3 RIZIK +0 BAKAR +2 COT -1
-   zbir bez FER i okretanja -4 | fer cena 3693.6 (z +0.7)
-GBP/USD ▼ -2 od 29 SELL (cena 1.2758 | za 7, protiv 5)
-   CENA +2 FER +0 GOVOR +0 KAMATA +0 RAZL -4 RIZIK +1 NAFTA -3 COT +2
-   zbir bez FER i okretanja -6 | fer cena 1.2753 (z -0.1) | PREJAKO otislo (20 dana z -1.7), CENA okrenuta
-EUR/JPY ▲ +2 od 25 BUY (cena 172.76 | za 4, protiv 2)
+   zbir bez FER i okretanja -4 | fer cena 3693.7 (z +0.7)
+USD/CHF ▲ +2 od 23 BUY (cena 0.86632 | za 8, protiv 6)
+   CENA -2 FER -3 GOVOR +0 KAMATA +3 RAZL +5 RIZIK +0 COT -1
+   zbir bez FER i okretanja +8 | fer cena 0.85458 (z -1.7) | PREJAKO otislo (20 dana z +2.1), CENA oslabljena ili okrenuta
+EUR/JPY ▲ +2 od 25 BUY (cena 172.8 | za 4, protiv 2)
    CENA -1 FER +0 GOVOR +0 KAMATA +1 RAZL +2 RIZIK +0 BAKAR +1 COT -1
    zbir bez FER i okretanja +2 | fer cena 172.95 (z +0.1)
-GBP/AUD ▼ -2 od 29 SELL (cena 1.9654 | za 6, protiv 4)
+GBP/AUD ▼ -2 od 29 SELL (cena 1.9652 | za 6, protiv 4)
    CENA -1 FER +2 GOVOR +0 KAMATA -1 RAZL +0 RIZIK -1 NAFTA -2 BAKAR -1 COT +2
-   zbir bez FER i okretanja -4 | fer cena 1.9796 (z +1.1)
-USD/CHF ▲ +1 od 23 BUY (cena 0.86638 | za 8, protiv 7)
-   CENA -2 FER -4 GOVOR +0 KAMATA +3 RAZL +5 RIZIK +0 COT -1
-   zbir bez FER i okretanja +8 | fer cena 0.85458 (z -1.8) | PREJAKO otislo (20 dana z +2.1), CENA okrenuta
-GBP/JPY ▲ +1 od 27 BUY (cena 206.35 | za 4, protiv 3)
+   zbir bez FER i okretanja -4 | fer cena 1.9795 (z +1.1)
+GBP/JPY ▲ +1 od 27 BUY (cena 206.4 | za 4, protiv 3)
    CENA -2 FER +0 GOVOR +0 KAMATA +2 RAZL -1 RIZIK +0 BAKAR +1 COT +1
-   zbir bez FER i okretanja +1 | fer cena 206.05 (z -0.1)
-USD/MXN ▼ -1 od 23 SELL (cena 19.998 | za 5, protiv 4)
+   zbir bez FER i okretanja +1 | fer cena 206.06 (z -0.2)
+USD/MXN ▼ -1 od 23 SELL (cena 19.994 | za 5, protiv 4)
    CENA +1 FER -1 GOVOR +0 KAMATA -2 RAZL +0 RIZIK -1 BAKAR -1 COT +3
    zbir bez FER i okretanja +0 | fer cena 19.791 (z -0.5)
 
-Najjace medjusobne kombinacije van liste: EUR/NOK -12, NOK/JPY +12, NZD/NOK -11, CHF/NOK -9, GBP/NOK -9
+Najjace medjusobne kombinacije van liste: EUR/NOK -12, NOK/JPY +12, NZD/NOK -11, CHF/NOK -9, CAD/NOK -8
 
 Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
+  EUR/USD SELL limit ulaz 1.07251 SL 1.07610 TP1 1.06677 | ATR 0.00717
   USD/JPY BUY limit ulaz 161.44 SL 161.05 TP1 162.05 | ATR 0.77
   AUD/JPY BUY limit ulaz 104.83 SL 104.42 TP1 105.49 | ATR 0.83
   AUD/CAD BUY limit ulaz 0.93100 SL 0.92798 TP1 0.93584 | ATR 0.00604
      slab signal, zbir +4
   USD/NOK SELL limit ulaz 9.96987 SL 10.02242 TP1 9.88579 | ATR 0.10510
      slab signal, zbir -4
-  NZD/USD SELL limit ulaz 0.54006 SL 0.54229 TP1 0.53648 | ATR 0.00447
-     slab signal, zbir -4
-  Stvarno nezavisnih opklada: 3.0 od 5. Grupe istih: USD/JPY | AUD/JPY | AUD/CAD | USD/NOK | NZD/USD
+  Stvarno nezavisnih opklada: 3.0 od 5. Grupe istih: EUR/USD | USD/JPY | AUD/JPY | AUD/CAD | USD/NOK
 
 Jacina valuta (prosek po parovima):
-  NOK +7.2
-  AUD +2.6
-  USD +1.5
-  MXN +1.1
-  CAD +0.8
-  GBP -1.4
+  NOK +7.1
+  AUD +2.5
+  USD +1.9
+  MXN +1.2
+  CAD +0.5
+  GBP -1.2
   XAU -1.5
-  EUR -1.9
-  CHF -2.3
-  JPY -3.0
+  EUR -2.0
+  CHF -2.5
+  JPY -2.9
   NZD -3.1
 
 Parovi koji igraju na jak USD: EUR/USD, GBP/USD, USD/JPY, USD/CHF, NZD/USD, XAU/USD
