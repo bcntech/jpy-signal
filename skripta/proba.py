@@ -1,7 +1,7 @@
 import preuzmi as P,re
 P.BUDGET=600
-f=open("proba_aud.txt","w")
-for k in ("AU6M","RATE_AUD"):
+f=open("proba_ciss.txt","w")
+for k in ("CISS",):
     d={}
     for url,par in P.SERIES[k][0]:
         for u in (re.sub(r"(startPeriod|fromDate)=\d{4}-\d\d(-\d\d)?",lambda m:m.group(1)+("=2021-01-01" if m.group(2) else "=2021-01"),url),):
