@@ -15,11 +15,13 @@ GROUPS = [["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD", "EU
           ["AUD/CAD", "GBP/AUD", "USD/MXN", "USD/NOK", "NZD/USD", "SPY", "BNO", "CPER"]]   # BNO = nafta Brent, CPER = bakar
 
 
-def fetch(symbols, key):
-    q = urllib.parse.urlencode({"symbol": ",".join(symbols), "interval": "1day", "outputsize": 200, "apikey": key})
+def fetch(symbols, key, **dod):
+    q = urllib.parse.urlencode({"symbol": ",".join(symbols), "interval": "1day", "outputsize": 200, "apikey": key, **dod})
     req = urllib.request.Request("https://api.twelvedata.com/time_series?" + q, headers={"User-Agent": "izvestaj-skripta"})
     with urllib.request.urlopen(req, timeout=40) as r:
         data = json.loads(r.read().decode("utf-8"))
+    if "values" in data:   # za jedan simbol odgovor nije pod imenom simbola
+        data = {symbols[0]: data}
     ok = {k: v for k, v in data.items() if isinstance(v, dict) and v.get("values")}
     bad = [k for k in symbols if k not in ok]
     return ok, bad
@@ -63,6 +65,16 @@ def main():
     env = dict(os.environ)
     env["IZVESTAJ_JSON"] = os.path.join(ROOT, "izvestaj.json")
     env.pop("TD_KEY", None)
+    # samo kad neki limit iz pracenja ceka: 15-minutne svece za te parove
+    try:
+        with open(os.path.join(ROOT, "pracenje.json"), encoding="utf-8") as f:
+            ceka = sorted({n["par"] for n in json.load(f)["nalozi"] if n["status"] == "ceka"})
+        if ceka:
+            time.sleep(65)
+            env["SITNE_JSON"] = os.path.join(tmp, "sitne.json")
+            json.dump(fetch(ceka, key, interval="15min", outputsize=400, timezone="UTC")[0], open(env["SITNE_JSON"], "w"))
+    except Exception as e:  # noqa
+        print("Sitne svece nisu skinute:", type(e).__name__)
     r = subprocess.run([sys.executable, os.path.join(ROOT, "skripta", "procena.py")] + files,
                        capture_output=True, text=True, env=env)
     if r.returncode != 0:

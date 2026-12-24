@@ -534,11 +534,12 @@ def main():
         # pracenje pravila: broj bez GOVORA + FER (bez trgovanja); greska ovde ne sme da obori izvestaj
         prac = None
         try:
-            stanje = {r[0]: (r[1] - r[2].get("GOVOR", 0) + prosirenja[r[0]]["povratak"]["FER"], r[7]["ATR"]) for r in results
+            stanje = {r[0]: (r[1] - r[2].get("GOVOR", 0) + prosirenja[r[0]]["povratak"]["FER"], r[7]["ATR"], prosirenja[r[0]]["povratak"]["FER"]) for r in results
                       if r[0] in pracenje.PAROVI and r[1] is not None and r[7] and prosirenja[r[0]]["fer"]}
             u = {c: v[max(v)] for c, v in usd_vrednost(prices).items() if v}
             prac = pracenje.obradi(os.path.join(ROOT, "pracenje.json"), bg, stanje, prices, lambda c: u[c] / u["CHF"],
-                                   lambda c: rate(sig, c, ser)[0] or 0.0, pracenje.odluke(os.path.join(ROOT, "kalendar.json"), bg))
+                                   lambda c: rate(sig, c, ser)[0] or 0.0, pracenje.odluke(os.path.join(ROOT, "kalendar.json"), bg),
+                                   pracenje.sitne(os.environ.get("SITNE_JSON"), bg.tzinfo))
             print()
             print(pracenje.tekst(prac))
         except Exception as e:  # noqa
