@@ -1,4 +1,4 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-24 01:46
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-24 02:59
 #STATUS DE2Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS DE10Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS UK5Y OK izvor=1 novih=498 +Riksbank=3(od 2026-12-18) zadnji=2026-12-22
@@ -15,7 +15,7 @@
 #STATUS RATE_AUD OK izvor=1 novih=4045 zadnji=2026-12-23
 #STATUS RATE_CAD OK izvor=1 novih=403 zadnji=2026-12-22
 #STATUS RATE_NOK OK izvor=1 novih=396 zadnji=2026-12-22
-#STATUS VIX OK izvor=1 novih=9343 zadnji=2026-12-22
+#STATUS VIX OK izvor=1 novih=9344 zadnji=2026-12-23
 #STATUS COT_EUR OK izvor=1 novih=52 zadnji=2026-12-21
 #STATUS COT_GBP OK izvor=1 novih=52 zadnji=2026-12-21
 #STATUS COT_JPY OK izvor=1 novih=52 zadnji=2026-12-21
@@ -4940,7 +4940,6 @@ RATE_NOK;2026-12-17;4.5
 RATE_NOK;2026-12-18;4.5
 RATE_NOK;2026-12-21;4.5
 RATE_NOK;2026-12-22;4.5
-VIX;2025-06-06;16.77
 VIX;2025-06-09;17.16
 VIX;2025-06-10;16.95
 VIX;2025-06-11;17.26
@@ -5340,6 +5339,7 @@ VIX;2026-12-17;20.38
 VIX;2026-12-18;17.39
 VIX;2026-12-21;17.0
 VIX;2026-12-22;17.35
+VIX;2026-12-23;15.68
 COT_EUR;2026-01-06;162812.0
 COT_EUR;2026-01-13;132656.0
 COT_EUR;2026-01-20;111695.0
