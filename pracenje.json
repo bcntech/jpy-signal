@@ -1,4 +1,13 @@
 {
- "provere": {},
+ "provere": {
+  "2026-12-24": {
+   "EUR/USD": "slab broj +0",
+   "GBP/USD": "slab broj -3",
+   "USD/JPY": "slab broj +3",
+   "USD/CHF": "slab broj +0",
+   "GBP/JPY": "slab broj +2",
+   "GBP/AUD": "slab broj +0"
+  }
+ },
  "nalozi": []
 }
