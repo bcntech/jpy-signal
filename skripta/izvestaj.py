@@ -74,7 +74,8 @@ def main():
     open(os.path.join(ROOT, "izvestaj.txt"), "w", encoding="utf-8").write(out)
     print(out)
     # dnevnik se dodaje ovde; workflow ga upisuje zajedno sa izvestajem
-    subprocess.run(["git", "add", "dnevnik.csv", "kalendar.json", "panel.txt"], cwd=ROOT, check=False)
+    for x in ("dnevnik.csv", "kalendar.json", "panel.txt", "pracenje.json"):   # posebno, da jedan nepostojeci fajl ne spreci ostale
+        subprocess.run(["git", "add", x], cwd=ROOT, check=False)
     return 0
 
 

@@ -58,6 +58,11 @@ function kom(){const k=document.getElementById("k");if(!D||!D.sve){k.innerHTML="
  h+=`<h2>Najjace bez dolara</h2><div class="top">${tb(T.filter(([p])=>!p.includes("USD")&&!p.includes("XAU")).slice(0,6))}</div>`;
  h+=`<h2>Sve kombinacije</h2><div class="mw"><table class="mx"><tr><th></th>${VAL.map(v=>`<th>${v}</th>`).join("")}</tr>${VAL.map(a=>`<tr><th>${a}</th>${VAL.map(b=>{const y=par(a,b);const zu=Y.has(a+"/"+b)||Y.has(b+"/"+a);return y?`<td class="${zu?'y ':''}${a===A1&&b===B1?'s':''}" style="${zu?'':boja(y.z)}" onclick="bir('${a}','${b}')">${y.z>0?'+':''}${y.z}</td>`:'<td class="d"></td>'}).join("")}</tr>`).join("")}</table></div><div class="mu" style="margin-top:6px"><b style="background:#ffd22e;color:#1a1500;padding:0 5px;border-radius:3px">Zuto</b> = 10 najjacih kombinacija (svaka se vidi dva puta, u oba smera). Red prema koloni: zeleno = valuta u redu jaca od one u koloni. Dodirni polje za detalje.</div>`;
  k.innerHTML=h}
+function pr(d){const p=d.pracenje;if(!p)return'';const vr=t=>new Date(t).toLocaleString('sr-Latn-RS',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}),zn=(v,n=1)=>(v>0?'+':'')+Number(v).toFixed(n),kl=v=>v>0?'up':v<0?'dn':'';
+ let h=`<h2>Zavrsna verzija, granica 5 (ne trguje)</h2><div class="card"><div class="mu">Broj sa FER-om, bez govora. Ulaz jednom dnevno, ujutru, kad je broj +5 i vise ili -5 i manje.${p.pauza===null?" Kalendar nije svez, pauza se ne proverava.":p.pauza.length?" Danas pauza: "+E(p.pauza.join(", "))+".":""}</div><div class="rows">${Object.entries(p.brojevi).map(([k,v])=>`<span class="chip ${v>0?'p':v<0?'n':''}">${E(k)} ${zn(v,0)}</span>`).join('')}</div>${p.provera?`<div class="mu">Jutro ${p.provera[0].slice(8)}.${p.provera[0].slice(5,7)}.: ${Object.entries(p.provera[1]).map(([k,v])=>E(k)+' '+E(v)).join(', ')}</div>`:''}</div>`;
+ p.otvoreni.forEach(n=>{h+=`<div class="card"><div class="row"><span class="par">${E(n.par)} <span class="${n.strana==='BUY'?'up':'dn'}">${E(n.strana)}</span></span><span class="z ${kl(n.pips)}">${zn(n.pips)} pipsa</span></div><div class="mu">${vr(n.vreme)}, broj ${zn(n.broj,0)}<br>ulaz ${n.ulaz} · SL ${n.sl} · TP ${n.tp}</div></div>`});
+ if(!p.otvoreni.length)h+='<div class="card mu">Nema otvorenih zapisa.</div>';
+ const u=p.ukupno;if(u.n)h+=`<div class="card"><div class="row"><span>Zavrseno ${u.n}, dobitnih ${u.dobitnih}</span><b class="${kl(u.chf)}">${zn(u.chf,2)} CHF</b></div><div class="mu">0.001 lota, sa troskom i nocnom kamatom</div>${p.zadnji.map(n=>`<div class="row mu"><span>${E(n.par)} ${E(n.strana)} ${E(n.status)}</span><span class="${kl(n.pips)}">${zn(n.pips)}</span></div>`).join('')}</div>`;return h}
 async function load(){
  const sub=document.getElementById("sub"),o=document.getElementById("o");
  try{
@@ -72,6 +77,7 @@ async function load(){
   let h="";const kl=d.kalendar;
   if(kl){const n=Date.now(),j=(kl.jaki||[]).filter(e=>kd(e.utc)-n>-36e5&&kd(e.utc)-n<1728e5),pr=Object.entries(kl.praznici||{}).slice(0,3);
    if(j.length||pr.length)h+=`<h2>Jaki dogadjaji (48 h)</h2><div class="card">${j.map(e=>`<div class="row"><span><b>${E(e.val)}</b> ${E(e.ime)}</span><span class="z" style="font-size:13px;white-space:nowrap;margin-left:8px">${kd(e.utc).toLocaleString('sr-Latn-RS',{weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>${e.prog||e.pre?`<div class="mu">ocekivano ${E(e.prog||'-')} · prethodno ${E(e.pre||'-')}</div>`:''}`).join('')||'<div class="mu">Nema jakih dogadjaja.</div>'}${pr.map(([x,v])=>`<div class="mu">Praznik ${x.slice(8)}.${x.slice(5,7)}.: ${E(v.join(', '))}</div>`).join('')}</div>`}
+  h+=pr(d);
   h+="<h2>Parovi</h2>";
   d.parovi.forEach(p=>{const up=p.zbir>0,z=p.zbir;const mx=p.max||20,w=Math.min(100,Math.abs(z)/mx*100);
    h+=`<div class="card"><div class="row"><span class="par">${E(p.par)}</span><span class="z ${up?'up':z<0?'dn':''}">${up?'&#9650;':z<0?'&#9660;':'&#9679;'} ${z>0?'+':''}${z}${raz(p.razlika)} ${up?'BUY':z<0?'SELL':''}</span></div>
