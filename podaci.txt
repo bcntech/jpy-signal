@@ -1,4 +1,4 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-24 00:47
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-24 01:12
 #STATUS DE2Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS DE10Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS UK5Y OK izvor=1 novih=498 +Riksbank=3(od 2026-12-18) zadnji=2026-12-22
