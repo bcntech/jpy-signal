@@ -15,7 +15,6 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import napredno  # noqa: E402
-import pracenje  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PAIRS = ["EUR/USD", "GBP/USD", "USD/JPY", "USD/CHF", "AUD/JPY", "XAU/USD",
@@ -531,17 +530,6 @@ def main():
                              "ulaz": i["ulaz"] if i else "", "sl": i["sl"] if i else "", "tp": i["tp1"] if i else "",
                              "ishod5": "", "ideja_ishod": ""})
         tacnost = napredno.dnevnik(os.path.join(ROOT, "dnevnik.csv"), bg.date().isoformat(), novi, duge)
-        # pracenje pravila: broj bez GOVORA + FER (bez trgovanja); greska ovde ne sme da obori izvestaj
-        prac = None
-        try:
-            stanje = {r[0]: (r[1] - r[2].get("GOVOR", 0) + prosirenja[r[0]]["povratak"]["FER"], r[7]["ATR"]) for r in results
-                      if r[0] in pracenje.PAROVI and r[1] is not None and r[7] and prosirenja[r[0]]["fer"]}
-            u = {c: v[max(v)] for c, v in usd_vrednost(prices).items() if v}
-            prac = pracenje.obradi(os.path.join(ROOT, "pracenje.json"), bg, stanje, prices, lambda c: u[c] / u["CHF"])
-            print()
-            print(pracenje.tekst(prac))
-        except Exception as e:  # noqa
-            print("Pracenje nije uspelo:", type(e).__name__, e)
         data = {
             "generisano_utc": now.strftime("%Y-%m-%d %H:%M"),
             "rizik": {"spy_z": round(risk_z, 2), "spy_jedinice": risk_u,
@@ -559,7 +547,6 @@ def main():
             "opklade": opk,
             "kalendar": napredno.kalendar(os.path.join(ROOT, "kalendar.json"), now),
             "tacnost": tacnost,
-            "pracenje": prac,
             "tonovi": {c: round(tone(sig, c, now), 1) for c in ("USD", "EUR", "GBP", "JPY")},
             "upozorenja": notes,
         }
