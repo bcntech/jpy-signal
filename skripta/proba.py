@@ -1,30 +1,27 @@
 import os,sys,re
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import preuzmi as P
-P.BUDGET=500
+P.BUDGET=400
 O=[]
-def mdy(a):return a[6:10]+"-"+a[0:2]+"-"+a[3:5]
 def add(n,d):
     print(n,len(d),min(d) if d else '',max(d) if d else '')
-    O.extend("%s;%s;%s\n"%(n,a,d[a]) for a in sorted(d))
-u,par=P.boe("IUDMNPY");u=re.sub(r"Datefrom=01/Jan/\d+","Datefrom=01/Jun/2020",u)
-try:add("UK10Y",par(P.get(u,2,40)))
-except Exception as e:print("UK10Y",str(e)[:90])
-def tr(typ,y):
-    t=P.get("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all?type=%s&field_tdr_date_value=%d&page&_format=csv"%(y,typ,y),2,30)
-    L=[[c.strip().strip('"') for c in l.split(",")] for l in t.splitlines() if l.strip()]
-    h=[c.upper() for c in L[0]];i=h.index("5 YR");return {mdy(r[0]):float(r[i]) for r in L[1:] if len(r)>i and r[i] not in("","N/A")}
-nom,real={},{}
-for y in range(2020,2027):
-    for typ,z in(("daily_treasury_yield_curve",nom),("daily_treasury_real_yield_curve",real)):
-        try:z.update(tr(typ,y))
-        except Exception as e:print(typ,y,type(e).__name__,str(e)[:90])
-add("TIPS5",real);add("BE5",{k:round(nom[k]-real[k],3) for k in nom if k in real})
+    O.extend("%s;%s;%s\n"%(n,a,d[a]) for a in sorted(d) if a>='2020-06-01')
+def st(u):return u.replace("2025-06-01","2020-06-01")
 try:
-    t=P.get("https://markets.newyorkfed.org/api/rates/unsecured/effr/search.csv?startDate=2020-06-01&endDate=2026-12-24",2,40)
-    L=[l.split(",") for l in t.splitlines()];print(L[0][:5],L[1][:5]);d={}
-    for r in L[1:]:
-        if len(r)>2 and re.match(r"\d\d/\d\d/\d{4}",r[0].strip('"')):d[mdy(r[0].strip('"'))]=float(r[2].strip('"'))
-    add("EFFR",d)
-except Exception as e:print("EFFR",str(e)[:90])
-open("proba_panel.txt","w").writelines(O)
+    u,p=P.bbk("D.REN.EUR.A630.000000WT1010.A");add("DE10Y",p(P.get(st(u),2,40)))
+except Exception as e:print("DE10Y",str(e)[:90])
+for k in("2","10"):
+    try:
+        u,p=P.snb(k);print(u);add("CH%sY"%k,p(P.get(st(u),2,40)))
+    except Exception as e:print("CH"+k,str(e)[:90])
+try:
+    t=P.get(P.MOF+"historical/jgbcme_all.csv",2,60);L=[l.split(",") for l in t.splitlines()]
+    h=next(i for i,l in enumerate(L) if l and l[0].strip()=="Date");c=[x.strip() for x in L[h]].index("10Y");d={}
+    for r in L[h+1:]:
+        m=re.match(r"(\d{4})/(\d+)/(\d+)",r[0])
+        if m and len(r)>c:
+            try:d["%s-%02d-%02d"%(m[1],int(m[2]),int(m[3]))]=float(r[c])
+            except ValueError:pass
+    add("JP10Y",d)
+except Exception as e:print("JP10",str(e)[:90])
+open("proba_panel2.txt","w").writelines(O)
