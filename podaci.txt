@@ -1,14 +1,14 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-24 21:24
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2026-12-25 00:44
 #STATUS DE2Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS DE10Y OK izvor=1 novih=400 zadnji=2026-12-23
 #STATUS UK5Y OK izvor=1 novih=498 +Riksbank=4(od 2026-12-18) zadnji=2026-12-23
 #STATUS UK10Y OK izvor=1 novih=498 +Riksbank=4(od 2026-12-18) zadnji=2026-12-23
 #STATUS BOERATE OK izvor=1 novih=502 zadnji=2026-12-23
-#STATUS CH2Y OK izvor=1 novih=371 zadnji=2026-11-30
-#STATUS CH10Y OK izvor=1 novih=375 zadnji=2026-12-23
+#STATUS CH2Y OK izvor=1 novih=370 zadnji=2026-11-30
+#STATUS CH10Y OK izvor=1 novih=374 zadnji=2026-12-23
 #STATUS US2Y OK izvor=1 novih=246 zadnji=2026-12-24
 #STATUS US10Y OK izvor=1 novih=246 zadnji=2026-12-24
-#STATUS JP2Y OK izvor=1 novih=12958 zadnji=2026-12-23
+#STATUS JP2Y OK izvor=1 novih=12959 zadnji=2026-12-24
 #STATUS CA2Y OK izvor=1 novih=390 zadnji=2026-12-23
 #STATUS NO3Y OK izvor=1 novih=396 zadnji=2026-12-23
 #STATUS AU6M OK izvor=1 novih=4014 zadnji=2026-12-23
@@ -3268,7 +3268,6 @@ US10Y;2026-12-21;5.02
 US10Y;2026-12-22;5.02
 US10Y;2026-12-23;5.03
 US10Y;2026-12-24;5.04
-JP2Y;2025-05-07;0.609
 JP2Y;2025-05-08;0.619
 JP2Y;2025-05-09;0.634
 JP2Y;2025-05-12;0.66
@@ -3668,6 +3667,7 @@ JP2Y;2026-12-18;1.87
 JP2Y;2026-12-21;1.871
 JP2Y;2026-12-22;1.872
 JP2Y;2026-12-23;1.883
+JP2Y;2026-12-24;1.892
 CA2Y;2025-06-02;2.58
 CA2Y;2025-06-03;2.61
 CA2Y;2025-06-04;2.59
