@@ -1,5 +1,6 @@
-# plan 2026-12-23 (23.12 - 30.12, UTC)
-# faireconomy kalendar nedostupan (WebFetch odbijen), koriscen WebSearch/WebFetch na Fed, Newsquawk i BoJ stranice.
-2026-12-24 ??:?? JPY BoJ guverner Ueda govor (Newsquawk, bez vremena, BoJ sajt ne potvrdjuje) - nije zakazano (vreme nepoznato)
-2026-12-30 19:00 USD FOMC zapisnik (sastanak 8-9.12) - nije govor/odluka, preskoceno
-# EUR, GBP: nema bitnih dogadjaja centralnih banaka u prozoru.
+# plan 2026-12-25 (25.12 - 01.01, UTC)
+# faireconomy kalendar nedostupan (WebFetch odbijen), koriscen WebSearch.
+# Praznicni period: nema odluka o kamatama, konferencija ni govora Fed/ECB/BoJ/BoE sa poznatim vremenom.
+2026-12-30 ??:?? USD FOMC zapisnik (sastanak 8-9.12) - nije govor/odluka, preskoceno
+2026-12-28 cele dan GBP bank holiday - nije dogadjaj centralne banke
+# EUR, GBP, JPY: nema bitnih dogadjaja centralnih banaka u prozoru. Zakazano: nista.
