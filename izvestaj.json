@@ -1,12 +1,12 @@
 {
- "generisano_utc": "2026-12-25 20:07",
+ "generisano_utc": "2026-12-26 00:35",
  "rizik": {
   "spy_z": 1.13,
   "spy_jedinice": 2,
   "vix_z": -1.05
  },
  "roba": {
-  "utc": "2026-12-25 20:07",
+  "utc": "2026-12-26 00:35",
   "NAFTA": 0.02,
   "BAKAR": -0.01
  },
@@ -41,7 +41,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.0547
+   "razlika_cena": 0.0
   },
   {
    "par": "GBP/JPY",
@@ -72,7 +72,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.13733
+   "razlika_cena": 0.0
   },
   {
    "par": "USD/CHF",
@@ -102,7 +102,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.00067
+   "razlika_cena": 0.0
   },
   {
    "par": "XAU/USD",
@@ -133,7 +133,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.19332
+   "razlika_cena": 0.0
   },
   {
    "par": "USD/NOK",
@@ -164,7 +164,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": 5e-05
+   "razlika_cena": 0.0
   },
   {
    "par": "USD/JPY",
@@ -194,7 +194,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.07634
+   "razlika_cena": 0.0
   },
   {
    "par": "AUD/CAD",
@@ -225,7 +225,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -1e-05
+   "razlika_cena": 0.0
   },
   {
    "par": "GBP/AUD",
@@ -257,7 +257,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": 0.00021
+   "razlika_cena": 0.0
   },
   {
    "par": "EUR/USD",
@@ -288,7 +288,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -2e-05
+   "razlika_cena": 0.0
   },
   {
    "par": "GBP/USD",
@@ -319,7 +319,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": 0.00012
+   "razlika_cena": 0.0
   },
   {
    "par": "EUR/JPY",
@@ -350,7 +350,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.12358
+   "razlika_cena": 0.0
   },
   {
    "par": "USD/MXN",
@@ -381,7 +381,7 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.00819
+   "razlika_cena": 0.0
   },
   {
    "par": "NZD/USD",
@@ -411,64 +411,64 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.00051
+   "razlika_cena": 0.0
   }
  ],
- "prethodno_utc": "2026-12-25 14:18",
+ "prethodno_utc": "2026-12-25 20:07",
  "juce": {
-  "utc": "2026-12-24 20:15",
+  "utc": "2026-12-25 20:07",
   "parovi": {
-   "USD/JPY": {
-    "zbir": 5,
-    "cena": 161.93312
-   },
    "AUD/JPY": {
     "zbir": 5,
-    "cena": 105.5212
+    "cena": 105.49891
+   },
+   "GBP/JPY": {
+    "zbir": 4,
+    "cena": 207.04809
+   },
+   "USD/CHF": {
+    "zbir": 3,
+    "cena": 0.86373
    },
    "XAU/USD": {
     "zbir": -3,
-    "cena": 3636.88588
-   },
-   "GBP/JPY": {
-    "zbir": 3,
-    "cena": 207.13838
+    "cena": 3639.60398
    },
    "USD/NOK": {
     "zbir": -3,
-    "cena": 9.94326
+    "cena": 9.9579
    },
-   "EUR/USD": {
-    "zbir": -2,
-    "cena": 1.07049
-   },
-   "USD/CHF": {
+   "USD/JPY": {
     "zbir": 2,
-    "cena": 0.86263
+    "cena": 161.89873
    },
    "AUD/CAD": {
     "zbir": 2,
-    "cena": 0.93496
+    "cena": 0.93499
    },
    "GBP/AUD": {
     "zbir": -2,
-    "cena": 1.96311
+    "cena": 1.96304
+   },
+   "EUR/USD": {
+    "zbir": -1,
+    "cena": 1.07044
    },
    "GBP/USD": {
     "zbir": 1,
-    "cena": 1.27919
+    "cena": 1.27925
    },
    "EUR/JPY": {
     "zbir": 1,
-    "cena": 173.33699
+    "cena": 173.29821
    },
    "USD/MXN": {
     "zbir": -1,
-    "cena": 19.84151
+    "cena": 19.84655
    },
    "NZD/USD": {
     "zbir": 1,
-    "cena": 0.53909
+    "cena": 0.53915
    }
   }
  },
@@ -2118,17 +2118,9 @@
   ]
  },
  "kalendar": {
-  "skinuto": "2026-12-25 20:06",
+  "skinuto": "2026-12-26 00:33",
   "jaki": [],
-  "praznici": {
-   "2026-12-25": [
-    "CHF",
-    "EUR",
-    "GBP",
-    "CAD",
-    "USD"
-   ]
-  }
+  "praznici": {}
  },
  "tacnost": {
   "od": "2026-12-23",
