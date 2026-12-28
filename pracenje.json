@@ -7,7 +7,34 @@
    "USD/CHF": "slab broj +0",
    "GBP/JPY": "slab broj +2",
    "GBP/AUD": "slab broj +0"
+  },
+  "2026-12-28": {
+   "EUR/USD": "slab broj +1",
+   "GBP/USD": "slab broj +2",
+   "USD/JPY": "slab broj -1",
+   "USD/CHF": "slab broj +0",
+   "GBP/AUD": "slab broj +0",
+   "GBP/JPY": "BUY"
   }
  },
- "nalozi": []
+ "nalozi": [
+  {
+   "par": "GBP/JPY",
+   "vrsta": "glavni",
+   "vreme": "2026-12-28T07:53",
+   "bar": "2026-12-28",
+   "broj": 5,
+   "fer": 0,
+   "strana": "BUY",
+   "ulaz": 207.625,
+   "sl": 205.794,
+   "tp": 210.066,
+   "h0": 207.65051,
+   "l0": 206.94865,
+   "df": 2.5,
+   "status": "otvoren",
+   "pips": 0.0,
+   "chf": 0.0
+  }
+ ]
 }
