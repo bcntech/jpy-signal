@@ -15,6 +15,14 @@
    "USD/CHF": "slab broj +0",
    "GBP/AUD": "slab broj +0",
    "GBP/JPY": "BUY"
+  },
+  "2026-12-29": {
+   "EUR/USD": "slab broj +2",
+   "GBP/USD": "slab broj +2",
+   "USD/JPY": "slab broj +0",
+   "USD/CHF": "slab broj -2",
+   "GBP/JPY": "slab broj +3",
+   "GBP/AUD": "slab broj +0"
   }
  },
  "nalozi": [
@@ -33,8 +41,8 @@
    "l0": 206.94865,
    "df": 2.5,
    "status": "otvoren",
-   "pips": 33.5,
-   "chf": 1.82
+   "pips": 20.1,
+   "chf": 1.12
   }
  ]
 }
