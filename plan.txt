@@ -1,6 +1,6 @@
-# plan 2026-12-25 (25.12 - 01.01, UTC)
-# faireconomy kalendar nedostupan (WebFetch odbijen), koriscen WebSearch.
+# plan 2026-12-29 (29.12 - 05.01, UTC)
+# faireconomy kalendar nedostupan (WebFetch trazi dozvolu), koriscen WebSearch + financecalendar.com.
 # Praznicni period: nema odluka o kamatama, konferencija ni govora Fed/ECB/BoJ/BoE sa poznatim vremenom.
-2026-12-30 ??:?? USD FOMC zapisnik (sastanak 8-9.12) - nije govor/odluka, preskoceno
-2026-12-28 cele dan GBP bank holiday - nije dogadjaj centralne banke
+2026-12-30 19:00 USD FOMC zapisnik (sastanak 8-9.12) - nije govor/odluka, preskoceno
 # EUR, GBP, JPY: nema bitnih dogadjaja centralnih banaka u prozoru. Zakazano: nista.
+# Sledece: BoJ 2027-01-22, FOMC 2027-01-27, ECB i BoE 2027-02-04.
