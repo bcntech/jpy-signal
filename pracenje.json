@@ -31,6 +31,14 @@
    "USD/CHF": "slab broj -2",
    "GBP/JPY": "slab broj +4",
    "GBP/AUD": "slab broj +0"
+  },
+  "2026-12-31": {
+   "USD/JPY": "slab broj +1",
+   "USD/CHF": "slab broj -3",
+   "GBP/JPY": "slab broj +3",
+   "GBP/AUD": "slab broj +1",
+   "GBP/USD": "BUY",
+   "EUR/USD": "BUY"
   }
  },
  "nalozi": [
@@ -49,8 +57,44 @@
    "l0": 206.94865,
    "df": 2.5,
    "status": "otvoren",
-   "pips": -141.2,
-   "chf": -7.42
+   "pips": -141.5,
+   "chf": -7.44
+  },
+  {
+   "par": "GBP/USD",
+   "vrsta": "glavni",
+   "vreme": "2026-12-31T07:52",
+   "bar": "2026-12-31",
+   "broj": 7,
+   "fer": 3,
+   "strana": "BUY",
+   "ulaz": 1.26967,
+   "sl": 1.25925,
+   "tp": 1.28356,
+   "h0": 1.271,
+   "l0": 1.26875,
+   "df": -0.25,
+   "status": "otvoren",
+   "pips": 0.0,
+   "chf": 0.0
+  },
+  {
+   "par": "EUR/USD",
+   "vrsta": "glavni",
+   "vreme": "2026-12-31T07:52",
+   "bar": "2026-12-31",
+   "broj": 5,
+   "fer": 4,
+   "strana": "BUY",
+   "ulaz": 1.05888,
+   "sl": 1.04954,
+   "tp": 1.07133,
+   "h0": 1.06022,
+   "l0": 1.05857,
+   "df": -1.5,
+   "status": "otvoren",
+   "pips": 0.0,
+   "chf": 0.0
   }
  ]
 }
