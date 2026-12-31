@@ -1,82 +1,78 @@
-PROCENA (nije UKUP iz panela) - 2026-12-31 06:52 UTC
-Rizik (SPY 10d z +1.29 -> +2) | VIX z -0.53
-Roba prema korpi valuta, 5 dana: NAFTA z -1.03, BAKAR z +0.17
+PROCENA (nije UKUP iz panela) - 2026-12-31 14:54 UTC
+Rizik (SPY 10d z +0.91 -> +1) | VIX z -0.53
+Roba prema korpi valuta, 5 dana: NAFTA z +0.25, BAKAR z +2.15
 
-AUD/CAD ▲ +6 od 26 BUY (cena 0.93611 | za 6, protiv 0)
-   CENA +0 GOVOR +0 KAMATA +2 RAZL +1 RIZIK +3 BAKAR +0 COT +0
-   POSEBNO (van zbira) povratak +1 od 6: FER +1 PREJAKO +0 | fer cena 0.93963
-USD/JPY ▲ +4 od 19 BUY (cena 162.43 | za 4, protiv 0)
-   CENA +1 GOVOR +1 KAMATA +2 RAZL +0 RIZIK +0 COT +0
-   POSEBNO (van zbira) povratak -2 od 6: FER -2 PREJAKO +0 | fer cena 161.1
-XAU/USD ▼ -4 od 19 SELL (cena 3570.6 | za 4, protiv 0)
-   CENA -1 GOVOR -1 KAMATA +0 RAZL -1 RIZIK +0 BAKAR +0 COT -1
-   POSEBNO (van zbira) povratak +2 od 6: FER +2 PREJAKO +0 | fer cena 3673.7
-GBP/USD ▲ +3 od 25 BUY (cena 1.2697 | za 6, protiv 3)
-   CENA -2 GOVOR -1 KAMATA +0 RAZL +0 RIZIK +2 NAFTA +2 COT +2
-   POSEBNO (van zbira) povratak +4 od 6: FER +3 PREJAKO +1 | fer cena 1.279
-AUD/JPY ▲ +3 od 28 BUY (cena 105.48 | za 6, protiv 3)
-   CENA +0 GOVOR +0 KAMATA +3 RAZL -1 RIZIK +3 NAFTA -1 BAKAR +0 COT -1
+AUD/CAD ▲ +9 od 26 BUY (cena 0.93696 | za 9, protiv 0)
+   CENA +1 GOVOR +0 KAMATA +2 RAZL +1 RIZIK +2 BAKAR +3 COT +0
+   POSEBNO (van zbira) povratak +1 od 6: FER +1 PREJAKO +0 | fer cena 0.939
+AUD/JPY ▲ +6 od 28 BUY (cena 105.63 | za 8, protiv 2)
+   CENA +0 GOVOR +0 KAMATA +3 RAZL -1 RIZIK +2 NAFTA +0 BAKAR +3 COT -1
    POSEBNO (van zbira) povratak +1 od 6: FER +1 PREJAKO +0 | fer cena 106.09
-USD/CHF ▲ +2 od 19 BUY (cena 0.87038 | za 5, protiv 3)
+GBP/JPY ▲ +5 od 23 BUY (cena 206.77 | za 6, protiv 1)
+   CENA -1 GOVOR +0 KAMATA +2 RAZL +0 RIZIK +1 BAKAR +2 COT +1
+   POSEBNO (van zbira) povratak +1 od 6: FER +1 PREJAKO +0 | fer cena 207.54
+USD/NOK ▼ -5 od 22 SELL (cena 10.028 | za 7, protiv 2)
+   CENA +1 GOVOR +1 KAMATA +0 RAZL -3 RIZIK -2 BAKAR -2 COT +0
+   POSEBNO (van zbira) povratak -4 od 6: FER -4 PREJAKO +0 | fer cena 9.8326
+USD/JPY ▲ +4 od 19 BUY (cena 162.79 | za 4, protiv 0)
+   CENA +1 GOVOR +1 KAMATA +2 RAZL +0 RIZIK +0 COT +0
+   POSEBNO (van zbira) povratak -2 od 6: FER -2 PREJAKO +0 | fer cena 161.11
+GBP/AUD ▼ -4 od 25 SELL (cena 1.9571 | za 6, protiv 2)
+   CENA -1 GOVOR +0 KAMATA -1 RAZL +0 RIZIK -2 NAFTA +0 BAKAR -2 COT +2
+   POSEBNO (van zbira) povratak +3 od 6: FER +3 PREJAKO +0 | fer cena 1.9765 | PROTIV zbira
+EUR/JPY ▲ +3 od 21 BUY (cena 172.14 | za 6, protiv 3)
+   CENA -2 GOVOR +0 KAMATA +1 RAZL +2 RIZIK +0 BAKAR +3 COT -1
+   POSEBNO (van zbira) povratak +3 od 6: FER +3 PREJAKO +0 | fer cena 174.45
+EUR/USD ▼ -2 od 25 SELL (cena 1.0575 | za 5, protiv 3)
+   CENA -2 GOVOR -1 KAMATA -1 RAZL +2 RIZIK +1 NAFTA +0 COT -1
+   POSEBNO (van zbira) povratak +5 od 6: FER +4 PREJAKO +1 | fer cena 1.0782 | PROTIV zbira
+GBP/USD ▲ +2 od 25 BUY (cena 1.2704 | za 5, protiv 3)
+   CENA -2 GOVOR -1 KAMATA +0 RAZL +1 RIZIK +2 NAFTA +0 COT +2
+   POSEBNO (van zbira) povratak +3 od 6: FER +2 PREJAKO +1 | fer cena 1.2783
+USD/CHF ▲ +2 od 19 BUY (cena 0.87039 | za 5, protiv 3)
    CENA +1 GOVOR +1 KAMATA +3 RAZL -2 RIZIK +0 COT -1
    POSEBNO (van zbira) povratak -4 od 6: FER -4 PREJAKO +0 | fer cena 0.85632 | PROTIV zbira
-GBP/JPY ▲ +2 od 23 BUY (cena 206.24 | za 4, protiv 2)
-   CENA -2 GOVOR +0 KAMATA +2 RAZL +0 RIZIK +1 BAKAR +0 COT +1
-   POSEBNO (van zbira) povratak +1 od 6: FER +1 PREJAKO +0 | fer cena 207.51
-GBP/AUD ▼ -2 od 25 SELL (cena 1.9551 | za 5, protiv 3)
-   CENA -2 GOVOR +0 KAMATA -1 RAZL +0 RIZIK -2 NAFTA +1 BAKAR +0 COT +2
-   POSEBNO (van zbira) povratak +3 od 6: FER +3 PREJAKO +0 | fer cena 1.9758 | PROTIV zbira
-USD/MXN ▲ +1 od 19 BUY (cena 20.008 | za 5, protiv 4)
-   CENA +1 GOVOR +1 KAMATA -2 RAZL +0 RIZIK -2 BAKAR +0 COT +3
+XAU/USD ▲ +1 od 19 BUY (cena 3577.1 | za 5, protiv 4)
+   CENA -1 GOVOR -1 KAMATA +0 RAZL -1 RIZIK +0 BAKAR +5 COT -1
+   POSEBNO (van zbira) povratak +2 od 6: FER +2 PREJAKO +0 | fer cena 3674
+NZD/USD ▼ -1 od 24 SELL (cena 0.53374 | za 3, protiv 2)
+   CENA -1 GOVOR -1 KAMATA -1 RAZL +0 RIZIK +2 COT +0
+   POSEBNO (van zbira) povratak +2 od 6: FER +2 PREJAKO +0 | fer cena 0.54011
+USD/MXN ● +0 od 19 - (cena 19.988 | za 5, protiv 5)
+   CENA +1 GOVOR +1 KAMATA -2 RAZL +0 RIZIK -1 BAKAR -2 COT +3
    POSEBNO (van zbira) povratak -2 od 6: FER -2 PREJAKO +0 | fer cena 19.599
-USD/NOK ▼ -1 od 22 SELL (cena 9.9808 | za 3, protiv 2)
-   CENA +1 GOVOR +1 KAMATA +0 RAZL -1 RIZIK -2 BAKAR +0 COT +0
-   POSEBNO (van zbira) povratak -2 od 6: FER -2 PREJAKO +0 | fer cena 9.8522
-EUR/USD ● +0 od 25 - (cena 1.0589 | za 5, protiv 5)
-   CENA -2 GOVOR -1 KAMATA -1 RAZL +2 RIZIK +1 NAFTA +2 COT -1
-   POSEBNO (van zbira) povratak +5 od 6: FER +4 PREJAKO +1 | fer cena 1.0782
-EUR/JPY ● +0 od 21 - (cena 172.02 | za 3, protiv 3)
-   CENA -2 GOVOR +0 KAMATA +1 RAZL +2 RIZIK +0 BAKAR +0 COT -1
-   POSEBNO (van zbira) povratak +3 od 6: FER +3 PREJAKO +0 | fer cena 174.45
-NZD/USD ● +0 od 24 - (cena 0.53438 | za 3, protiv 3)
-   CENA -1 GOVOR -1 KAMATA -1 RAZL +0 RIZIK +3 COT +0
-   POSEBNO (van zbira) povratak +2 od 6: FER +2 PREJAKO +0 | fer cena 0.54013
 
-Najjace medjusobne kombinacije van liste: NOK/JPY +7, EUR/GBP -6, CAD/NOK -5, EUR/AUD -5, EUR/NZD -5
+Najjace medjusobne kombinacije van liste: NOK/JPY +10, EUR/AUD -8, CAD/NOK -7, EUR/NOK -7, AUD/CHF +6
 
 Ideje nivoa (limit, samo ideja; pivot iz jucerasnjeg dana):
   AUD/CAD BUY limit ulaz 0.93208 SL 0.92957 TP1 0.93608 | ATR 0.00500
+  AUD/JPY BUY limit ulaz 104.75 SL 104.40 TP1 105.30 | ATR 0.69
+  GBP/JPY BUY limit ulaz 205.82 SL 205.24 TP1 206.75 | ATR 1.16
+  USD/NOK SELL limit ulaz 10.04124 SL 10.09404 TP1 9.95675 | ATR 0.10561
   USD/JPY BUY limit ulaz 162.06 SL 161.74 TP1 162.58 | ATR 0.65
      slab signal, zbir +4
-  XAU/USD SELL limit ulaz 3570.56 SL 3592.83 TP1 3500.80 | ATR 70.79 (cena je vec iza nivoa, ulaz po trzistu)
-     slab signal, zbir -4
-  GBP/USD BUY limit ulaz 1.26853 SL 1.26505 TP1 1.27408 | ATR 0.00695
-     slab signal, zbir +3
-  AUD/JPY BUY limit ulaz 104.75 SL 104.40 TP1 105.30 | ATR 0.69
-     slab signal, zbir +3
-  Stvarno nezavisnih opklada: 3.3 od 5. Grupe istih: AUD/CAD | USD/JPY | XAU/USD | GBP/USD | AUD/JPY
+  Stvarno nezavisnih opklada: 2.8 od 5. Grupe istih: AUD/CAD | AUD/JPY, GBP/JPY | USD/NOK | USD/JPY
 
 Jacina valuta (prosek po parovima):
-  NOK +2.6
-  AUD +2.4
-  GBP +1.9
-  NZD +0.9
-  USD +0.8
-  MXN +0.5
-  CHF -0.8
-  XAU -1.9
-  JPY -2.0
-  CAD -2.0
-  EUR -2.4
+  NOK +4.4
+  AUD +3.8
+  XAU +1.7
+  GBP +1.5
+  MXN +1.5
+  NZD +1.0
+  USD +0.0
+  CHF -2.8
+  EUR -3.3
+  CAD -3.3
+  JPY -4.5
 
-Parovi koji igraju na jak USD: USD/JPY, USD/CHF, USD/MXN, XAU/USD
-Tonovi: USD +0.8, EUR +0.0, GBP -0.0, JPY +0.0
+Parovi koji igraju na jak USD: EUR/USD, USD/JPY, USD/CHF, NZD/USD
+Tonovi: USD +0.7, EUR +0.0, GBP -0.0, JPY +0.0
 
 Pracenje pravila (bez trgovanja; broj = zbir bez GOVORA + FER; ulaz 5, izlaz na 0, kontra limit 15):
-  brojevi: EUR/USD +5 (FER +4), GBP/USD +7 (FER +3), USD/JPY +1 (FER -2), USD/CHF -3 (FER -4), GBP/JPY +3 (FER +1), GBP/AUD +1 (FER +3)
-  otvoren glavni GBP/JPY BUY od 2026-12-28 07:53 (broj +5) ulaz 207.625 SL 205.794 TP 210.066 sada -141.5 pipsa
-  otvoren glavni GBP/USD BUY od 2026-12-31 07:52 (broj +7) ulaz 1.26967 SL 1.25925 TP 1.28356 sada +0.0 pipsa
-  otvoren glavni EUR/USD BUY od 2026-12-31 07:52 (broj +5) ulaz 1.05888 SL 1.04954 TP 1.07133 sada +0.0 pipsa
-  zavrseno 0, dobitnih 0, zbir +0.00 CHF na 0.001 lota (glavni +0.00, kontra +0.00)
+  brojevi: EUR/USD +3 (FER +4), GBP/USD +5 (FER +2), USD/JPY +1 (FER -2), USD/CHF -3 (FER -4), GBP/JPY +6 (FER +1), GBP/AUD -1 (FER +3)
+  otvoren glavni GBP/USD BUY od 2026-12-31 07:52 (broj +7) ulaz 1.26967 SL 1.25925 TP 1.28356 sada +5.9 pipsa
+  otvoren glavni EUR/USD BUY od 2026-12-31 07:52 (broj +5) ulaz 1.05888 SL 1.04954 TP 1.07133 sada -15.3 pipsa
+  zavrseno 1, dobitnih 0, zbir -9.79 CHF na 0.001 lota (glavni -9.79, kontra +0.00)
   jutro 2026-12-31: USD/JPY slab broj +1, USD/CHF slab broj -3, GBP/JPY slab broj +3, GBP/AUD slab broj +1, GBP/USD BUY, EUR/USD BUY
   odluke banaka danas: nema
