@@ -1,4 +1,4 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2027-01-01 22:25
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2027-01-01 22:27
 #STATUS DE2Y OK izvor=1 novih=403 zadnji=2026-12-30
 #STATUS DE10Y OK izvor=1 novih=403 zadnji=2026-12-30
 #STATUS UK5Y OK izvor=1 novih=245 +Riksbank=7(od 2026-12-18) zadnji=2026-12-30
@@ -11,8 +11,8 @@
 #STATUS JP2Y OK izvor=1 novih=12960 zadnji=2026-12-25
 #STATUS CA2Y OK izvor=1 novih=394 zadnji=2026-12-31
 #STATUS NO3Y OK izvor=1 novih=399 zadnji=2026-12-30
-#STATUS AU6M OK izvor=1 novih=4017 zadnji=2026-12-30
-#STATUS RATE_AUD OK izvor=1 novih=4048 zadnji=2026-12-30
+#STATUS AU6M NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 403: Forbidden zadnji=2026-12-30
+#STATUS RATE_AUD NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 403: Forbidden zadnji=2026-12-30
 #STATUS RATE_CAD OK izvor=1 novih=409 zadnji=2026-12-30
 #STATUS RATE_NOK OK izvor=1 novih=401 zadnji=2026-12-31
 #STATUS VIX OK izvor=1 novih=9349 zadnji=2026-12-31
