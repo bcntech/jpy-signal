@@ -1,12 +1,12 @@
 {
- "generisano_utc": "2027-01-01 06:53",
+ "generisano_utc": "2027-01-01 15:24",
  "rizik": {
   "spy_z": 0.85,
   "spy_jedinice": 1,
   "vix_z": -0.3
  },
  "roba": {
-  "utc": "2027-01-01 06:53",
+  "utc": "2027-01-01 15:24",
   "NAFTA": 0.43,
   "BAKAR": 2.17
  },
@@ -14,7 +14,7 @@
   {
    "par": "AUD/CAD",
    "zbir": 8,
-   "cena": 0.93587,
+   "cena": 0.93636,
    "za": 8,
    "protiv": 0,
    "max": 26,
@@ -28,11 +28,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 4.67,
-    "cena": 0.968114
+    "z": 4.62,
+    "cena": 0.968156
    },
    "prejako": false,
-   "z20": 0.0,
+   "z20": 0.03,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -40,12 +40,12 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.00062
+   "razlika_cena": 0.00049
   },
   {
    "par": "AUD/JPY",
    "zbir": 6,
-   "cena": 105.46011,
+   "cena": 105.46532,
    "za": 8,
    "protiv": 2,
    "max": 28,
@@ -60,8 +60,8 @@
     "COT": -1
    },
    "fer": {
-    "z": 2.63,
-    "cena": 108.68
+    "z": 2.62,
+    "cena": 108.681
    },
    "prejako": false,
    "z20": -0.14,
@@ -72,12 +72,12 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.01671
+   "razlika_cena": 0.00521
   },
   {
    "par": "GBP/JPY",
    "zbir": 5,
-   "cena": 206.46776,
+   "cena": 206.43666,
    "za": 6,
    "protiv": 1,
    "max": 23,
@@ -91,11 +91,11 @@
     "COT": 1
    },
    "fer": {
-    "z": 0.5,
-    "cena": 207.51
+    "z": 0.51,
+    "cena": 207.505
    },
    "prejako": false,
-   "z20": -0.71,
+   "z20": -0.72,
    "povratak": {
     "z": 1,
     "FER": 1,
@@ -103,48 +103,111 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": 0.01701
+   "razlika_cena": -0.0311
+  },
+  {
+   "par": "USD/NOK",
+   "zbir": -5,
+   "cena": 10.04624,
+   "za": 6,
+   "protiv": 1,
+   "max": 22,
+   "redovi": {
+    "CENA": 1,
+    "GOVOR": 0,
+    "KAMATA": 0,
+    "RAZL": -3,
+    "RIZIK": -1,
+    "BAKAR": -2,
+    "COT": 0
+   },
+   "fer": {
+    "z": -1.99,
+    "cena": 9.83644
+   },
+   "prejako": false,
+   "z20": 0.52,
+   "povratak": {
+    "z": -4,
+    "FER": -4,
+    "PREJAKO": 0,
+    "max": 6
+   },
+   "razlika": -1,
+   "razlika_cena": -0.00172
+  },
+  {
+   "par": "GBP/AUD",
+   "zbir": -4,
+   "cena": 1.95779,
+   "za": 6,
+   "protiv": 2,
+   "max": 25,
+   "redovi": {
+    "CENA": -1,
+    "GOVOR": 0,
+    "KAMATA": -1,
+    "RAZL": 0,
+    "RIZIK": -1,
+    "NAFTA": -1,
+    "BAKAR": -2,
+    "COT": 2
+   },
+   "fer": {
+    "z": -0.23,
+    "cena": 1.95471
+   },
+   "prejako": false,
+   "z20": -0.45,
+   "povratak": {
+    "z": 0,
+    "FER": 0,
+    "PREJAKO": 0,
+    "max": 6
+   },
+   "razlika": -1,
+   "razlika_cena": -0.00107
   },
   {
    "par": "NZD/USD",
-   "zbir": -5,
-   "cena": 0.53185,
-   "za": 7,
+   "zbir": -4,
+   "cena": 0.53176,
+   "za": 6,
    "protiv": 2,
    "max": 24,
    "redovi": {
     "CENA": -2,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": -1,
     "RAZL": -3,
     "RIZIK": 2,
     "COT": 0
    },
    "fer": {
-    "z": 1.7,
-    "cena": 0.540667
+    "z": 1.72,
+    "cena": 0.540657
    },
    "prejako": false,
-   "z20": -0.53,
+   "z20": -0.54,
    "povratak": {
     "z": 3,
     "FER": 3,
     "PREJAKO": 0,
     "max": 6
    },
-   "razlika": 0,
-   "razlika_cena": 5e-05
+   "razlika": 1,
+   "razlika_cena": -9e-05
   },
   {
    "par": "USD/JPY",
-   "zbir": 4,
-   "cena": 162.98218,
-   "za": 4,
+   "zbir": 3,
+   "cena": 162.97768,
+   "za": 3,
    "protiv": 0,
    "max": 19,
    "redovi": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": 2,
     "RAZL": 0,
     "RIZIK": 0,
@@ -162,75 +225,13 @@
     "PREJAKO": 0,
     "max": 6
    },
-   "razlika": 0,
-   "razlika_cena": 0.01157
-  },
-  {
-   "par": "USD/NOK",
-   "zbir": -4,
-   "cena": 10.04796,
-   "za": 6,
-   "protiv": 2,
-   "max": 22,
-   "redovi": {
-    "CENA": 1,
-    "GOVOR": 1,
-    "KAMATA": 0,
-    "RAZL": -3,
-    "RIZIK": -1,
-    "BAKAR": -2,
-    "COT": 0
-   },
-   "fer": {
-    "z": -2.0,
-    "cena": 9.83662
-   },
-   "prejako": false,
-   "z20": 0.53,
-   "povratak": {
-    "z": -4,
-    "FER": -4,
-    "PREJAKO": 0,
-    "max": 6
-   },
-   "razlika": 0,
-   "razlika_cena": 0.00266
-  },
-  {
-   "par": "EUR/USD",
-   "zbir": -3,
-   "cena": 1.05419,
-   "za": 6,
-   "protiv": 3,
-   "max": 25,
-   "redovi": {
-    "CENA": -2,
-    "GOVOR": -1,
-    "KAMATA": -1,
-    "RAZL": 2,
-    "RIZIK": 1,
-    "NAFTA": -1,
-    "COT": -1
-   },
-   "fer": {
-    "z": 4.1,
-    "cena": 1.08934
-   },
-   "prejako": true,
-   "z20": -1.59,
-   "povratak": {
-    "z": 5,
-    "FER": 4,
-    "PREJAKO": 1,
-    "max": 6
-   },
-   "razlika": 0,
-   "razlika_cena": 0.00066
+   "razlika": -1,
+   "razlika_cena": -0.0045
   },
   {
    "par": "EUR/JPY",
    "zbir": 3,
-   "cena": 171.77555,
+   "cena": 171.80817,
    "za": 6,
    "protiv": 3,
    "max": 21,
@@ -244,11 +245,11 @@
     "COT": -1
    },
    "fer": {
-    "z": 2.29,
-    "cena": 175.714
+    "z": 2.27,
+    "cena": 175.718
    },
    "prejako": false,
-   "z20": -0.83,
+   "z20": -0.81,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -256,111 +257,49 @@
     "max": 6
    },
    "razlika": 0,
-   "razlika_cena": -0.01386
+   "razlika_cena": 0.03262
   },
   {
-   "par": "GBP/AUD",
-   "zbir": -3,
-   "cena": 1.95886,
-   "za": 5,
-   "protiv": 2,
-   "max": 25,
-   "redovi": {
-    "CENA": 0,
-    "GOVOR": 0,
-    "KAMATA": -1,
-    "RAZL": 0,
-    "RIZIK": -1,
-    "NAFTA": -1,
-    "BAKAR": -2,
-    "COT": 2
-   },
-   "fer": {
-    "z": -0.3,
-    "cena": 1.95485
-   },
-   "prejako": false,
-   "z20": -0.42,
-   "povratak": {
-    "z": -1,
-    "FER": -1,
-    "PREJAKO": 0,
-    "max": 6
-   },
-   "razlika": 0,
-   "razlika_cena": 0.0013
-  },
-  {
-   "par": "USD/CHF",
-   "zbir": 2,
-   "cena": 0.87388,
+   "par": "EUR/USD",
+   "zbir": -2,
+   "cena": 1.05413,
    "za": 5,
    "protiv": 3,
-   "max": 19,
-   "redovi": {
-    "CENA": 1,
-    "GOVOR": 1,
-    "KAMATA": 3,
-    "RAZL": -2,
-    "RIZIK": 0,
-    "COT": -1
-   },
-   "fer": {
-    "z": -4.32,
-    "cena": 0.840937
-   },
-   "prejako": false,
-   "z20": 1.26,
-   "povratak": {
-    "z": -5,
-    "FER": -4,
-    "PREJAKO": -1,
-    "max": 6
-   },
-   "razlika": 0,
-   "razlika_cena": 0.00054
-  },
-  {
-   "par": "XAU/USD",
-   "zbir": -1,
-   "cena": 3575.93526,
-   "za": 6,
-   "protiv": 5,
-   "max": 19,
-   "redovi": {
-    "CENA": -1,
-    "GOVOR": -1,
-    "KAMATA": 0,
-    "RAZL": -3,
-    "RIZIK": 0,
-    "BAKAR": 5,
-    "COT": -1
-   },
-   "fer": {
-    "z": 1.51,
-    "cena": 3762.46
-   },
-   "prejako": false,
-   "z20": -0.78,
-   "povratak": {
-    "z": 3,
-    "FER": 3,
-    "PREJAKO": 0,
-    "max": 6
-   },
-   "razlika": 0,
-   "razlika_cena": 0.05666
-  },
-  {
-   "par": "GBP/USD",
-   "zbir": 0,
-   "cena": 1.26686,
-   "za": 4,
-   "protiv": 4,
    "max": 25,
    "redovi": {
     "CENA": -2,
-    "GOVOR": -1,
+    "GOVOR": 0,
+    "KAMATA": -1,
+    "RAZL": 2,
+    "RIZIK": 1,
+    "NAFTA": -1,
+    "COT": -1
+   },
+   "fer": {
+    "z": 4.1,
+    "cena": 1.08934
+   },
+   "prejako": true,
+   "z20": -1.6,
+   "povratak": {
+    "z": 5,
+    "FER": 4,
+    "PREJAKO": 1,
+    "max": 6
+   },
+   "razlika": 1,
+   "razlika_cena": -6e-05
+  },
+  {
+   "par": "GBP/USD",
+   "zbir": 1,
+   "cena": 1.26666,
+   "za": 4,
+   "protiv": 3,
+   "max": 25,
+   "redovi": {
+    "CENA": -2,
+    "GOVOR": 0,
     "KAMATA": 0,
     "RAZL": 1,
     "RIZIK": 1,
@@ -368,8 +307,8 @@
     "COT": 2
    },
    "fer": {
-    "z": 1.61,
-    "cena": 1.2779
+    "z": 1.64,
+    "cena": 1.27787
    },
    "prejako": true,
    "z20": -1.56,
@@ -379,19 +318,49 @@
     "PREJAKO": 1,
     "max": 6
    },
-   "razlika": -1,
-   "razlika_cena": 0.00014
+   "razlika": 1,
+   "razlika_cena": -0.0002
   },
   {
-   "par": "USD/MXN",
-   "zbir": 0,
-   "cena": 20.02903,
-   "za": 5,
-   "protiv": 5,
+   "par": "USD/CHF",
+   "zbir": 1,
+   "cena": 0.87311,
+   "za": 4,
+   "protiv": 3,
    "max": 19,
    "redovi": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
+    "KAMATA": 3,
+    "RAZL": -2,
+    "RIZIK": 0,
+    "COT": -1
+   },
+   "fer": {
+    "z": -4.24,
+    "cena": 0.840876
+   },
+   "prejako": false,
+   "z20": 1.21,
+   "povratak": {
+    "z": -4,
+    "FER": -4,
+    "PREJAKO": 0,
+    "max": 6
+   },
+   "razlika": -1,
+   "razlika_cena": -0.00077
+  },
+  {
+   "par": "USD/MXN",
+   "zbir": -1,
+   "cena": 20.02882,
+   "za": 5,
+   "protiv": 4,
+   "max": 19,
+   "redovi": {
+    "CENA": 1,
+    "GOVOR": 0,
     "KAMATA": -2,
     "RAZL": 0,
     "RIZIK": -1,
@@ -410,11 +379,42 @@
     "PREJAKO": 0,
     "max": 6
    },
-   "razlika": 0,
-   "razlika_cena": 0.00529
+   "razlika": -1,
+   "razlika_cena": -0.00021
+  },
+  {
+   "par": "XAU/USD",
+   "zbir": 0,
+   "cena": 3575.87237,
+   "za": 5,
+   "protiv": 5,
+   "max": 19,
+   "redovi": {
+    "CENA": -1,
+    "GOVOR": 0,
+    "KAMATA": 0,
+    "RAZL": -3,
+    "RIZIK": 0,
+    "BAKAR": 5,
+    "COT": -1
+   },
+   "fer": {
+    "z": 1.51,
+    "cena": 3762.46
+   },
+   "prejako": false,
+   "z20": -0.78,
+   "povratak": {
+    "z": 3,
+    "FER": 3,
+    "PREJAKO": 0,
+    "max": 6
+   },
+   "razlika": 1,
+   "razlika_cena": -0.06289
   }
  ],
- "prethodno_utc": "2026-12-31 22:13",
+ "prethodno_utc": "2027-01-01 06:53",
  "juce": {
   "utc": "2026-12-31 22:13",
   "parovi": {
@@ -474,14 +474,14 @@
  },
  "sve": {
   "EUR/USD": {
-   "z": -3,
+   "z": -2,
    "max": 25,
-   "cena": 1.05419,
-   "za": 6,
+   "cena": 1.05413,
+   "za": 5,
    "protiv": 3,
    "r": {
     "CENA": -2,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": -1,
     "RAZL": 2,
     "RIZIK": 1,
@@ -493,7 +493,7 @@
     "cena": 1.08934
    },
    "prejako": true,
-   "z20": -1.59,
+   "z20": -1.6,
    "povratak": {
     "z": 5,
     "FER": 4,
@@ -502,14 +502,14 @@
    }
   },
   "GBP/USD": {
-   "z": 0,
+   "z": 1,
    "max": 25,
-   "cena": 1.26686,
+   "cena": 1.26666,
    "za": 4,
-   "protiv": 4,
+   "protiv": 3,
    "r": {
     "CENA": -2,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": 0,
     "RAZL": 1,
     "RIZIK": 1,
@@ -517,8 +517,8 @@
     "COT": 2
    },
    "fer": {
-    "z": 1.61,
-    "cena": 1.2779
+    "z": 1.64,
+    "cena": 1.27787
    },
    "prejako": true,
    "z20": -1.56,
@@ -530,14 +530,14 @@
    }
   },
   "USD/JPY": {
-   "z": 4,
+   "z": 3,
    "max": 19,
-   "cena": 162.98218,
-   "za": 4,
+   "cena": 162.97768,
+   "za": 3,
    "protiv": 0,
    "r": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": 2,
     "RAZL": 0,
     "RIZIK": 0,
@@ -557,36 +557,36 @@
    }
   },
   "USD/CHF": {
-   "z": 2,
+   "z": 1,
    "max": 19,
-   "cena": 0.87388,
-   "za": 5,
+   "cena": 0.87311,
+   "za": 4,
    "protiv": 3,
    "r": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": 3,
     "RAZL": -2,
     "RIZIK": 0,
     "COT": -1
    },
    "fer": {
-    "z": -4.32,
-    "cena": 0.840937
+    "z": -4.24,
+    "cena": 0.840876
    },
    "prejako": false,
-   "z20": 1.26,
+   "z20": 1.21,
    "povratak": {
-    "z": -5,
+    "z": -4,
     "FER": -4,
-    "PREJAKO": -1,
+    "PREJAKO": 0,
     "max": 6
    }
   },
   "AUD/JPY": {
    "z": 6,
    "max": 28,
-   "cena": 105.46011,
+   "cena": 105.46532,
    "za": 8,
    "protiv": 2,
    "r": {
@@ -600,8 +600,8 @@
     "COT": -1
    },
    "fer": {
-    "z": 2.63,
-    "cena": 108.68
+    "z": 2.62,
+    "cena": 108.681
    },
    "prejako": false,
    "z20": -0.14,
@@ -613,14 +613,14 @@
    }
   },
   "XAU/USD": {
-   "z": -1,
+   "z": 0,
    "max": 19,
-   "cena": 3575.93526,
-   "za": 6,
+   "cena": 3575.87237,
+   "za": 5,
    "protiv": 5,
    "r": {
     "CENA": -1,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": 0,
     "RAZL": -3,
     "RIZIK": 0,
@@ -643,7 +643,7 @@
   "EUR/JPY": {
    "z": 3,
    "max": 21,
-   "cena": 171.77555,
+   "cena": 171.80817,
    "za": 6,
    "protiv": 3,
    "r": {
@@ -656,11 +656,11 @@
     "COT": -1
    },
    "fer": {
-    "z": 2.29,
-    "cena": 175.714
+    "z": 2.27,
+    "cena": 175.718
    },
    "prejako": false,
-   "z20": -0.83,
+   "z20": -0.81,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -671,7 +671,7 @@
   "GBP/JPY": {
    "z": 5,
    "max": 23,
-   "cena": 206.46776,
+   "cena": 206.43666,
    "za": 6,
    "protiv": 1,
    "r": {
@@ -684,11 +684,11 @@
     "COT": 1
    },
    "fer": {
-    "z": 0.5,
-    "cena": 207.51
+    "z": 0.51,
+    "cena": 207.505
    },
    "prejako": false,
-   "z20": -0.71,
+   "z20": -0.72,
    "povratak": {
     "z": 1,
     "FER": 1,
@@ -699,7 +699,7 @@
   "AUD/CAD": {
    "z": 8,
    "max": 26,
-   "cena": 0.93587,
+   "cena": 0.93636,
    "za": 8,
    "protiv": 0,
    "r": {
@@ -712,11 +712,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 4.67,
-    "cena": 0.968114
+    "z": 4.62,
+    "cena": 0.968156
    },
    "prejako": false,
-   "z20": 0.0,
+   "z20": 0.03,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -725,13 +725,13 @@
    }
   },
   "GBP/AUD": {
-   "z": -3,
+   "z": -4,
    "max": 25,
-   "cena": 1.95886,
-   "za": 5,
+   "cena": 1.95779,
+   "za": 6,
    "protiv": 2,
    "r": {
-    "CENA": 0,
+    "CENA": -1,
     "GOVOR": 0,
     "KAMATA": -1,
     "RAZL": 0,
@@ -741,27 +741,27 @@
     "COT": 2
    },
    "fer": {
-    "z": -0.3,
-    "cena": 1.95485
+    "z": -0.23,
+    "cena": 1.95471
    },
    "prejako": false,
-   "z20": -0.42,
+   "z20": -0.45,
    "povratak": {
-    "z": -1,
-    "FER": -1,
+    "z": 0,
+    "FER": 0,
     "PREJAKO": 0,
     "max": 6
    }
   },
   "USD/MXN": {
-   "z": 0,
+   "z": -1,
    "max": 19,
-   "cena": 20.02903,
+   "cena": 20.02882,
    "za": 5,
-   "protiv": 5,
+   "protiv": 4,
    "r": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": -2,
     "RAZL": 0,
     "RIZIK": -1,
@@ -782,14 +782,14 @@
    }
   },
   "USD/NOK": {
-   "z": -4,
+   "z": -5,
    "max": 22,
-   "cena": 10.04796,
+   "cena": 10.04624,
    "za": 6,
-   "protiv": 2,
+   "protiv": 1,
    "r": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": 0,
     "RAZL": -3,
     "RIZIK": -1,
@@ -797,11 +797,11 @@
     "COT": 0
    },
    "fer": {
-    "z": -2.0,
-    "cena": 9.83662
+    "z": -1.99,
+    "cena": 9.83644
    },
    "prejako": false,
-   "z20": 0.53,
+   "z20": 0.52,
    "povratak": {
     "z": -4,
     "FER": -4,
@@ -810,25 +810,25 @@
    }
   },
   "NZD/USD": {
-   "z": -5,
+   "z": -4,
    "max": 24,
-   "cena": 0.53185,
-   "za": 7,
+   "cena": 0.53176,
+   "za": 6,
    "protiv": 2,
    "r": {
     "CENA": -2,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": -1,
     "RAZL": -3,
     "RIZIK": 2,
     "COT": 0
    },
    "fer": {
-    "z": 1.7,
-    "cena": 0.540667
+    "z": 1.72,
+    "cena": 0.540657
    },
    "prejako": false,
-   "z20": -0.53,
+   "z20": -0.54,
    "povratak": {
     "z": 3,
     "FER": 3,
@@ -839,7 +839,7 @@
   "AUD/CHF": {
    "z": 6,
    "max": 25,
-   "cena": 0.5654574072257471,
+   "cena": 0.5650026773310309,
    "za": 9,
    "protiv": 3,
    "r": {
@@ -852,11 +852,11 @@
     "COT": -2
    },
    "fer": {
-    "z": 0.81,
-    "cena": 0.568723
+    "z": 0.92,
+    "cena": 0.568685
    },
    "prejako": false,
-   "z20": 0.34,
+   "z20": 0.3,
    "povratak": {
     "z": 2,
     "FER": 2,
@@ -867,7 +867,7 @@
   "AUD/MXN": {
    "z": 1,
    "max": 13,
-   "cena": 12.960089912856118,
+   "cena": 12.960952140945926,
    "za": 2,
    "protiv": 1,
    "r": {
@@ -879,8 +879,8 @@
     "COT": 1
    },
    "fer": {
-    "z": -0.45,
-    "cena": 12.8842
+    "z": -0.46,
+    "cena": 12.8843
    },
    "prejako": false,
    "z20": -0.2,
@@ -894,7 +894,7 @@
   "AUD/NOK": {
    "z": -1,
    "max": 18,
-   "cena": 6.501686054730646,
+   "cena": 6.501073744556923,
    "za": 2,
    "protiv": 1,
    "r": {
@@ -906,8 +906,8 @@
     "COT": -1
    },
    "fer": {
-    "z": 0.53,
-    "cena": 6.522
+    "z": 0.55,
+    "cena": 6.52195
    },
    "prejako": false,
    "z20": -0.24,
@@ -921,7 +921,7 @@
   "AUD/NZD": {
    "z": 4,
    "max": 23,
-   "cena": 1.2166311561310936,
+   "cena": 1.2169307848799844,
    "za": 5,
    "protiv": 1,
    "r": {
@@ -934,11 +934,11 @@
     "COT": -1
    },
    "fer": {
-    "z": 2.07,
-    "cena": 1.2308
+    "z": 2.03,
+    "cena": 1.23083
    },
    "prejako": false,
-   "z20": -0.32,
+   "z20": -0.3,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -947,14 +947,14 @@
    }
   },
   "AUD/USD": {
-   "z": 4,
+   "z": 5,
    "max": 26,
-   "cena": 0.6470652803883222,
+   "cena": 0.6471151141677806,
    "za": 7,
-   "protiv": 3,
+   "protiv": 2,
    "r": {
     "CENA": -1,
-    "GOVOR": -1,
+    "GOVOR": 0,
     "KAMATA": 1,
     "RAZL": 1,
     "RIZIK": 2,
@@ -963,7 +963,7 @@
    },
    "fer": {
     "z": 3.12,
-    "cena": 0.677675
+    "cena": 0.677679
    },
    "prejako": false,
    "z20": -0.78,
@@ -977,7 +977,7 @@
   "CAD/CHF": {
    "z": -1,
    "max": 21,
-   "cena": 0.6042050789380438,
+   "cena": 0.6034032608516287,
    "za": 5,
    "protiv": 4,
    "r": {
@@ -990,11 +990,11 @@
     "COT": -2
    },
    "fer": {
-    "z": -4.21,
-    "cena": 0.585681
+    "z": -4.07,
+    "cena": 0.585608
    },
    "prejako": false,
-   "z20": 0.54,
+   "z20": 0.45,
    "povratak": {
     "z": -4,
     "FER": -4,
@@ -1005,7 +1005,7 @@
   "CAD/JPY": {
    "z": 2,
    "max": 24,
-   "cena": 112.68670862406103,
+   "cena": 112.6333034303046,
    "za": 3,
    "protiv": 1,
    "r": {
@@ -1018,11 +1018,11 @@
     "COT": -1
    },
    "fer": {
-    "z": -0.82,
-    "cena": 111.738
+    "z": -0.78,
+    "cena": 111.734
    },
    "prejako": false,
-   "z20": -0.22,
+   "z20": -0.25,
    "povratak": {
     "z": -2,
     "FER": -2,
@@ -1033,7 +1033,7 @@
   "CAD/MXN": {
    "z": -5,
    "max": 17,
-   "cena": 13.84817326429538,
+   "cena": 13.841847303329839,
    "za": 6,
    "protiv": 1,
    "r": {
@@ -1046,11 +1046,11 @@
     "COT": 1
    },
    "fer": {
-    "z": -2.24,
-    "cena": 13.2658
+    "z": -2.41,
+    "cena": 13.2148
    },
    "prejako": false,
-   "z20": -0.2,
+   "z20": -0.21,
    "povratak": {
     "z": -4,
     "FER": -4,
@@ -1061,7 +1061,7 @@
   "CAD/NOK": {
    "z": -7,
    "max": 24,
-   "cena": 6.947210675340214,
+   "cena": 6.942921253104494,
    "za": 8,
    "protiv": 1,
    "r": {
@@ -1075,11 +1075,11 @@
     "COT": -1
    },
    "fer": {
-    "z": -3.72,
-    "cena": 6.76476
+    "z": -3.65,
+    "cena": 6.76436
    },
    "prejako": false,
-   "z20": -0.24,
+   "z20": -0.28,
    "povratak": {
     "z": -4,
     "FER": -4,
@@ -1090,7 +1090,7 @@
   "CHF/JPY": {
    "z": 1,
    "max": 18,
-   "cena": 186.50407378587448,
+   "cena": 186.66339865538131,
    "za": 3,
    "protiv": 2,
    "r": {
@@ -1102,11 +1102,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 1.54,
-    "cena": 189.789
+    "z": 1.47,
+    "cena": 189.803
    },
    "prejako": false,
-   "z20": -0.69,
+   "z20": -0.63,
    "povratak": {
     "z": 3,
     "FER": 3,
@@ -1117,7 +1117,7 @@
   "CHF/MXN": {
    "z": -3,
    "max": 18,
-   "cena": 22.919657161166292,
+   "cena": 22.93962959993586,
    "za": 6,
    "protiv": 3,
    "r": {
@@ -1130,11 +1130,11 @@
     "COT": 3
    },
    "fer": {
-    "z": -1.05,
-    "cena": 22.4723
+    "z": -1.09,
+    "cena": 22.4742
    },
    "prejako": false,
-   "z20": -0.43,
+   "z20": -0.4,
    "povratak": {
     "z": -2,
     "FER": -2,
@@ -1145,7 +1145,7 @@
   "CHF/NOK": {
    "z": -7,
    "max": 27,
-   "cena": 11.498100425687737,
+   "cena": 11.506270687542232,
    "za": 8,
    "protiv": 1,
    "r": {
@@ -1159,11 +1159,11 @@
     "COT": 1
    },
    "fer": {
-    "z": 0.42,
-    "cena": 11.5312
+    "z": 0.33,
+    "cena": 11.5324
    },
    "prejako": false,
-   "z20": -0.55,
+   "z20": -0.52,
    "povratak": {
     "z": 1,
     "FER": 1,
@@ -1174,7 +1174,7 @@
   "EUR/AUD": {
    "z": -9,
    "max": 28,
-   "cena": 1.6291864699761833,
+   "cena": 1.6289682885179697,
    "za": 9,
    "protiv": 0,
    "r": {
@@ -1188,14 +1188,14 @@
     "COT": 0
    },
    "fer": {
-    "z": -0.27,
-    "cena": 1.62709
+    "z": -0.25,
+    "cena": 1.62707
    },
    "prejako": false,
-   "z20": -0.49,
+   "z20": -0.5,
    "povratak": {
-    "z": -1,
-    "FER": -1,
+    "z": 0,
+    "FER": 0,
     "PREJAKO": 0,
     "max": 6
    }
@@ -1203,7 +1203,7 @@
   "EUR/CAD": {
    "z": 0,
    "max": 25,
-   "cena": 1.5247067416566107,
+   "cena": 1.525300746636686,
    "za": 3,
    "protiv": 3,
    "r": {
@@ -1217,11 +1217,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 4.65,
-    "cena": 1.57334
+    "z": 4.6,
+    "cena": 1.5734
    },
    "prejako": false,
-   "z20": -0.78,
+   "z20": -0.75,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -1230,13 +1230,13 @@
    }
   },
   "EUR/CHF": {
-   "z": 1,
+   "z": 0,
    "max": 19,
-   "cena": 0.9212355572,
+   "cena": 0.9203714443000001,
    "za": 4,
-   "protiv": 3,
+   "protiv": 4,
    "r": {
-    "CENA": -1,
+    "CENA": -2,
     "GOVOR": 0,
     "KAMATA": 2,
     "RAZL": -1,
@@ -1245,14 +1245,14 @@
     "COT": -1
    },
    "fer": {
-    "z": -0.38,
-    "cena": 0.919063
+    "z": -0.25,
+    "cena": 0.918973
    },
    "prejako": false,
-   "z20": -0.14,
+   "z20": -0.22,
    "povratak": {
-    "z": -1,
-    "FER": -1,
+    "z": 0,
+    "FER": 0,
     "PREJAKO": 0,
     "max": 6
    }
@@ -1260,7 +1260,7 @@
   "EUR/GBP": {
    "z": -6,
    "max": 18,
-   "cena": 0.8321282541085834,
+   "cena": 0.8322122748014464,
    "za": 6,
    "protiv": 0,
    "r": {
@@ -1272,11 +1272,11 @@
     "COT": -2
    },
    "fer": {
-    "z": 2.93,
-    "cena": 0.846487
+    "z": 2.92,
+    "cena": 0.846499
    },
    "prejako": false,
-   "z20": -0.22,
+   "z20": -0.21,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -1287,7 +1287,7 @@
   "EUR/MXN": {
    "z": -4,
    "max": 17,
-   "cena": 21.114403135699998,
+   "cena": 21.1129800266,
    "za": 5,
    "protiv": 1,
    "r": {
@@ -1299,8 +1299,8 @@
     "COT": 1
    },
    "fer": {
-    "z": -0.58,
-    "cena": 20.9464
+    "z": -0.57,
+    "cena": 20.9463
    },
    "prejako": false,
    "z20": -0.49,
@@ -1314,7 +1314,7 @@
   "EUR/NOK": {
    "z": -7,
    "max": 26,
-   "cena": 10.5924589524,
+   "cena": 10.590042971199999,
    "za": 7,
    "protiv": 0,
    "r": {
@@ -1327,11 +1327,11 @@
     "COT": -1
    },
    "fer": {
-    "z": 1.12,
-    "cena": 10.6836
+    "z": 1.15,
+    "cena": 10.6834
    },
    "prejako": false,
-   "z20": -0.73,
+   "z20": -0.74,
    "povratak": {
     "z": 2,
     "FER": 2,
@@ -1342,7 +1342,7 @@
   "EUR/NZD": {
    "z": -3,
    "max": 18,
-   "cena": 1.9821190185202593,
+   "cena": 1.9823416578907778,
    "za": 3,
    "protiv": 0,
    "r": {
@@ -1354,8 +1354,8 @@
     "COT": -1
    },
    "fer": {
-    "z": 1.68,
-    "cena": 1.99869
+    "z": 1.66,
+    "cena": 1.9987
    },
    "prejako": false,
    "z20": -1.11,
@@ -1369,7 +1369,7 @@
   "GBP/CAD": {
    "z": 2,
    "max": 22,
-   "cena": 1.8322977667546592,
+   "cena": 1.8328265429641737,
    "za": 4,
    "protiv": 2,
    "r": {
@@ -1382,11 +1382,11 @@
     "COT": 2
    },
    "fer": {
-    "z": 2.71,
-    "cena": 1.85261
+    "z": 2.65,
+    "cena": 1.85271
    },
    "prejako": false,
-   "z20": -0.75,
+   "z20": -0.73,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -1397,7 +1397,7 @@
   "GBP/CHF": {
    "z": 5,
    "max": 19,
-   "cena": 1.1070836168000002,
+   "cena": 1.1059335126,
    "za": 5,
    "protiv": 0,
    "r": {
@@ -1409,14 +1409,14 @@
     "COT": 1
    },
    "fer": {
-    "z": -1.8,
-    "cena": 1.09817
+    "z": -1.63,
+    "cena": 1.09788
    },
    "prejako": false,
-   "z20": 0.0,
+   "z20": -0.08,
    "povratak": {
-    "z": -4,
-    "FER": -4,
+    "z": -3,
+    "FER": -3,
     "PREJAKO": 0,
     "max": 6
    }
@@ -1424,7 +1424,7 @@
   "GBP/MXN": {
    "z": 0,
    "max": 16,
-   "cena": 25.3739769458,
+   "cena": 25.369705141199997,
    "za": 3,
    "protiv": 3,
    "r": {
@@ -1437,7 +1437,7 @@
    },
    "fer": {
     "z": -0.61,
-    "cena": 25.0765
+    "cena": 25.0758
    },
    "prejako": false,
    "z20": -0.45,
@@ -1451,7 +1451,7 @@
   "GBP/NOK": {
    "z": -1,
    "max": 25,
-   "cena": 12.729358605600002,
+   "cena": 12.725170358399998,
    "za": 3,
    "protiv": 2,
    "r": {
@@ -1464,11 +1464,11 @@
     "COT": 2
    },
    "fer": {
-    "z": -0.89,
-    "cena": 12.6641
+    "z": -0.84,
+    "cena": 12.6636
    },
    "prejako": false,
-   "z20": -0.72,
+   "z20": -0.73,
    "povratak": {
     "z": -2,
     "FER": -2,
@@ -1479,7 +1479,7 @@
   "GBP/NZD": {
    "z": 1,
    "max": 19,
-   "cena": 2.3819874024631007,
+   "cena": 2.3820144426056866,
    "za": 3,
    "protiv": 2,
    "r": {
@@ -1493,7 +1493,7 @@
    },
    "fer": {
     "z": -1.12,
-    "cena": 2.3632
+    "cena": 2.36321
    },
    "prejako": false,
    "z20": -1.02,
@@ -1507,7 +1507,7 @@
   "MXN/JPY": {
    "z": 4,
    "max": 18,
-   "cena": 8.137297712370493,
+   "cena": 8.137158354810719,
    "za": 6,
    "protiv": 2,
    "r": {
@@ -1521,7 +1521,7 @@
    },
    "fer": {
     "z": 1.44,
-    "cena": 8.3729
+    "cena": 8.37289
    },
    "prejako": false,
    "z20": 0.1,
@@ -1535,7 +1535,7 @@
   "NOK/JPY": {
    "z": 11,
    "max": 27,
-   "cena": 16.220424842455582,
+   "cena": 16.222753985570723,
    "za": 11,
    "protiv": 0,
    "r": {
@@ -1549,11 +1549,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 1.25,
-    "cena": 16.4715
+    "z": 1.24,
+    "cena": 16.4718
    },
    "prejako": false,
-   "z20": 0.05,
+   "z20": 0.06,
    "povratak": {
     "z": 2,
     "FER": 2,
@@ -1564,7 +1564,7 @@
   "NOK/MXN": {
    "z": 1,
    "max": 13,
-   "cena": 1.9933429273205705,
+   "cena": 1.993663300896654,
    "za": 3,
    "protiv": 2,
    "r": {
@@ -1576,8 +1576,8 @@
     "COT": 3
    },
    "fer": {
-    "z": -0.57,
-    "cena": 1.97284
+    "z": -0.58,
+    "cena": 1.97288
    },
    "prejako": false,
    "z20": -0.05,
@@ -1589,27 +1589,27 @@
    }
   },
   "NZD/CAD": {
-   "z": 4,
+   "z": 2,
    "max": 24,
-   "cena": 0.7692306705148678,
-   "za": 5,
-   "protiv": 1,
+   "cena": 0.769443925352209,
+   "za": 4,
+   "protiv": 2,
    "r": {
     "CENA": -1,
     "GOVOR": 0,
     "KAMATA": 0,
-    "RAZL": 1,
+    "RAZL": -1,
     "RIZIK": 1,
     "NAFTA": 0,
     "BAKAR": 2,
     "COT": 1
    },
    "fer": {
-    "z": 3.16,
-    "cena": 0.787478
+    "z": 2.75,
+    "cena": 0.78514
    },
    "prejako": false,
-   "z20": 0.33,
+   "z20": 0.34,
    "povratak": {
     "z": 4,
     "FER": 4,
@@ -1620,7 +1620,7 @@
   "NZD/CHF": {
    "z": 4,
    "max": 20,
-   "cena": 0.46477307800000006,
+   "cena": 0.46428497360000004,
    "za": 5,
    "protiv": 1,
    "r": {
@@ -1633,11 +1633,11 @@
     "COT": -1
    },
    "fer": {
-    "z": -0.73,
-    "cena": 0.462258
+    "z": -0.6,
+    "cena": 0.462211
    },
    "prejako": false,
-   "z20": 0.74,
+   "z20": 0.68,
    "povratak": {
     "z": -1,
     "FER": -1,
@@ -1648,7 +1648,7 @@
   "NZD/JPY": {
    "z": 4,
    "max": 23,
-   "cena": 86.682072433,
+   "cena": 86.6650111168,
    "za": 5,
    "protiv": 1,
    "r": {
@@ -1661,11 +1661,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 0.4,
-    "cena": 87.0499
+    "z": 0.42,
+    "cena": 87.0482
    },
    "prejako": false,
-   "z20": 0.11,
+   "z20": 0.1,
    "povratak": {
     "z": 1,
     "FER": 1,
@@ -1676,7 +1676,7 @@
   "NZD/MXN": {
    "z": -4,
    "max": 18,
-   "cena": 10.6524396055,
+   "cena": 10.6505253232,
    "za": 6,
    "protiv": 2,
    "r": {
@@ -1688,8 +1688,8 @@
     "COT": 2
    },
    "fer": {
-    "z": -1.3,
-    "cena": 10.4265
+    "z": -1.29,
+    "cena": 10.4263
    },
    "prejako": false,
    "z20": -0.03,
@@ -1703,7 +1703,7 @@
   "NZD/NOK": {
    "z": -4,
    "max": 20,
-   "cena": 5.344007526,
+   "cena": 5.3421885823999995,
    "za": 4,
    "protiv": 0,
    "r": {
@@ -1716,11 +1716,11 @@
     "COT": 0
    },
    "fer": {
-    "z": -0.62,
-    "cena": 5.31911
+    "z": -0.58,
+    "cena": 5.31893
    },
    "prejako": false,
-   "z20": 0.05,
+   "z20": 0.04,
    "povratak": {
     "z": -1,
     "FER": -1,
@@ -1729,29 +1729,29 @@
    }
   },
   "USD/CAD": {
-   "z": 3,
+   "z": 4,
    "max": 24,
-   "cena": 1.446330112841718,
-   "za": 5,
+   "cena": 1.4469759390556058,
+   "za": 6,
    "protiv": 2,
    "r": {
     "CENA": 1,
-    "GOVOR": 1,
+    "GOVOR": 0,
     "KAMATA": 1,
-    "RAZL": 1,
+    "RAZL": 3,
     "RIZIK": -1,
     "BAKAR": -1,
     "COT": 1
    },
    "fer": {
-    "z": -1.27,
-    "cena": 1.43819
+    "z": -0.6,
+    "cena": 1.44315
    },
    "prejako": false,
-   "z20": 1.3,
+   "z20": 1.33,
    "povratak": {
-    "z": -4,
-    "FER": -3,
+    "z": -2,
+    "FER": -1,
     "PREJAKO": -1,
     "max": 6
    }
@@ -1759,7 +1759,7 @@
   "XAU/AUD": {
    "z": 0,
    "max": 18,
-   "cena": 5526.3902551748415,
+   "cena": 5525.867487423369,
    "za": 4,
    "protiv": 4,
    "r": {
@@ -1773,7 +1773,7 @@
    },
    "fer": {
     "z": 0.71,
-    "cena": 5634.73
+    "cena": 5634.67
    },
    "prejako": false,
    "z20": -0.61,
@@ -1787,7 +1787,7 @@
   "XAU/CAD": {
    "z": 1,
    "max": 18,
-   "cena": 5171.982848110479,
+   "cena": 5174.2012805237455,
    "za": 5,
    "protiv": 4,
    "r": {
@@ -1800,11 +1800,11 @@
     "COT": 0
    },
    "fer": {
-    "z": 1.67,
-    "cena": 5441.05
+    "z": 1.66,
+    "cena": 5441.3
    },
    "prejako": false,
-   "z20": -0.56,
+   "z20": -0.55,
    "povratak": {
     "z": 3,
     "FER": 3,
@@ -1815,7 +1815,7 @@
   "XAU/CHF": {
    "z": 1,
    "max": 17,
-   "cena": 3124.9383050088004,
+   "cena": 3122.1299249707004,
    "za": 5,
    "protiv": 4,
    "r": {
@@ -1828,11 +1828,11 @@
     "COT": -1
    },
    "fer": {
-    "z": 0.76,
-    "cena": 3200.47
+    "z": 0.78,
+    "cena": 3200.16
    },
    "prejako": false,
-   "z20": -0.46,
+   "z20": -0.48,
    "povratak": {
     "z": 2,
     "FER": 2,
@@ -1843,7 +1843,7 @@
   "XAU/EUR": {
    "z": 3,
    "max": 17,
-   "cena": 3392.1164685682847,
+   "cena": 3392.2498837904245,
    "za": 5,
    "protiv": 2,
    "r": {
@@ -1857,7 +1857,7 @@
    },
    "fer": {
     "z": 0.61,
-    "cena": 3447.89
+    "cena": 3447.91
    },
    "prejako": false,
    "z20": -0.45,
@@ -1869,13 +1869,13 @@
    }
   },
   "XAU/GBP": {
-   "z": 1,
+   "z": 2,
    "max": 14,
-   "cena": 2822.6759547227,
+   "cena": 2823.0719924841715,
    "za": 4,
-   "protiv": 3,
+   "protiv": 2,
    "r": {
-    "CENA": -1,
+    "CENA": 0,
     "GOVOR": 0,
     "KAMATA": 0,
     "RAZL": 0,
@@ -1885,10 +1885,10 @@
    },
    "fer": {
     "z": 0.87,
-    "cena": 2898.39
+    "cena": 2898.43
    },
    "prejako": false,
-   "z20": -0.48,
+   "z20": -0.47,
    "povratak": {
     "z": 2,
     "FER": 2,
@@ -1899,7 +1899,7 @@
   "XAU/JPY": {
    "z": 3,
    "max": 15,
-   "cena": 582813.7242136667,
+   "cena": 582787.3828387016,
    "za": 5,
    "protiv": 2,
    "r": {
@@ -1913,7 +1913,7 @@
    },
    "fer": {
     "z": 1.07,
-    "cena": 602322.0
+    "cena": 602320.0
    },
    "prejako": false,
    "z20": -0.59,
@@ -1927,7 +1927,7 @@
   "XAU/MXN": {
    "z": -1,
    "max": 13,
-   "cena": 71622.5146005978,
+   "cena": 71620.5040417034,
    "za": 3,
    "protiv": 2,
    "r": {
@@ -1940,7 +1940,7 @@
    },
    "fer": {
     "z": 0.43,
-    "cena": 72390.8
+    "cena": 72390.6
    },
    "prejako": false,
    "z20": -0.72,
@@ -1954,7 +1954,7 @@
   "XAU/NOK": {
    "z": -2,
    "max": 10,
-   "cena": 35930.8544550696,
+   "cena": 35924.0720383888,
    "za": 2,
    "protiv": 0,
    "r": {
@@ -1967,7 +1967,7 @@
    },
    "fer": {
     "z": 1.0,
-    "cena": 37024.3
+    "cena": 37023.5
    },
    "prejako": false,
    "z20": -0.61,
@@ -1981,7 +1981,7 @@
   "XAU/NZD": {
    "z": 2,
    "max": 15,
-   "cena": 6723.578565384977,
+   "cena": 6724.5982586129085,
    "za": 3,
    "protiv": 1,
    "r": {
@@ -1995,7 +1995,7 @@
    },
    "fer": {
     "z": 1.1,
-    "cena": 6940.1
+    "cena": 6940.21
    },
    "prejako": false,
    "z20": -0.66,
@@ -2009,23 +2009,22 @@
  },
  "valute": {
   "EUR": -3.1,
-  "USD": 1.0,
-  "GBP": 1.4,
-  "JPY": -4.3,
-  "CHF": -2.7,
-  "AUD": 4.0,
-  "XAU": 0.7,
-  "CAD": -2.9,
-  "MXN": 1.9,
-  "NOK": 4.5,
-  "NZD": -0.5
+  "USD": 0.2,
+  "GBP": 1.3,
+  "JPY": -4.2,
+  "CHF": -2.5,
+  "AUD": 4.2,
+  "XAU": 0.9,
+  "CAD": -2.8,
+  "MXN": 2.0,
+  "NOK": 4.6,
+  "NZD": -0.6
  },
  "usd_opklada": [
   "EUR/USD",
   "USD/JPY",
   "USD/CHF",
-  "NZD/USD",
-  "XAU/USD"
+  "NZD/USD"
  ],
  "ideje": [
   {
@@ -2036,11 +2035,11 @@
    "sl": 0.93131,
    "tp1": 0.93785,
    "napomena": "",
-   "raspon5": 0.00866,
+   "raspon5": 0.00867,
    "zbir": 8,
    "povratak": 4,
    "isto_kao": null,
-   "u_grupi": 1
+   "u_grupi": 2
   },
   {
    "par": "AUD/JPY",
@@ -2071,55 +2070,53 @@
    "u_grupi": 2
   },
   {
-   "par": "NZD/USD",
+   "par": "USD/NOK",
    "slab": false,
    "strana": "SELL limit",
-   "ulaz": 0.53433,
-   "sl": 0.53605,
-   "tp1": 0.53158,
+   "ulaz": 10.10151,
+   "sl": 10.1566,
+   "tp1": 10.01337,
    "napomena": "",
-   "raspon5": 0.00593,
+   "raspon5": 0.1236,
    "zbir": -5,
-   "povratak": 3,
+   "povratak": -4,
    "isto_kao": null,
    "u_grupi": 1
   },
   {
-   "par": "USD/JPY",
+   "par": "GBP/AUD",
    "slab": true,
-   "strana": "BUY limit",
-   "ulaz": 162.47,
-   "sl": 162.15,
-   "tp1": 162.98,
-   "napomena": "slab signal, zbir +4",
-   "raspon5": 1.14,
-   "zbir": 4,
-   "povratak": -4,
-   "isto_kao": null,
-   "u_grupi": 1
+   "strana": "SELL limit",
+   "ulaz": 1.96287,
+   "sl": 1.96809,
+   "tp1": 1.95452,
+   "napomena": "slab signal, zbir -4",
+   "raspon5": 0.01724,
+   "zbir": -4,
+   "povratak": 0,
+   "isto_kao": "AUD/CAD",
+   "u_grupi": 2
   }
  ],
  "opklade": {
   "ideja": 5,
-  "nezavisnih": 2.7,
+  "nezavisnih": 2.8,
   "grupe": [
    [
-    "AUD/CAD"
+    "AUD/CAD",
+    "GBP/AUD"
    ],
    [
     "AUD/JPY",
     "GBP/JPY"
    ],
    [
-    "NZD/USD"
-   ],
-   [
-    "USD/JPY"
+    "USD/NOK"
    ]
   ]
  },
  "kalendar": {
-  "skinuto": "2027-01-01 06:52",
+  "skinuto": "2027-01-01 15:23",
   "jaki": [],
   "praznici": {
    "2026-12-31": [
@@ -2178,7 +2175,7 @@
    "USD/JPY": -4,
    "USD/CHF": -4,
    "GBP/JPY": 1,
-   "GBP/AUD": -1
+   "GBP/AUD": 0
   },
   "cekaju": [],
   "neispunjeno": 0,
@@ -2198,8 +2195,8 @@
     "l0": 1.26875,
     "df": -0.25,
     "status": "otvoren",
-    "pips": -29.6,
-    "chf": -2.62
+    "pips": -31.6,
+    "chf": -2.8
    },
    {
     "par": "EUR/USD",
@@ -2216,8 +2213,8 @@
     "l0": 1.05857,
     "df": -1.5,
     "status": "otvoren",
-    "pips": -48.1,
-    "chf": -4.27
+    "pips": -48.7,
+    "chf": -4.32
    }
   ],
   "zadnji": [
@@ -2272,7 +2269,7 @@
   "granica": 5
  },
  "tonovi": {
-  "USD": 0.5,
+  "USD": 0.4,
   "EUR": 0.0,
   "GBP": -0.0,
   "JPY": 0.0
