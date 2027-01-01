@@ -1,4 +1,4 @@
-# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2027-01-01 06:52
+# podaci za JForex panele; format KLJUC;datum;vrednost; azurirano_UTC=2027-01-01 15:17
 #STATUS DE2Y OK izvor=1 novih=403 zadnji=2026-12-30
 #STATUS DE10Y OK izvor=1 novih=403 zadnji=2026-12-30
 #STATUS UK5Y OK izvor=1 novih=245 +Riksbank=7(od 2026-12-18) zadnji=2026-12-30
@@ -9,12 +9,12 @@
 #STATUS US2Y NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found zadnji=2026-12-31
 #STATUS US10Y NEUSPELO (ostaju stari podaci) izvor1: HTTP Error 404: Not Found zadnji=2026-12-31
 #STATUS JP2Y OK izvor=1 novih=12960 zadnji=2026-12-25
-#STATUS CA2Y OK izvor=1 novih=393 zadnji=2026-12-30
+#STATUS CA2Y OK izvor=1 novih=394 zadnji=2026-12-31
 #STATUS NO3Y OK izvor=1 novih=399 zadnji=2026-12-30
 #STATUS AU6M OK izvor=1 novih=4017 zadnji=2026-12-30
 #STATUS RATE_AUD OK izvor=1 novih=4048 zadnji=2026-12-30
 #STATUS RATE_CAD OK izvor=1 novih=409 zadnji=2026-12-30
-#STATUS RATE_NOK OK izvor=1 novih=400 zadnji=2026-12-30
+#STATUS RATE_NOK OK izvor=1 novih=401 zadnji=2026-12-31
 #STATUS VIX OK izvor=1 novih=9349 zadnji=2026-12-31
 #STATUS COT_EUR OK izvor=2 novih=1 zadnji=2026-12-28
 #STATUS COT_GBP OK izvor=2 novih=1 zadnji=2026-12-28
@@ -4072,6 +4072,7 @@ CA2Y;2026-12-23;3.27
 CA2Y;2026-12-24;3.24
 CA2Y;2026-12-29;3.27
 CA2Y;2026-12-30;3.23
+CA2Y;2026-12-31;3.33
 NO3Y;2025-06-02;3.735
 NO3Y;2025-06-03;3.75
 NO3Y;2025-06-04;3.767
@@ -4931,7 +4932,6 @@ RATE_CAD;2026-12-25;2.75
 RATE_CAD;2026-12-28;2.75
 RATE_CAD;2026-12-29;2.75
 RATE_CAD;2026-12-30;2.75
-RATE_NOK;2026-11-17;4.5
 RATE_NOK;2026-11-18;4.5
 RATE_NOK;2026-11-19;4.5
 RATE_NOK;2026-11-20;4.5
@@ -4961,6 +4961,7 @@ RATE_NOK;2026-12-23;4.5
 RATE_NOK;2026-12-28;4.5
 RATE_NOK;2026-12-29;4.5
 RATE_NOK;2026-12-30;4.5
+RATE_NOK;2026-12-31;4.5
 VIX;2025-06-16;19.11
 VIX;2025-06-17;21.6
 VIX;2025-06-18;20.14
